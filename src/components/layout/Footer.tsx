@@ -1,5 +1,14 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock, ArrowUp } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  ArrowUp,
+  Facebook,
+  Instagram,
+  Youtube,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import logo from "@/assets/ascend-logo.png";
 import { services } from "@/data/services";
@@ -45,9 +54,35 @@ export const Footer = () => {
               offering world-class recovery programs with compassion and
               expertise.
             </p>
-            <p className="text-xs text-background/50 italic">
-              Redefining the Approach to Recovery
-            </p>
+            <div className="flex items-center gap-4 mt-2">
+              <a
+                href="https://www.facebook.com/indiascend"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/indiaascend"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="YouTube"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}

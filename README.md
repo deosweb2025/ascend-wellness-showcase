@@ -1,4 +1,4 @@
-# Welcome to your Lovable project
+# Welcome to ASCEND Wellness Showcase project
 
 ## Project info
 
