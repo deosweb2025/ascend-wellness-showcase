@@ -57,8 +57,8 @@ const Contact = () => {
               Contact Us
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-              Take the first step towards recovery. Our compassionate team is
-              ready to help you.
+              Connect with the best rehabilitation centre in Kolkata. 
+              Our compassionate team is ready to help you take the first step.
             </p>
           </motion.div>
         </div>

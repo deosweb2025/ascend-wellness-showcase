@@ -12,6 +12,8 @@ export const HeroSection = () => {
           src={heroImage}
           alt="ASCEND Premium Rehabilitation Centre"
           className="w-full h-full object-cover"
+          fetchPriority="high"
+          loading="eager"
         />
         <div className="hero-overlay absolute inset-0" />
       </div>
@@ -31,7 +33,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-primary-foreground/80 text-xs sm:text-sm md:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4 sm:mb-6"
           >
-            Premium Rehabilitation Centre
+            Best Premium Rehabilitation Centre in Kolkata
           </motion.p>
 
           {/* Main Headline with rubber-band effect */}
@@ -61,8 +63,8 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.9 }}
             className="text-primary-foreground/80 text-base sm:text-lg md:text-xl lg:text-lg font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
           >
-            Healing with compassion. Recovery tailored for every individual &
-            family.
+            Experience a new standard of care at the luxury rehab centre in Salt Lake Kolkata. 
+            Healing with compassion, tailored for every individual & family.
           </motion.p>
 
           {/* CTA Buttons */}

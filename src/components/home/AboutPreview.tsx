@@ -24,6 +24,7 @@ export const AboutPreview = () => {
                 src={aboutImage}
                 alt="Premium healthcare at ASCEND"
                 className="w-full h-auto object-cover aspect-[4/3]"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
             </div>
@@ -47,16 +48,14 @@ export const AboutPreview = () => {
               <span className="gradient-text">to Recovery</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata,
-              offering full-scale recovery from substance abuse and behavioural
-              / lifestyle disorders including alcohol, drugs, screen addiction,
-              gambling, food disorders, workaholism, and more.
+              ASCEND is recognized as the best de-addiction centre in Kolkata West Bengal,
+              offering a premium rehabilitation experience in Salt Lake. We provide
+              full-scale recovery from substance abuse and behavioural disorders.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              Our compassionate team of psychiatrists, psychologists, and
-              counsellors provide personalized care using the globally proven
-              12-Step recovery model, combined with individual and group therapy
-              sessions in a structured, supportive environment.
+              As an affordable drug rehab in Kolkata West Bengal, our compassionate 
+              team of psychiatrists and counsellors provide personalized care using 
+              the globally proven 12-Step recovery model in a supportive environment.
             </p>
             <Link
               to="/about"

@@ -48,6 +48,7 @@ export const Footer = () => {
               src={logo}
               alt="ASCEND"
               className="h-30 sm:h-25 w-auto mb-4 sm:mb-6"
+              loading="lazy"
             />
             <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-6">
               ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata,
@@ -179,7 +180,8 @@ export const Footer = () => {
                 </span>
               </a>
             </p>
-            <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-background/50">
+            <div className="flex flex-col items-center md:items-end gap-1 text-xs sm:text-sm text-background/50">
+              <span>Best Premium Affordable rehub & De-addiction center saltlake kolkata</span>
               <span>Best Rehabilitation Centre in Kolkata</span>
             </div>
           </div>

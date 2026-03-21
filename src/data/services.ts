@@ -29,7 +29,7 @@ export const services: Service[] = [
     title: "Psychological & Psychiatric OPD",
     subtitle: "Expert Mental Health Consultations",
     description:
-      "Our outpatient department provides comprehensive psychiatric evaluations and psychological assessments conducted by experienced professionals. We offer evidence-based treatments for a wide range of mental health conditions including depression, anxiety, bipolar disorder, and addiction-related issues.",
+      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department provides comprehensive psychiatric evaluations and psychological assessments conducted by experienced professionals. We offer evidence-based treatments for depression, anxiety, and addiction-related issues.",
     features: [
       "Initial psychiatric evaluation",
       "Psychological testing and assessment",
@@ -45,7 +45,7 @@ export const services: Service[] = [
     title: "Premium In-House Rehabilitation",
     subtitle: "Residential Recovery Program",
     description:
-      "Our flagship residential rehabilitation program offers a structured, supportive environment for comprehensive recovery. Patients benefit from 24/7 professional care, therapeutic activities, and a community of individuals on similar journeys to sobriety.",
+      "Recognized as the best rehabilitation centre in West Bengal, our flagship residential program offers a structured, supportive environment for comprehensive recovery. Patients benefit from 24/7 professional care and a community of individuals on similar journeys.",
     features: [
       "24/7 medical supervision",
       "Individual and group therapy",

@@ -68,8 +68,8 @@ const About = () => {
               About ASCEND
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-              Redefining the approach to recovery with compassion, expertise,
-              and unwavering commitment to your wellbeing.
+              As the best rehabilitation centre in West Bengal, we redefine recovery 
+              with compassion, expertise, and a commitment to your wellbeing.
             </p>
           </motion.div>
         </div>
@@ -118,10 +118,9 @@ const About = () => {
                   unique journey and circumstances.
                 </p>
                 <p>
-                  The 12-Step philosophy forms the foundation of our treatment
-                  approach, complemented by evidence-based psychiatric care,
-                  individual and group therapy, and holistic wellness practices.
-                  This combination has helped thousands find lasting recovery.
+                  As a leading stress management and anxiety clinic in Kolkata, we 
+                  integrate 12-Step philosophy with evidence-based psychiatric care 
+                  and holistic wellness to help thousands find lasting recovery.
                 </p>
               </div>
             </motion.div>

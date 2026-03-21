@@ -27,8 +27,9 @@ export const ServicesOverview = () => {
             <span className="gradient-text">Programs & Care</span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-md">
-            From initial assessment to long-term recovery support, we offer a
-            complete spectrum of rehabilitation services tailored to your needs.
+            As a premium detox facility in Kolkata, we offer a complete 
+            spectrum of rehabilitation services tailored to your needs, 
+            from initial assessment to long-term recovery support.
           </p>
         </motion.div>
 
@@ -51,6 +52,7 @@ export const ServicesOverview = () => {
                       src={service.image}
                       alt={service.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      loading="lazy"
                     />
                   </div>
 
