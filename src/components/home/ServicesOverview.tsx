@@ -1,7 +1,15 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Brain, Home, Building, Sun, Users, Heart } from "lucide-react";
+import {
+  ArrowRight,
+  Brain,
+  Home,
+  Building,
+  Sun,
+  Users,
+  Heart,
+} from "lucide-react";
 import serviceOpd from "@/assets/service-opd.jpg";
 import serviceTherapy from "@/assets/service-therapy.jpg";
 import serviceFamily from "@/assets/service-family.jpg";
@@ -74,7 +82,7 @@ export const ServicesOverview = () => {
             <br />
             <span className="gradient-text">Programs & Care</span>
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg">
+          <p className="text-muted-foreground text-base sm:text-md">
             From initial assessment to long-term recovery support, we offer a
             complete spectrum of rehabilitation services tailored to your needs.
           </p>

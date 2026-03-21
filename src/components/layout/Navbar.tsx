@@ -50,7 +50,7 @@ export const Navbar = () => {
               <img
                 src={logo}
                 alt="ASCEND Premium Rehabilitation Centre"
-                className="h-12 sm:h-14 md:h-16 w-auto transition-transform duration-300 group-hover:scale-105"
+                className="h-30 sm:h-35 md:h-35 w-auto transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
 

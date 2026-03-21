@@ -40,10 +40,15 @@ export const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <img src={logo} alt="ASCEND" className="h-12 sm:h-14 w-auto mb-4 sm:mb-6" />
+            <img
+              src={logo}
+              alt="ASCEND"
+              className="h-12 sm:h-14 w-auto mb-4 sm:mb-6"
+            />
             <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-6">
               ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata,
-              offering world-class recovery programs with compassion and expertise.
+              offering world-class recovery programs with compassion and
+              expertise.
             </p>
             <p className="text-xs text-background/50 italic">
               Redefining the Approach to Recovery
@@ -52,7 +57,9 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">Quick Links</h4>
+            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
+              Quick Links
+            </h4>
             <ul className="space-y-2 sm:space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.path}>
@@ -69,7 +76,9 @@ export const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">Our Services</h4>
+            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
+              Our Services
+            </h4>
             <ul className="space-y-2 sm:space-y-3">
               {services.map((service) => (
                 <li key={service}>
@@ -81,7 +90,9 @@ export const Footer = () => {
 
           {/* Contact Info */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">Contact Us</h4>
+            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
+              Contact Us
+            </h4>
             <ul className="space-y-3 sm:space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
@@ -125,7 +136,13 @@ export const Footer = () => {
         <div className="border-t border-background/10 mt-8 sm:mt-12 pt-6 sm:pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
             <p className="text-background/50 text-xs sm:text-sm text-center md:text-left">
-              © {new Date().getFullYear()} ASCEND – Premium Rehabilitation Centre. All Rights Reserved. || Developed & Maintained by <a href="https://teamdeos.co.in/" target="_blank"><span className="text-accent font-semibold">Digital Exposure Online Services</span></a>
+              © {new Date().getFullYear()} ASCEND – Premium Rehabilitation
+              Centre. || Developed & Maintained by{" "}
+              <a href="https://teamdeos.co.in/" target="_blank">
+                <span className="text-accent font-semibold">
+                  Digital Exposure Online Services
+                </span>
+              </a>
             </p>
             <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-background/50">
               <span>Best Rehabilitation Centre in Kolkata</span>

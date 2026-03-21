@@ -73,9 +73,9 @@ export const WhyAscend = () => {
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-background mt-2 sm:mt-3 mb-4 sm:mb-6">
             What Sets ASCEND Apart?
           </h2>
-          <p className="text-background/70 text-base sm:text-lg">
-            We combine clinical excellence with compassionate care to create a
-            truly transformative recovery experience.
+          <p className="text-background/70 text-base sm:text-xs md:text-lg">
+            We combine clinical excellence with compassionate care to create{" "}
+            <br />a truly transformative recovery experience.
           </p>
         </motion.div>
 
@@ -96,7 +96,9 @@ export const WhyAscend = () => {
                 <h3 className="font-display text-base sm:text-lg text-background mb-1">
                   {feature.title}
                 </h3>
-                <p className="text-background/60 text-xs sm:text-sm">{feature.description}</p>
+                <p className="text-background/60 text-xs sm:text-sm">
+                  {feature.description}
+                </p>
               </div>
             </motion.div>
           ))}

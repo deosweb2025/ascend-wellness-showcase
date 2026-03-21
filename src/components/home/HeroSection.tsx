@@ -49,7 +49,9 @@ export const HeroSection = () => {
           >
             Experience a New
             <br />
-            <span className="gradient-text-warm drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]">Standard of Care</span>
+            <span className="gradient-text-warm drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+              Standard of Care
+            </span>
           </motion.h1>
 
           {/* Subheading */}
@@ -57,9 +59,10 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.9 }}
-            className="text-primary-foreground/80 text-base sm:text-lg md:text-xl lg:text-2xl font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
+            className="text-primary-foreground/80 text-base sm:text-lg md:text-xl lg:text-lg font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
           >
-            Healing with compassion. Recovery tailored for every individual & family.
+            Healing with compassion. Recovery tailored for every individual &
+            family.
           </motion.p>
 
           {/* CTA Buttons */}
