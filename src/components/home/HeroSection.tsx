@@ -12,7 +12,8 @@ export const HeroSection = () => {
           src={heroImage}
           alt="ASCEND Premium Rehabilitation Centre"
           className="w-full h-full object-cover"
-          fetchPriority="high"
+          // @ts-ignore
+          fetchpriority="high"
           loading="eager"
         />
         <div className="hero-overlay absolute inset-0" />

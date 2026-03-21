@@ -246,7 +246,8 @@ const Gallery = () => {
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            fetchPriority="high"
+            // @ts-ignore
+            fetchpriority="high"
             loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/50 to-foreground/70" />
