@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, ArrowUp } from "lucide-react";
 import { motion } from "framer-motion";
 import logo from "@/assets/ascend-logo.png";
+import { services } from "@/data/services";
 
 const quickLinks = [
   { name: "Home", path: "/" },
@@ -12,13 +13,7 @@ const quickLinks = [
   { name: "Contact Us", path: "/contact" },
 ];
 
-const services = [
-  "Psychological & Psychiatric OPD",
-  "Premium In-House Rehabilitation",
-  "Outpatient Department",
-  "Post-Rehabilitation Daycare",
-  "Family Support & Counselling",
-];
+// Removed static services array, using shared data instead
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -43,7 +38,7 @@ export const Footer = () => {
             <img
               src={logo}
               alt="ASCEND"
-              className="h-12 sm:h-14 w-auto mb-4 sm:mb-6"
+              className="h-30 sm:h-25 w-auto mb-4 sm:mb-6"
             />
             <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-6">
               ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata,
@@ -81,8 +76,13 @@ export const Footer = () => {
             </h4>
             <ul className="space-y-2 sm:space-y-3">
               {services.map((service) => (
-                <li key={service}>
-                  <span className="text-background/70 text-sm">{service}</span>
+                <li key={service.id}>
+                  <Link
+                    to={`/services/${service.id}`}
+                    className="text-background/70 hover:text-background transition-colors duration-300 text-sm"
+                  >
+                    {service.title}
+                  </Link>
                 </li>
               ))}
             </ul>

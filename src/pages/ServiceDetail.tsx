@@ -1,0 +1,136 @@
+import { useParams, Navigate, Link } from "react-router-dom";
+import { services } from "@/data/services";
+import { PageLayout } from "@/components/layout";
+import { ServiceSidebar } from "@/components/layout/ServiceSidebar";
+import { motion } from "framer-motion";
+import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
+import { useEffect } from "react";
+
+const ServiceDetail = () => {
+  const { serviceId } = useParams();
+  const service = services.find((s) => s.id === serviceId);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [serviceId]);
+
+  if (!service) {
+    return <Navigate to="/services" replace />;
+  }
+
+  const Icon = service.icon;
+
+  return (
+    <PageLayout>
+      <div className="pt-24 sm:pt-32 pb-16 sm:pb-24">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+            {/* Sidebar - Desktop */}
+            <div className="hidden lg:block lg:w-1/3">
+              <ServiceSidebar />
+            </div>
+
+            {/* Main Content */}
+            <div className="lg:w-2/3">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <Link
+                  to="/services"
+                  className="inline-flex items-center text-primary hover:gap-2 transition-all duration-300 mb-6 group"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back to All Services
+                </Link>
+
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center">
+                    <Icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <div>
+                    <span className="text-primary text-sm uppercase tracking-widest font-medium">
+                      {service.subtitle}
+                    </span>
+                    <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground mt-1">
+                      {service.title}
+                    </h1>
+                  </div>
+                </div>
+
+                <div className="relative rounded-3xl overflow-hidden mb-10 shadow-elevated group">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="w-full h-auto aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                </div>
+
+                <div className="prose prose-lg max-w-none">
+                  <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+                    {service.description}
+                  </p>
+
+                  <h3 className="font-display text-2xl text-foreground mb-6">
+                    Key Features & Benefits
+                  </h3>
+                  <div className="grid sm:grid-cols-2 gap-4 mb-10">
+                    {service.features.map((feature, idx) => (
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.1 * idx }}
+                        className="flex items-start gap-3 p-4 bg-secondary/30 rounded-2xl border border-secondary/50"
+                      >
+                        <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-foreground/90 font-medium">
+                          {feature}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Mobile Sidebar - Visible on mobile/tablet */}
+                <div className="lg:hidden mt-12 mb-12">
+                  <ServiceSidebar />
+                </div>
+
+                <div className="bg-primary p-8 rounded-3xl text-center text-primary-foreground shadow-glow">
+                  <h3 className="font-display text-2xl mb-4">
+                    Take the First Step to Recovery
+                  </h3>
+                  <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
+                    Our intake coordinators are available to answer your questions
+                    and help you find the right level of care for yourself or a
+                    loved one.
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <Link
+                      to="/contact"
+                      className="w-full sm:w-auto px-8 py-4 bg-primary-foreground text-primary rounded-full font-bold hover:scale-105 transition-all shadow-elevated"
+                    >
+                      Book a Consultation
+                    </Link>
+                    <a
+                      href="tel:+917003623807"
+                      className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/30 rounded-full font-bold hover:bg-primary-foreground/10 transition-all"
+                    >
+                      <Phone className="w-5 h-5" />
+                      +91 7003 623 807
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </PageLayout>
+  );
+};
+
+export default ServiceDetail;

@@ -2,7 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import parallaxImage from "@/assets/hero-about.jpg";
+import parallaxImage from "@/assets/Recovery_Together.jpg";
 
 export const CTASection = () => {
   const ref = useRef(null);

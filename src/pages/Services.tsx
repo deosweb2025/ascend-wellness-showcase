@@ -1,210 +1,16 @@
-import { motion, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { useEffect } from "react";
 import { PageLayout } from "@/components/layout";
-import {
-  Brain,
-  Home,
-  Building,
-  Sun,
-  Users,
-  Heart,
-  GraduationCap,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { services } from "@/data/services";
 import heroImage from "@/assets/hero-services.jpg";
-import serviceOpd from "@/assets/service-opd.jpg";
-import serviceTherapy from "@/assets/service-therapy.jpg";
-import serviceFamily from "@/assets/service-family.jpg";
-import serviceDaycare from "@/assets/service-daycare.jpg";
-
-const services = [
-  {
-    id: "opd",
-    icon: Brain,
-    title: "Psychological & Psychiatric OPD",
-    subtitle: "Expert Mental Health Consultations",
-    description:
-      "Our outpatient department provides comprehensive psychiatric evaluations and psychological assessments conducted by experienced professionals. We offer evidence-based treatments for a wide range of mental health conditions including depression, anxiety, bipolar disorder, and addiction-related issues.",
-    features: [
-      "Initial psychiatric evaluation",
-      "Psychological testing and assessment",
-      "Medication management",
-      "Individual therapy sessions",
-      "Follow-up consultations",
-    ],
-    image: serviceOpd,
-  },
-  {
-    id: "rehabilitation",
-    icon: Home,
-    title: "Premium In-House Rehabilitation",
-    subtitle: "Residential Recovery Program",
-    description:
-      "Our flagship residential rehabilitation program offers a structured, supportive environment for comprehensive recovery. Patients benefit from 24/7 professional care, therapeutic activities, and a community of individuals on similar journeys to sobriety.",
-    features: [
-      "24/7 medical supervision",
-      "Individual and group therapy",
-      "12-Step program integration",
-      "Holistic wellness activities",
-      "Family involvement programs",
-    ],
-    image: serviceTherapy,
-  },
-  {
-    id: "outpatient",
-    icon: Building,
-    title: "Outpatient Department (OPD)",
-    subtitle: "Flexible Treatment Plans",
-    description:
-      "For those who need treatment while maintaining their daily responsibilities, our OPD offers flexible scheduling and comprehensive care. This program is ideal for individuals in early stages of recovery or those transitioning from residential treatment.",
-    features: [
-      "Flexible appointment scheduling",
-      "Intensive outpatient programs",
-      "Regular therapy sessions",
-      "Progress monitoring",
-      "Community support groups",
-    ],
-    image: serviceOpd,
-  },
-  {
-    id: "daycare",
-    icon: Sun,
-    title: "Post-Rehabilitation Daycare",
-    subtitle: "Continued Support for Lasting Recovery",
-    description:
-      "Our daycare program provides structured support during the crucial transition period after primary treatment. Patients engage in therapeutic activities, counseling sessions, and skill-building exercises while returning home each evening.",
-    features: [
-      "Daily therapeutic activities",
-      "Relapse prevention training",
-      "Life skills development",
-      "Peer support groups",
-      "Gradual reintegration support",
-    ],
-    image: serviceDaycare,
-  },
-  {
-    id: "family",
-    icon: Users,
-    title: "Family Support & Counselling",
-    subtitle: "Healing the Whole Family",
-    description:
-      "Addiction affects the entire family. Our family counseling program helps loved ones understand addiction, develop healthy boundaries, improve communication, and build a supportive environment that promotes lasting recovery.",
-    features: [
-      "Family therapy sessions",
-      "Education about addiction",
-      "Communication skills training",
-      "Boundary setting guidance",
-      "Support group referrals",
-    ],
-    image: serviceFamily,
-  },
-  {
-    id: "education",
-    icon: GraduationCap,
-    title: "Informal Education for Children",
-    subtitle: "Social Awareness Development",
-    description:
-      "We believe in prevention through education. Our informal education programs help children and young adults understand the risks of substance abuse and develop healthy coping mechanisms and decision-making skills.",
-    features: [
-      "Age-appropriate education",
-      "Interactive workshops",
-      "Peer mentoring programs",
-      "Social skills development",
-      "Community outreach",
-    ],
-    image: serviceTherapy,
-  },
-];
-
-const ServiceCard = ({
-  service,
-  index,
-  isReversed,
-}: {
-  service: (typeof services)[0];
-  index: number;
-  isReversed: boolean;
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  useEffect(() =>{
-        window.scrollTo(0,0);
-      },[]);
-  return (
-    <section
-      ref={ref}
-      id={service.id}
-      className={`section-padding ${index % 2 === 0 ? "bg-background" : "bg-secondary/30"}`}
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={`grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center ${
-            isReversed ? "lg:flex-row-reverse" : ""
-          }`}
-        >
-          {/* Image */}
-          <motion.div
-            initial={{ opacity: 0, x: isReversed ? 50 : -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className={isReversed ? "lg:order-2" : ""}
-          >
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-elevated">
-              <img
-                src={service.image}
-                alt={service.title}
-                className="w-full h-auto object-cover aspect-[4/3]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
-            </div>
-          </motion.div>
-
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, x: isReversed ? -50 : 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className={isReversed ? "lg:order-1" : ""}
-          >
-            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary/10 rounded-xl sm:rounded-2xl flex items-center justify-center mb-4 sm:mb-6">
-              <service.icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
-            </div>
-            <span className="text-primary text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
-              {service.subtitle}
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mt-2 mb-4 sm:mb-6">
-              {service.title}
-            </h2>
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-6 sm:mb-8">
-              {service.description}
-            </p>
-
-            {/* Features */}
-            <ul className="space-y-2 sm:space-y-3 mb-6 sm:mb-8">
-              {service.features.map((feature) => (
-                <li key={feature} className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-primary rounded-full flex-shrink-0" />
-                  <span className="text-foreground/80 text-sm sm:text-base">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-105 w-full sm:w-auto"
-            >
-              Book Consultation
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const Services = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <PageLayout>
       {/* Hero Section */}
@@ -234,15 +40,43 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Services */}
-      {services.map((service, index) => (
-        <ServiceCard
-          key={service.id}
-          service={service}
-          index={index}
-          isReversed={index % 2 !== 0}
-        />
-      ))}
+      {/* Services Grid */}
+      <section className="section-padding bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group relative bg-secondary/30 rounded-3xl p-8 border border-secondary/50 hover:bg-secondary/50 transition-all duration-300 flex flex-col h-full"
+                >
+                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <Icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <h3 className="font-display text-2xl text-foreground mb-4">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground text-base leading-relaxed mb-8 flex-grow line-clamp-3">
+                    {service.description}
+                  </p>
+                  <Link
+                    to={`/services/${service.id}`}
+                    className="inline-flex items-center text-primary font-medium group/link"
+                  >
+                    Explore Service
+                    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover/link:translate-x-2" />
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="section-padding bg-primary">

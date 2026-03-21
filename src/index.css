@@ -106,11 +106,16 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "kern" 1, "liga" 1;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
   }
 
   h1,
