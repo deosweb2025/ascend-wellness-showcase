@@ -22,7 +22,7 @@ const ServiceDetail = () => {
 
   return (
     <PageLayout>
-      <div className="pt-24 sm:pt-32 pb-16 sm:pb-24">
+      <div className="pt-40 sm:pt-48 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
             {/* Sidebar - Desktop */}

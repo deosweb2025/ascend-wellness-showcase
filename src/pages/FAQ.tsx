@@ -70,7 +70,7 @@ const FAQ = () => {
   return (
     <PageLayout>
       {/* Hero Section */}
-      <section className="bg-secondary/50 pt-24 sm:pt-32 pb-12 sm:pb-16">
+      <section className="bg-secondary/50 pt-40 md:pt-48 pb-12 sm:pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

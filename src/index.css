@@ -197,14 +197,14 @@
   /* Hero overlay */
   .hero-overlay {
     background: linear-gradient(to bottom,
-        hsla(200, 25%, 10%, 0.5) 0%,
-        hsl(200 25% 10% / 0.6) 50%,
-        hsl(200 25% 10% / 0.7) 100%);
+        hsla(200, 25%, 10%, 0.6) 0%,
+        hsl(200 25% 10% / 0.7) 50%,
+        hsl(200 25% 10% / 0.8) 100%);
   }
 
   /* Premium section spacing */
   .section-padding {
-    @apply py-20 md:py-28 lg:py-36;
+    @apply py-16 md:py-24 lg:py-32;
   }
 
   .section-padding-sm {
@@ -419,7 +419,7 @@
 
 /* Smooth scroll for anchor links */
 html {
-  scroll-padding-top: 100px;
+  scroll-padding-top: 160px;
 }
 
 /* Custom scrollbar */

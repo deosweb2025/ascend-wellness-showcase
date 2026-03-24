@@ -181,8 +181,10 @@ export const Footer = () => {
               </a>
             </p>
             <div className="flex flex-col items-center md:items-end gap-1 text-xs sm:text-sm text-background/50">
-              <span>Best Premium Affordable rehub & De-addiction center saltlake kolkata</span>
-              <span>Best Rehabilitation Centre in Kolkata</span>
+              <span>
+                Best Premium Affordable Rehabilitation & De-addiction center
+                saltlake kolkata
+              </span>
             </div>
           </div>
         </div>

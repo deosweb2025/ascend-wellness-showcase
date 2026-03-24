@@ -256,7 +256,7 @@ const Gallery = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20 sm:pt-24"
+          className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40"
         >
           <div className="text-reveal">
             <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-primary-foreground mb-4 sm:mb-6 tracking-tight">

@@ -39,18 +39,18 @@ export const Navbar = () => {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled || !isHomePage
-            ? "bg-background/95 backdrop-blur-md shadow-soft py-3"
-            : "bg-transparent py-5"
+            ? "bg-background/95 backdrop-blur-md shadow-soft py-2"
+            : "bg-transparent py-3"
         }`}
       >
         <div className="container mx-auto px-3 sm:px-4 lg:px-8">
           <nav className="flex items-center justify-between">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 sm:gap-3 group">
+            <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
               <img
                 src={logo}
                 alt="ASCEND Premium Rehabilitation Centre"
-                className="h-30 sm:h-35 md:h-35 w-auto transition-transform duration-300 group-hover:scale-105"
+                className="h-auto max-h-20 sm:max-h-25 md:h-30 md:max-h-none w-auto max-w-[65vw] md:max-w-none object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
 
@@ -93,7 +93,7 @@ export const Navbar = () => {
               aria-label="Toggle mobile menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6 text-black" />
+                <X className="w-6 h-6 text-foreground" />
               ) : (
                 <Menu className="w-6 h-6" />
               )}
@@ -116,7 +116,7 @@ export const Navbar = () => {
               className="absolute inset-0 bg-foreground/20 backdrop-blur-sm"
               onClick={() => setIsMobileMenuOpen(false)}
             />
-            <div className="absolute right-0 top-0 bottom-0 w-72 sm:w-80 max-w-[90vw] bg-background shadow-elevated p-6 sm:p-8 pt-20 sm:pt-24">
+            <div className="absolute right-0 top-0 bottom-0 w-72 sm:w-80 max-w-[90vw] bg-background shadow-elevated p-6 sm:p-8 pt-32 sm:pt-36">
               <nav className="flex flex-col gap-6">
                 {navLinks.map((link, index) => (
                   <motion.div
