@@ -25,6 +25,18 @@ import dinner1 from "@/assets/gallery/dinner1.jpg";
 import dinner2 from "@/assets/gallery/dinner2.jpg";
 import dinner3 from "@/assets/gallery/dinner3.jpg";
 
+// Doctor Consultation Images
+import doc1 from "@/assets/AddPhotos/Doctor Consultation1.jpg";
+import doc2 from "@/assets/AddPhotos/Doctor Consultation2.jpg";
+import doc3 from "@/assets/AddPhotos/Doctor Cosultation3.jpg";
+import doc4 from "@/assets/AddPhotos/Dotor Consultation4.jpg";
+import doc5 from "@/assets/AddPhotos/Doctor Cosultation5.jpg";
+import doc6 from "@/assets/AddPhotos/Doctor Consultation6.jpg";
+import doc7 from "@/assets/AddPhotos/Doctor Consultation7.jpg";
+import doc8 from "@/assets/AddPhotos/Doctor Cosultation8.jpg";
+import doc9 from "@/assets/AddPhotos/Doctor Consultation9.jpg";
+import doc10 from "@/assets/AddPhotos/Doctor Consultation10.jpg";
+
 type GalleryImage = {
   src: string;
   title: string;
@@ -33,7 +45,7 @@ type GalleryImage = {
   featured?: boolean;
 };
 
-type Tab = "all" | "interior" | "food" | "accommodation" | "common";
+type Tab = "all" | "interior" | "food" | "accommodation" | "common" | "doctor";
 
 const interiorImages: GalleryImage[] = [
   { 
@@ -141,7 +153,20 @@ const foodImages: GalleryImage[] = [
   },
 ];
 
-const allImages = [...interiorImages, ...foodImages];
+const doctorImages: GalleryImage[] = [
+  { src: doc1, title: "Psychiatric Evaluation", category: "Doctor Consultation", description: "Comprehensive psychological and psychiatric evaluations by our expert team.", featured: true },
+  { src: doc2, title: "One-on-One Therapy", category: "Doctor Consultation" },
+  { src: doc3, title: "Counseling Session", category: "Doctor Consultation", description: "Personalized therapeutic interventions." },
+  { src: doc4, title: "Medical Assessment", category: "Doctor Consultation" },
+  { src: doc5, title: "Therapeutic Guidance", category: "Doctor Consultation" },
+  { src: doc6, title: "Doctor Follow-up", category: "Doctor Consultation" },
+  { src: doc7, title: "Specialist Consultation", category: "Doctor Consultation", featured: true },
+  { src: doc8, title: "Mental Health Check-in", category: "Doctor Consultation" },
+  { src: doc9, title: "Care Strategy Meeting", category: "Doctor Consultation" },
+  { src: doc10, title: "Patient Assessment", category: "Doctor Consultation" },
+];
+
+const allImages = [...interiorImages, ...foodImages, ...doctorImages];
 
 const Gallery = () => {
   useEffect(() =>{
@@ -155,6 +180,7 @@ const Gallery = () => {
 
   const categories = [
     { id: "all", label: "All Photos", count: allImages.length },
+    { id: "doctor", label: "Doctor Consultation", count: doctorImages.length },
     { id: "interior", label: "Interior", count: interiorImages.length },
     { id: "food", label: "Food", count: foodImages.length },
     { id: "accommodation", label: "Accommodation", count: interiorImages.filter(img => img.category === "Accommodation").length },
@@ -163,13 +189,15 @@ const Gallery = () => {
 
   const filteredImages = activeTab === "all" 
     ? allImages 
-    : activeTab === "interior" 
-      ? interiorImages 
-      : activeTab === "food" 
-        ? foodImages 
-        : activeTab === "accommodation"
-          ? interiorImages.filter(img => img.category === "Accommodation")
-          : interiorImages.filter(img => img.category === "Common Areas");
+    : activeTab === "doctor"
+      ? doctorImages
+      : activeTab === "interior" 
+        ? interiorImages 
+        : activeTab === "food" 
+          ? foodImages 
+          : activeTab === "accommodation"
+            ? interiorImages.filter(img => img.category === "Accommodation")
+            : interiorImages.filter(img => img.category === "Common Areas");
 
   const featuredImages = allImages.filter(img => img.featured);
 
@@ -351,7 +379,7 @@ const Gallery = () => {
                 }`}
               >
                 <span className="hidden sm:inline">{category.label}</span>
-                <span className="sm:hidden">{category.id === "all" ? "All" : category.id === "interior" ? "Interior" : category.id === "food" ? "Food" : category.id === "accommodation" ? "Rooms" : "Common"}</span>
+                <span className="sm:hidden">{category.id === "all" ? "All" : category.id === "doctor" ? "Doctors" : category.id === "interior" ? "Interior" : category.id === "food" ? "Food" : category.id === "accommodation" ? "Rooms" : "Common"}</span>
                 <span className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs ${
                   activeTab === category.id 
                     ? "bg-primary-foreground/20 text-primary-foreground"
