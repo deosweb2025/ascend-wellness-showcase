@@ -37,6 +37,16 @@ import doc8 from "@/assets/AddPhotos/Doctor Cosultation8.jpg";
 import doc9 from "@/assets/AddPhotos/Doctor Consultation9.jpg";
 import doc10 from "@/assets/AddPhotos/Doctor Consultation10.jpg";
 
+// New Categorized Images
+import acc1 from "@/assets/AddPhotos/Accommodation1.jpg";
+import acc2 from "@/assets/AddPhotos/Accommodation2.jpg";
+import acc3 from "@/assets/AddPhotos/Accommodation3.jpg";
+import ca1 from "@/assets/AddPhotos/CommonArea1.jpg";
+import ca2 from "@/assets/AddPhotos/CommonArea2.jpg";
+import ca3 from "@/assets/AddPhotos/CommonArea3.jpg";
+import ca4 from "@/assets/AddPhotos/CommonArea4.jpg";
+import lunchNew from "@/assets/AddPhotos/Lunch.jpg";
+
 type GalleryImage = {
   src: string;
   title: string;
@@ -108,6 +118,13 @@ const interiorImages: GalleryImage[] = [
     category: "Common Areas",
     description: "Professional kitchen preparing healthy, balanced meals"
   },
+  { src: acc1, title: "Premium Room", category: "Accommodation", description: "Modern and comfortable living spaces" },
+  { src: acc2, title: "Comfortable Living", category: "Accommodation" },
+  { src: acc3, title: "Restful Space", category: "Accommodation" },
+  { src: ca1, title: "Lounge Area", category: "Common Areas", description: "Relaxing areas for informal gatherings" },
+  { src: ca2, title: "Recreation Area", category: "Common Areas" },
+  { src: ca3, title: "Support Area", category: "Common Areas" },
+  { src: ca4, title: "Community Space", category: "Common Areas" },
 ];
 
 const foodImages: GalleryImage[] = [
@@ -151,6 +168,7 @@ const foodImages: GalleryImage[] = [
     title: "Evening Meal", 
     category: "Food"
   },
+  { src: lunchNew, title: "Nutritious Lunch", category: "Food", description: "Healthy and balanced midday meals" },
 ];
 
 const doctorImages: GalleryImage[] = [
