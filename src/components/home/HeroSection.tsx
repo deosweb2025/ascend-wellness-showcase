@@ -12,7 +12,7 @@ export const HeroSection = () => {
           src={heroImage}
           alt="ASCEND Premium Rehabilitation Centre"
           className="w-full h-full object-cover"
-          // @ts-ignore
+          // @ts-expect-error: fetchpriority is not in React 18 types yet
           fetchpriority="high"
           loading="eager"
         />

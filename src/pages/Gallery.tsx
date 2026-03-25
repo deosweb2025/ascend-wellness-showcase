@@ -292,7 +292,7 @@ const Gallery = () => {
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
-            // @ts-ignore
+            // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
           />

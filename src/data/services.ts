@@ -7,10 +7,12 @@ import {
   GraduationCap,
   type LucideIcon,
 } from "lucide-react";
-import serviceOpd from "@/assets/service-opd.jpg";
-import serviceTherapy from "@/assets/service-therapy.jpg";
-import serviceFamily from "@/assets/service-family.jpg";
-import serviceDaycare from "@/assets/service-daycare.jpg";
+import serviceOpd from "@/assets/service/Psychological & Psychiatric OPD.jpg";
+import serviceRehabilitation from "@/assets/service/Premium In-House Rehabilitation.jpg";
+import serviceOutpatient from "@/assets/service/Outpatient Department (OPD).jpg";
+import serviceDaycare from "@/assets/service/Post-Rehabilitation Daycare.jpg";
+import serviceFamily from "@/assets/service/Family Support & Counselling.jpg";
+import serviceEducation from "@/assets/service/Informal Education for Children.jpg";
 
 export interface Service {
   id: string;
@@ -53,7 +55,7 @@ export const services: Service[] = [
       "Holistic wellness activities",
       "Family involvement programs",
     ],
-    image: serviceTherapy,
+    image: serviceRehabilitation,
   },
   {
     id: "outpatient",
@@ -69,7 +71,7 @@ export const services: Service[] = [
       "Progress monitoring",
       "Community support groups",
     ],
-    image: serviceOpd,
+    image: serviceOutpatient,
   },
   {
     id: "daycare",
@@ -117,6 +119,6 @@ export const services: Service[] = [
       "Social skills development",
       "Community outreach",
     ],
-    image: serviceTherapy,
+    image: serviceEducation,
   },
 ];
