@@ -7,12 +7,12 @@ import {
   GraduationCap,
   type LucideIcon,
 } from "lucide-react";
-import serviceOpd from "@/assets/service/Psychological & Psychiatric OPD.jpg";
-import serviceRehabilitation from "@/assets/service/Premium In-House Rehabilitation.jpg";
-import serviceOutpatient from "@/assets/service/Outpatient Department (OPD).jpg";
-import serviceDaycare from "@/assets/service/Post-Rehabilitation Daycare.jpg";
-import serviceFamily from "@/assets/service/Family Support & Counselling.jpg";
-import serviceEducation from "@/assets/service/Informal Education for Children.jpg";
+import serviceOpd from "@/assets/service/service-psychological-opd.jpg";
+import serviceRehabilitation from "@/assets/service/service-rehabilitation.jpg";
+import serviceOutpatient from "@/assets/service/service-outpatient-opd.jpg";
+import serviceDaycare from "@/assets/service/service-daycare.jpg";
+import serviceFamily from "@/assets/service/service-family-support.jpg";
+import serviceEducation from "@/assets/service/service-education.jpg";
 
 export interface Service {
   id: string;
