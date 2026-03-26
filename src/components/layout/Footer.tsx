@@ -47,7 +47,7 @@ export const Footer = () => {
             <img
               src={logo}
               alt="ASCEND"
-              className="h-30 sm:h-25 w-auto mb-4 sm:mb-6"
+              className="block h-24 sm:h-28 w-auto mb-2"
               loading="lazy"
             />
             <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-6">
