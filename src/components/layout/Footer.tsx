@@ -52,7 +52,7 @@ export const Footer = () => {
             />
             <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-6">
               ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata,
-              offering world-class recovery programs with compassion and
+              offering world-class recovery programmes with compassion and
               expertise.
             </p>
             <div className="flex items-center gap-4 mt-2">
@@ -182,8 +182,8 @@ export const Footer = () => {
             </p>
             <div className="flex flex-col items-center md:items-end gap-1 text-xs sm:text-sm text-background/50">
               <span>
-                Best Premium Affordable Rehabilitation & De-addiction center
-                saltlake kolkata
+                Best Premium Affordable Rehabilitation & De-Addiction Centre,
+                Saltlake, Kolkata
               </span>
             </div>
           </div>

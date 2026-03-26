@@ -34,7 +34,7 @@ const Services = () => {
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
               Providing expert alcohol de-addiction treatment for youth & teenagers 
-              alongside comprehensive rehabilitation programs designed for your journey.
+              alongside comprehensive rehabilitation programmes designed for your journey.
             </p>
           </motion.div>
         </div>

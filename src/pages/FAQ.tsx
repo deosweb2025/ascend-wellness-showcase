@@ -17,19 +17,19 @@ const faqs = [
       "ASCEND treats a wide range of addictions including alcohol, drugs, prescription medications, screen/internet addiction, gambling, food disorders, workaholism, and other behavioural addictions. Our comprehensive approach addresses both substance abuse and lifestyle disorders.",
   },
   {
-    question: "How long is the rehabilitation program?",
+    question: "How long is the rehabilitation programme?",
     answer:
-      "The duration of our rehabilitation program varies based on individual needs. Our residential program typically ranges from 30 to 90 days, with many patients benefiting from extended care. We also offer flexible outpatient options for those who need to maintain their daily responsibilities.",
+      "The duration of our rehabilitation programme varies based on individual needs. Our residential programme typically ranges from 30 to 90 days, with many patients benefiting from extended care. We also offer flexible outpatient options for those who need to maintain their daily responsibilities.",
   },
   {
-    question: "What is the 12-Step program?",
+    question: "What is the 12-Step programme?",
     answer:
-      "The 12-Step program is a set of guiding principles outlining a course of action for recovery from addiction. Originally developed by Alcoholics Anonymous, it has been adapted for various forms of addiction. At ASCEND, we integrate these principles with evidence-based therapeutic approaches for comprehensive care.",
+      "The 12-Step programme is a set of guiding principles outlining a course of action for recovery from addiction. Originally developed by Alcoholics Anonymous, it has been adapted for various forms of addiction. At ASCEND, we integrate these principles with evidence-based therapeutic approaches for comprehensive care.",
   },
   {
     question: "Is family involvement part of the treatment?",
     answer:
-      "Yes, family involvement is a crucial component of our treatment approach. We offer family counselling sessions, education programs, and support groups to help families understand addiction, improve communication, and create a supportive home environment for lasting recovery.",
+      "Yes, family involvement is a crucial component of our treatment approach. We offer family counselling sessions, education programmes, and support groups to help families understand addiction, improve communication, and create a supportive home environment for lasting recovery.",
   },
   {
     question: "What amenities are available at the centre?",
@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "What makes ASCEND different from other rehabilitation centres?",
     answer:
-      "ASCEND combines luxury amenities with world-class medical care. Our multidisciplinary team of psychiatrists, psychologists, and counsellors provides personalized treatment plans. We focus on the 12-Step philosophy, individual and group therapy, holistic wellness practices, and long-term recovery support.",
+      "ASCEND combines luxury amenities with world-class medical care. Our multidisciplinary team of psychiatrists, psychologists, and counsellors provides personalised treatment plans. We focus on the 12-Step philosophy, individual and group therapy, holistic wellness practices, and long-term recovery support.",
   },
   {
     question: "Can I visit the facility before admission?",
@@ -57,9 +57,9 @@ const faqs = [
       "Yes, we encourage prospective patients and their families to visit our facility before making a decision. Please contact us to schedule a tour and consultation with our admissions team.",
   },
   {
-    question: "What support is available after completing the program?",
+    question: "What support is available after completing the programme?",
     answer:
-      "We offer comprehensive aftercare support including our daycare program, outpatient services, alumni support groups, and ongoing counselling. Recovery is a lifelong journey, and we remain committed to supporting our patients long after they complete the primary program.",
+      "We offer comprehensive aftercare support including our daycare programme, outpatient services, alumni support groups, and ongoing counselling. Recovery is a lifelong journey, and we remain committed to supporting our patients long after they complete the primary programme.",
   },
 ];
 
@@ -85,7 +85,7 @@ const FAQ = () => {
               Frequently Asked Questions
             </h1>
             <p className="text-muted-foreground text-base sm:text-lg px-2">
-              Find answers to common questions about our programs, facilities,
+              Find answers to common questions about our programmes, facilities,
               and the recovery process at ASCEND.
             </p>
           </motion.div>

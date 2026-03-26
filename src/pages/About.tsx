@@ -29,7 +29,7 @@ const values = [
     icon: Target,
     title: "Excellence",
     description:
-      "We maintain the highest standards of clinical care and continuously improve our programs.",
+      "We maintain the highest standards of clinical care and continuously improve our programmes.",
   },
 ];
 
@@ -140,7 +140,7 @@ const About = () => {
               className="text-center mb-8 sm:mb-12"
             >
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mb-4 sm:mb-6">
-                The 12-Step Programming
+                The 12-Step Programme
               </h2>
               <p className="text-muted-foreground text-base sm:text-lg px-2">
                 A globally proven framework for lasting recovery
@@ -156,7 +156,7 @@ const About = () => {
             >
               <div className="space-y-4 sm:space-y-6 text-muted-foreground leading-relaxed text-sm sm:text-base">
                 <p>
-                  The 12-Step program, originally developed for alcohol addiction,
+                  The 12-Step programme, originally developed for alcohol addiction,
                   has been adapted and proven effective for countless forms of
                   addictive behaviour. At ASCEND, we integrate these timeless
                   principles with modern therapeutic techniques.

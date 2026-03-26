@@ -11,7 +11,7 @@ import doubleBed2 from "@/assets/gallery/double-bed.png";
 import fiveSharing from "@/assets/gallery/fivesharing.jpg";
 import fiveSharing2 from "@/assets/gallery/fivesharing2.png";
 import dormitory from "@/assets/gallery/dormitory.png";
-import dormitory2 from "@/assets/gallery/dormatory2.png";
+import dormitory2 from "@/assets/gallery/dormitory2.png";
 import dining from "@/assets/gallery/dining.jpg";
 import classroom from "@/assets/gallery/classroom.jpg";
 import kitchen from "@/assets/gallery/kitchen.jpg";
@@ -28,12 +28,12 @@ import dinner3 from "@/assets/gallery/dinner3.jpg";
 // Doctor Consultation Images
 import doc1 from "@/assets/AddPhotos/Doctor Consultation1.jpg";
 import doc2 from "@/assets/AddPhotos/Doctor Consultation2.jpg";
-import doc3 from "@/assets/AddPhotos/Doctor Cosultation3.jpg";
-import doc4 from "@/assets/AddPhotos/Dotor Consultation4.jpg";
-import doc5 from "@/assets/AddPhotos/Doctor Cosultation5.jpg";
+import doc3 from "@/assets/AddPhotos/Doctor Consultation3.jpg";
+import doc4 from "@/assets/AddPhotos/Doctor Consultation4.jpg";
+import doc5 from "@/assets/AddPhotos/Doctor Consultation5.jpg";
 import doc6 from "@/assets/AddPhotos/Doctor Consultation6.jpg";
 import doc7 from "@/assets/AddPhotos/Doctor Consultation7.jpg";
-import doc8 from "@/assets/AddPhotos/Doctor Cosultation8.jpg";
+import doc8 from "@/assets/AddPhotos/Doctor Consultation8.jpg";
 import doc9 from "@/assets/AddPhotos/Doctor Consultation9.jpg";
 import doc10 from "@/assets/AddPhotos/Doctor Consultation10.jpg";
 
@@ -174,7 +174,7 @@ const foodImages: GalleryImage[] = [
 const doctorImages: GalleryImage[] = [
   { src: doc1, title: "Psychiatric Evaluation", category: "Doctor Consultation", description: "Comprehensive psychological and psychiatric evaluations by our expert team.", featured: true },
   { src: doc2, title: "One-on-One Therapy", category: "Doctor Consultation" },
-  { src: doc3, title: "Counseling Session", category: "Doctor Consultation", description: "Personalized therapeutic interventions." },
+  { src: doc3, title: "Counselling Session", category: "Doctor Consultation", description: "Personalised therapeutic interventions." },
   { src: doc4, title: "Medical Assessment", category: "Doctor Consultation" },
   { src: doc5, title: "Therapeutic Guidance", category: "Doctor Consultation" },
   { src: doc6, title: "Doctor Follow-up", category: "Doctor Consultation" },

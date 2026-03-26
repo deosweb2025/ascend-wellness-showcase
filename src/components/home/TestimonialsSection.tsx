@@ -7,25 +7,25 @@ const testimonials = [
     name: "Arunima Das",
     location: "Guwahati, Assam",
     quote:
-      "ASCEND gave my son a second chance at life. The compassionate care and structured program helped him overcome his addiction. We are forever grateful to the entire team.",
+      "ASCEND gave my son a second chance at life. Their compassionate care and structured programme helped him overcome his addiction. We are forever grateful to the entire team.",
   },
   {
     name: "Tashi Lepcha",
     location: "Gangtok, Sikkim",
     quote:
-      "The 12-step program and individual therapy sessions were transformative. The staff truly cares about every patient's recovery journey. Highly recommend for anyone seeking professional help.",
+      "The 12-step programme and individual therapy sessions were transformative. The staff truly cares about each patient's recovery journey. Highly recommended for anyone seeking professional help.",
   },
   {
     name: "Rupam Debbarma",
     location: "Agartala, Tripura",
     quote:
-      "After struggling for years, ASCEND's holistic approach finally helped me break free. The family counselling also helped my loved ones understand and support my recovery.",
+      "“After years of struggling, ASCEND’s holistic and personalised approach helped me break free from addiction. Their family counselling sessions empowered my loved ones with understanding and support, making my recovery journey stronger and more sustainable.",
   },
   {
     name: "Sultanath Saikh",
     location: "Kochi, Kerala",
     quote:
-      "World-class facility with exceptional medical care. The combination of psychiatric treatment and therapeutic activities created the perfect environment for healing.",
+      "World-class facility with exceptional medical care. The combination of psychiatric treatment and therapeutic activities created the perfect environment for thorough healing.",
   },
 ];
 
@@ -41,9 +41,12 @@ export const TestimonialsSection = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const next = () => setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+  const next = () =>
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   const prev = () =>
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+    );
 
   return (
     <section ref={ref} className="section-padding bg-background">

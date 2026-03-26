@@ -25,7 +25,7 @@ const stats = [
     icon: Sparkles,
     value: 100,
     suffix: "%",
-    label: "Holistic Programs",
+    label: "Holistic Programmes",
   },
 ];
 

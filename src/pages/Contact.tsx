@@ -256,8 +256,8 @@ const Contact = () => {
                       <option value="Psychiatric Consultation">
                         Psychiatric Consultation
                       </option>
-                      <option value="Rehabilitation Program">
-                        Rehabilitation Program
+                      <option value="Rehabilitation Programme">
+                        Rehabilitation Programme
                       </option>
                       <option value="Outpatient Treatment">
                         Outpatient Treatment

@@ -24,7 +24,7 @@ export const ServicesOverview = () => {
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-foreground mt-2 sm:mt-3 mb-4 sm:mb-6">
             Comprehensive Recovery
             <br />
-            <span className="gradient-text">Programs & Care</span>
+            <span className="gradient-text">Programmes & Care</span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-md">
             As a premium detox facility in Kolkata, we offer a complete 

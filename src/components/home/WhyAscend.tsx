@@ -14,12 +14,12 @@ const features = [
   {
     icon: Users,
     title: "Expert Team",
-    description: "Psychiatrists, Psychologists & Counsellors",
+    description: "Psychiatrists, Psychologists, Peer Motivators & Counsellors",
   },
   {
     icon: Repeat,
     title: "12-Step Model",
-    description: "Globally Proven Recovery Program",
+    description: "Globally Proven Recovery Programme",
   },
   {
     icon: UserCheck,

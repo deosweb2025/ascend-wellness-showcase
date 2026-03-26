@@ -45,15 +45,15 @@ export const services: Service[] = [
     id: "rehabilitation",
     icon: Home,
     title: "Premium In-House Rehabilitation",
-    subtitle: "Residential Recovery Program",
+    subtitle: "Residential Recovery Programme",
     description:
-      "Recognized as the best rehabilitation centre in West Bengal, our flagship residential program offers a structured, supportive environment for comprehensive recovery. Patients benefit from 24/7 professional care and a community of individuals on similar journeys.",
+      "Recognised as the best rehabilitation centre in West Bengal, our flagship residential programme offers a structured, supportive environment for comprehensive recovery. Patients benefit from 24/7 professional care and a community of individuals on similar journeys.",
     features: [
       "24/7 medical supervision",
       "Individual and group therapy",
-      "12-Step program integration",
+      "12-Step programme integration",
       "Holistic wellness activities",
-      "Family involvement programs",
+      "Family involvement programmes",
     ],
     image: serviceRehabilitation,
   },
@@ -63,10 +63,10 @@ export const services: Service[] = [
     title: "Outpatient Department (OPD)",
     subtitle: "Flexible Treatment Plans",
     description:
-      "For those who need treatment while maintaining their daily responsibilities, our OPD offers flexible scheduling and comprehensive care. This program is ideal for individuals in early stages of recovery or those transitioning from residential treatment.",
+      "For those who need treatment while maintaining their daily responsibilities, our OPD offers flexible scheduling and comprehensive care. This programme is ideal for individuals in early stages of recovery or those transitioning from residential treatment.",
     features: [
       "Flexible appointment scheduling",
-      "Intensive outpatient programs",
+      "Intensive outpatient programmes",
       "Regular therapy sessions",
       "Progress monitoring",
       "Community support groups",
@@ -79,7 +79,7 @@ export const services: Service[] = [
     title: "Post-Rehabilitation Daycare",
     subtitle: "Continued Support for Lasting Recovery",
     description:
-      "Our daycare program provides structured support during the crucial transition period after primary treatment. Patients engage in therapeutic activities, counseling sessions, and skill-building exercises while returning home each evening.",
+      "Our daycare programme provides structured support during the crucial transition period after primary treatment. Patients engage in therapeutic activities, counselling sessions, and skill-building exercises while returning home each evening.",
     features: [
       "Daily therapeutic activities",
       "Relapse prevention training",
@@ -95,7 +95,7 @@ export const services: Service[] = [
     title: "Family Support & Counselling",
     subtitle: "Healing the Whole Family",
     description:
-      "Addiction affects the entire family. Our family counseling program helps loved ones understand addiction, develop healthy boundaries, improve communication, and build a supportive environment that promotes lasting recovery.",
+      "Addiction affects the entire family. Our family counselling programme helps loved ones understand addiction, develop healthy boundaries, improve communication, and build a supportive environment that promotes lasting recovery.",
     features: [
       "Family therapy sessions",
       "Education about addiction",
@@ -111,11 +111,11 @@ export const services: Service[] = [
     title: "Informal Education for Children",
     subtitle: "Social Awareness Development",
     description:
-      "We believe in prevention through education. Our informal education programs help children and young adults understand the risks of substance abuse and develop healthy coping mechanisms and decision-making skills.",
+      "We believe in prevention through education. Our informal education programmes help children and young adults understand the risks of substance abuse and develop healthy coping mechanisms and decision-making skills.",
     features: [
       "Age-appropriate education",
       "Interactive workshops",
-      "Peer mentoring programs",
+      "Peer mentoring programmes",
       "Social skills development",
       "Community outreach",
     ],
