@@ -481,7 +481,7 @@ const Gallery = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/95 backdrop-blur-sm"
+className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foreground/95 backdrop-blur-sm"
             onClick={() => setSelectedImage(null)}
           >
             {/* Lightbox Controls */}
@@ -560,7 +560,7 @@ const Gallery = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className={`relative ${isFullscreen ? 'w-screen h-screen' : 'max-w-[90vw] max-h-[80vh]'} transition-all duration-300`}
+              className={`relative ${isFullscreen ? 'w-screen h-screen' : 'max-w-[90vw] max-h-[90vh]'} transition-all duration-300`}
               onClick={(e) => e.stopPropagation()}
             >
               <img
