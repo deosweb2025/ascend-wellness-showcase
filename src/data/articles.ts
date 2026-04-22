@@ -1,4 +1,7 @@
 // src/data/articles.ts
+import lostFoundImg from "@/assets/articles/lost_and_found_article.png";
+import freedomImg from "@/assets/articles/holistic_wellness_article.png";
+import peerMotivatorsImg from "@/assets/articles/family_support_article.png";
 
 // export type Category = "Recovery" | "Wellness" | "Mental Health" | "Family";
 
@@ -59,7 +62,7 @@ export const articles: Article[] = [
     readTime: 10,
     date: "April 22, 2026",
     author: "Dr. Arpan Ghosh",
-    image: "/src/assets/articles/lost_and_found_article.png",
+    image: lostFoundImg,
     featured: true,
   },
   {
@@ -110,7 +113,7 @@ export const articles: Article[] = [
     readTime: 7,
     date: "April 18, 2026",
     author: "Malobika Ghosh",
-    image: "/src/assets/articles/holistic_wellness_article.png",
+    image: freedomImg,
     featured: true,
   },
   {
@@ -148,7 +151,8 @@ export const articles: Article[] = [
     readTime: 8,
     date: "April 22, 2026",
     author: "Clinical Team",
-    image: "/src/assets/articles/family_support_article.png",
+    image: peerMotivatorsImg,
     featured: true,
   },
 ];
+
