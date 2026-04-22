@@ -9,6 +9,7 @@ const navLinks = [
   { name: "Services", path: "/services" },
   { name: "Brand Story", path: "/about" },
   { name: "Gallery", path: "/gallery" },
+  { name: "Articles", path: "/articles" },
   { name: "FAQ", path: "/faq" },
   { name: "Contact Us", path: "/contact" },
 ];

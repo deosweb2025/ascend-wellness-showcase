@@ -12,6 +12,20 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#3d7a7a" />
+
+    <!-- Performance Optimization: Preconnect to Font domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Optimized Font Loading: display=swap for better FCP/LCP -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Preload Critical Fonts to prevent layout shift and invisible text -->
+    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfMZhrib2Bg-4.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v16/co3bm3V15fsqP09LxSva39V3v6_7N6-I9v_685fva90.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Critical Image Preload for LCP -->
+    <link rel="preload" as="image" href="/src/assets/hero-home.jpg" fetchpriority="high">
   </head>
   <body>
     <div id="root"></div>

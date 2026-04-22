@@ -7,7 +7,7 @@ import {
   GraduationCap,
   type LucideIcon,
 } from "lucide-react";
-import serviceOpd from "@/assets/Service/service-psychological-opd.jpg";
+import serviceOpd from "@/assets/Service/service-psychological-opd1.jpg";
 import serviceRehabilitation from "@/assets/Service/service-rehabilitation.jpg";
 import serviceOutpatient from "@/assets/Service/service-outpatient-opd.jpg";
 import serviceDaycare from "@/assets/Service/service-daycare.jpg";
