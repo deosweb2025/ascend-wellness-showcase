@@ -45,6 +45,8 @@ import ca1 from "@/assets/AddPhotos/CommonArea1.jpg";
 import ca2 from "@/assets/AddPhotos/CommonArea2.jpg";
 import ca3 from "@/assets/AddPhotos/CommonArea3.jpg";
 import ca4 from "@/assets/AddPhotos/CommonArea4.jpg";
+import ca5 from "@/assets/AddPhotos/CommonArea5.jpeg";
+import ca6 from "@/assets/AddPhotos/CommonArea6.jpeg";
 import lunchNew from "@/assets/AddPhotos/Lunch.jpg";
 
 type GalleryImage = {
@@ -125,6 +127,9 @@ const interiorImages: GalleryImage[] = [
   { src: ca2, title: "Recreation Area", category: "Common Areas" },
   { src: ca3, title: "Support Area", category: "Common Areas" },
   { src: ca4, title: "Community Space", category: "Common Areas" },
+  { src: ca5, title: "Exercise Equipment", category: "Common Areas" },
+  { src: ca6, title: "Exercise Area", category: "Common Areas" },
+  
 ];
 
 const foodImages: GalleryImage[] = [
