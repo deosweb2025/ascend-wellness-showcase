@@ -88,9 +88,9 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
+            <h3 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
               Quick Links
-            </h4>
+            </h3>
             <ul className="space-y-2 sm:space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.path}>
@@ -107,9 +107,9 @@ export const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
+            <h3 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
               Our Services
-            </h4>
+            </h3>
             <ul className="space-y-2 sm:space-y-3">
               {services.map((service) => (
                 <li key={service.id}>
@@ -126,9 +126,9 @@ export const Footer = () => {
 
           {/* Contact Info */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <h4 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
+            <h3 className="font-display text-lg sm:text-xl mb-4 sm:mb-6">
               Contact Us
-            </h4>
+            </h3>
             <ul className="space-y-3 sm:space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
