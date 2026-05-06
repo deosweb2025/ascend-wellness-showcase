@@ -200,6 +200,7 @@ const Gallery = () => {
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   const categories = [
     { id: "all", label: "All Photos", count: allImages.length },
@@ -227,6 +228,8 @@ const Gallery = () => {
   const handleImageClick = (image: GalleryImage, index: number) => {
     setSelectedImage(image);
     setLightboxIndex(filteredImages.findIndex(img => img.src === image.src));
+    setIsFullscreen(true);
+    setIsZoomed(false);
   };
 
   const navigateLightbox = (direction: "prev" | "next") => {
@@ -271,6 +274,8 @@ const Gallery = () => {
       switch(e.key) {
         case 'Escape':
           setSelectedImage(null);
+          setIsFullscreen(false);
+          setIsZoomed(false);
           break;
         case 'ArrowLeft':
           navigateLightbox('prev');
@@ -487,7 +492,11 @@ const Gallery = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
 className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foreground/95 backdrop-blur-sm"
-            onClick={() => setSelectedImage(null)}
+            onClick={() => {
+              setSelectedImage(null);
+              setIsFullscreen(false);
+              setIsZoomed(false);
+            }}
           >
             {/* Lightbox Controls */}
             <div className="absolute top-6 left-6 right-6 flex justify-between items-center z-10">
@@ -496,6 +505,8 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedImage(null);
+                    setIsFullscreen(false);
+                    setIsZoomed(false);
                   }}
                   className="w-12 h-12 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110"
                   aria-label="Close lightbox"
@@ -527,7 +538,8 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    setIsFullscreen(!isFullscreen);
+                    setIsFullscreen(true);
+                    setIsZoomed(prev => !prev);
                   }}
                   className="w-12 h-12 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110"
                   aria-label="Toggle fullscreen"
@@ -565,28 +577,28 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className={`relative ${isFullscreen ? 'w-screen h-screen' : 'max-w-[90vw] max-h-[90vh]'} transition-all duration-300`}
+              className={`relative flex items-center justify-center ${isFullscreen ? 'w-screen h-screen' : 'max-w-[90vw] max-h-[90vh]'} transition-all duration-300`}
               onClick={(e) => e.stopPropagation()}
             >
               <img
                 src={selectedImage.src}
                 alt={selectedImage.title}
-                className={`${isFullscreen ? 'w-full h-full' : 'w-auto h-auto'} object-contain rounded-2xl shadow-2xl`}
+                className={`${isFullscreen ? 'w-full h-full rounded-none' : 'w-auto h-auto rounded-2xl'} object-contain shadow-2xl`}
               />
               
               {/* Image Info */}
-              {!isFullscreen && (
+              {isFullscreen && !isZoomed && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 to-transparent p-6 rounded-b-2xl"
+                  className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 to-transparent p-4 sm:p-6"
                 >
                   <div className="max-w-4xl mx-auto">
-                    <h3 className="font-display text-2xl text-background mb-2">
+                    <h3 className="font-display text-xl sm:text-2xl text-background mb-2">
                       {selectedImage.title}
                     </h3>
-                    <div className="flex items-center gap-4 mb-3">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-3">
                       <span className="px-3 py-1 bg-background/20 backdrop-blur-sm rounded-full text-background text-sm">
                         {selectedImage.category}
                       </span>
@@ -595,7 +607,7 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
                       </span>
                     </div>
                     {selectedImage.description && (
-                      <p className="text-background/90 leading-relaxed">
+                      <p className="text-background/90 leading-relaxed text-sm sm:text-base">
                         {selectedImage.description}
                       </p>
                     )}

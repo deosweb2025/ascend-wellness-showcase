@@ -174,7 +174,7 @@ export const Footer = () => {
             <p className="text-background/50 text-xs sm:text-sm text-center md:text-left">
               © {new Date().getFullYear()} ASCEND – Premium Rehabilitation
               Centre. || Developed & Maintained by{" "}
-              <a href="https://teamdeos.co.in/" target="_blank">
+              <a href="https://teamdeoskolkata.in/" target="_blank">
                 <span className="text-accent font-semibold">
                   Digital Exposure Online Services
                 </span>
