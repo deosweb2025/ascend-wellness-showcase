@@ -38,7 +38,7 @@ export const articles: Article[] = [
       <h2 class="text-xl font-bold">The Struggle for Effective Treatment</h2>
       <p>His parents, now retired in India, rushed to his side. They brought him back home, seeking every possible medical and psychiatric solution. However, traditional psychiatry and heavy medication became a form of restraint rather than recovery. Harsh felt trapped, eventually leading to a desperate suicide attempt that shook his family to the core.</p>
       
-      <h3 class="text-md font-bold">A Turning Point: The Kolkata Connection</h3>
+      <h2 class="text-xl font-bold">A Turning Point: The Kolkata Connection</h2>
       <p>Fate intervened when his parents saw Mr. Biswas, the head of a premium rehabilitation centre in Kolkata, discussing addiction and psychosis on television. Recognizing a different philosophy of care, they reached out immediately.</p>
 
       <h2 class="text-xl font-bold">A Holistic Path to Lasting Recovery</h2>
