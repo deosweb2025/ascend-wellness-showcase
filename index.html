@@ -15,16 +15,16 @@
     <meta property="og:url" content="https://www.ascendindia.org.in/" />
     <link rel="canonical" href="https://www.ascendindia.org.in/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-    <!-- Fix Mixed Content SEO Warning -->
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
     <!-- Performance Optimization: Preconnect to Font domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Optimized Font Loading: display=swap for better FCP/LCP -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Optimized Font Loading: display=optional for better CLS (prevents FOUT) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=optional" rel="stylesheet">
     
+    <!-- Preload LCP hero image -->
+    <link rel="preload" as="image" href="/hero-home.jpg" />
     <!-- Preload Critical Fonts to prevent layout shift and invisible text -->
     <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfMZhrib2Bg-4.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://fonts.gstatic.com/s/cormorantgaramond/v16/co3bm3V15fsqP09LxSva39V3v6_7N6-I9v_685fva90.woff2" as="font" type="font/woff2" crossorigin>

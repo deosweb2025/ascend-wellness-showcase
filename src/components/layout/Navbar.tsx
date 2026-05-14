@@ -52,6 +52,8 @@ export const Navbar = () => {
               <img
                 src={logo}
                 alt="ASCEND Premium Rehabilitation Centre"
+                width="192"
+                height="192"
                 className="h-30 sm:h-25 md:h-28 lg:h-30 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
@@ -80,7 +82,7 @@ export const Navbar = () => {
             {/* CTA BUTTON */}
             <div className="hidden lg:flex items-center gap-4">
               <a
-                href="tel:+917003623807"
+                href="tel:+919331868412"
                 className="flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg"
               >
                 <Phone className="w-4 h-4" />

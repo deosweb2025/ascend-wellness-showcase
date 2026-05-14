@@ -2,7 +2,7 @@ import { Phone, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const FloatingButtons = () => {
-  const phoneNumber = "+917003623807";
+  const phoneNumber = "+919331868412";
   const whatsappMessage = encodeURIComponent(
     "Hello, I would like to know more about ASCEND Rehabilitation Centre."
   );

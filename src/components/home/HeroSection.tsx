@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-home.jpg";
 
 export const HeroSection = () => {
   return (
@@ -9,7 +8,7 @@ export const HeroSection = () => {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src={heroImage}
+          src="/hero-home.jpg"
           alt="ASCEND Premium Rehabilitation Centre"
           className="w-full h-full object-cover"
           // @ts-expect-error: fetchpriority is not in React 18 types yet
