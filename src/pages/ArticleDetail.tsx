@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, Calendar, User, Tag, Share2 } from "lucide-react";
 import { PageLayout } from "@/components/layout";
 import { articles } from "@/data/articles";
 import { useEffect } from "react";
+import ArticalLogoPic from "@/assets/articles/ArticalLogoPic.jpeg";
 
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -62,8 +63,8 @@ const ArticleDetail = () => {
 
               <div className="flex items-center justify-between py-6 border-y border-border/50">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-                    <User className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 overflow-hidden">
+                    <img src={ArticalLogoPic} alt={article.author} className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <div className="text-foreground font-semibold">Written by</div>
