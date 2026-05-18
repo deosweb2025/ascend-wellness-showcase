@@ -32,7 +32,7 @@ const Contact = () => {
     const message = encodeURIComponent(
       `Hello, I would like to book an appointment.\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.service}\nPreferred Date: ${formData.date}\nPreferred Time: ${formData.time}\nMessage: ${formData.message}`
     );
-    window.open(`https://wa.me/+917003623807?text=${message}`, "_blank");
+    window.open(`https://wa.me/919331868412?text=${message}`, "_blank");
   };
 
   return (
@@ -107,10 +107,10 @@ const Contact = () => {
                       Phone
                     </h3>
                     <a
-                      href="tel:+917003623807"
+                      href="tel:+919331868412"
                       className="text-muted-foreground hover:text-primary transition-colors text-sm sm:text-base"
                     >
-                      +91 7003 623 807
+                      +91 9331868412
                     </a>
                   </div>
                 </div>
