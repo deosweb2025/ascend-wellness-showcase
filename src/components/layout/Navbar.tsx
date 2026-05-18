@@ -155,7 +155,7 @@ export const Navbar = () => {
                   className="mt-6"
                 >
                   <a
-                    href="tel:+917003623807"
+                    href="tel:+919331868412"
                     className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
                   >
                     <Phone className="w-4 h-4" />
