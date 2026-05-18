@@ -82,7 +82,7 @@ export const HeroSection = () => {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <a
-              href="https://wa.me/+917003623807?text=Hello, I would like to know more about ASCEND Rehabilitation Centre."
+              href="https://wa.me/+919331868412?text=Hello, I would like to know more about ASCEND Rehabilitation Centre."
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/30 text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:bg-primary-foreground/20 w-full sm:w-auto"
