@@ -116,11 +116,11 @@ const ServiceDetail = () => {
                       Book a Consultation
                     </Link>
                     <a
-                      href="tel:+917003623807"
+                      href="tel:+919331868412"
                       className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/30 rounded-full font-bold hover:bg-primary-foreground/10 transition-all"
                     >
                       <Phone className="w-5 h-5" />
-                      +91 7003 623 807
+                      +91 9331 868 412
                     </a>
                   </div>
                 </div>
