@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { AppointmentModal } from "@/components/AppointmentModal";
 import parallaxImage from "@/assets/Recovery_Together.jpg";
 
 export const CTASection = () => {
@@ -52,13 +53,14 @@ export const CTASection = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            <Link
-              to="/contact"
-              className="group inline-flex items-center justify-center gap-2 bg-primary-foreground text-primary px-6 sm:px-10 py-4 sm:py-5 rounded-full font-medium text-base sm:text-lg transition-all duration-300 hover:shadow-elevated hover:scale-105 w-full sm:w-auto"
-            >
-              Book Your Session Today
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <AppointmentModal>
+              <button
+                className="group inline-flex items-center justify-center gap-2 bg-primary-foreground text-primary px-6 sm:px-10 py-4 sm:py-5 rounded-full font-medium text-base sm:text-lg transition-all duration-300 hover:shadow-elevated hover:scale-105 w-full sm:w-auto"
+              >
+                Book Your Session Today
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
+              </button>
+            </AppointmentModal>
           </motion.div>
         </motion.div>
       </div>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { AppointmentModal } from "@/components/AppointmentModal";
 import { ArrowRight } from "lucide-react";
 
 export const HeroSection = () => {
@@ -74,13 +75,14 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 1.1 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0"
           >
-            <Link
-              to="/contact"
-              className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-105 w-full sm:w-auto"
-            >
-              Book an Appointment
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <AppointmentModal>
+              <button
+                className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-105 w-full sm:w-auto"
+              >
+                Book an Appointment
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </AppointmentModal>
             <a
               href="https://wa.me/+919331868412?text=Hello, I would like to know more about ASCEND Rehabilitation Centre."
               target="_blank"

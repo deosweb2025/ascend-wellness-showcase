@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone } from "lucide-react";
 import logo from "@/assets/ascend-logo.png";
+import { AppointmentModal } from "@/components/AppointmentModal";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -81,13 +82,14 @@ export const Navbar = () => {
 
             {/* CTA BUTTON */}
             <div className="hidden lg:flex items-center gap-4">
-              <a
-                href="tel:+919331868412"
-                className="flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg"
-              >
-                <Phone className="w-4 h-4" />
-                Book Appointment
-              </a>
+              <AppointmentModal>
+                <button
+                  className="flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                >
+                  <Phone className="w-4 h-4" />
+                  Book Appointment
+                </button>
+              </AppointmentModal>
             </div>
 
             {/* MOBILE MENU BUTTON */}
@@ -154,13 +156,14 @@ export const Navbar = () => {
                   transition={{ delay: 0.4 }}
                   className="mt-6"
                 >
-                  <a
-                    href="tel:+919331868412"
-                    className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
-                  >
-                    <Phone className="w-4 h-4" />
-                    Book Appointment
-                  </a>
+                  <AppointmentModal>
+                    <button
+                      className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
+                    >
+                      <Phone className="w-4 h-4" />
+                      Book Appointment
+                    </button>
+                  </AppointmentModal>
                 </motion.div>
               </nav>
             </div>

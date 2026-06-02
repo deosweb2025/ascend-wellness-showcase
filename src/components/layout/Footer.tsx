@@ -77,7 +77,7 @@ export const Footer = () => {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href="https://youtube.com"
+                href="https://www.youtube.com/@AscendIndiaFF3"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
@@ -184,7 +184,7 @@ export const Footer = () => {
             </p>
             <div className="flex flex-col items-center md:items-end gap-1 text-xs sm:text-sm text-background/50">
               <span>
-                Best Premium Affordable Rehabilitation & De-Addiction Centre,
+                Best Premium VIP Treatment Affordable Rehabilitation & De-Addiction Centre,
                 Saltlake, Kolkata
               </span>
             </div>

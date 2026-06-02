@@ -4,6 +4,7 @@ import { PageLayout } from "@/components/layout";
 import { ServiceSidebar } from "@/components/layout/ServiceSidebar";
 import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
+import { AppointmentModal } from "@/components/AppointmentModal";
 import { useEffect } from "react";
 
 const ServiceDetail = () => {
@@ -109,12 +110,13 @@ const ServiceDetail = () => {
                     loved one.
                   </p>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Link
-                      to="/contact"
-                      className="w-full sm:w-auto px-8 py-4 bg-primary-foreground text-primary rounded-full font-bold hover:scale-105 transition-all shadow-elevated"
-                    >
-                      Book a Consultation
-                    </Link>
+                    <AppointmentModal>
+                      <button
+                        className="w-full sm:w-auto px-8 py-4 bg-primary-foreground text-primary rounded-full font-bold hover:scale-105 transition-all shadow-elevated"
+                      >
+                        Book a Consultation
+                      </button>
+                    </AppointmentModal>
                     <a
                       href="tel:+919331868412"
                       className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/30 rounded-full font-bold hover:bg-primary-foreground/10 transition-all"
