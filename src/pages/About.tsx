@@ -101,7 +101,7 @@ const About = () => {
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mb-4 sm:mb-6">
                 Understanding Addiction
               </h2>
-              <div className="space-y-3 sm:space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base">
+              <div className="space-y-3 sm:space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 sm:mb-8">
                 <p>
                   At ASCEND, we recognize that addiction extends far beyond
                   substance abuse. Behavioural and lifestyle disorders—including
@@ -120,6 +120,17 @@ const About = () => {
                   integrate 12-Step philosophy with evidence-based psychiatric care 
                   and holistic wellness to help thousands find lasting recovery.
                 </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4 items-center">
+                <a
+                  href="https://drive.google.com/file/d/1QjeviTo6QmFMqBgE9gZYSbLfJhxaNrsD/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-105 active:scale-95 group w-full sm:w-auto text-center"
+                >
+                  Know More About Us
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
               </div>
             </motion.div>
           </div>
