@@ -9,7 +9,6 @@ import {
 } from "lucide-react";
 import serviceOpd from "@/assets/Service/service-psychological-opd1.jpg";
 import serviceRehabilitation from "@/assets/Service/service-rehabilitation.jpeg";
-import serviceOutpatient from "@/assets/Service/service-outpatient-opd.jpg";
 import serviceDaycare from "@/assets/Service/service-daycare.jpeg";
 import serviceFamily from "@/assets/Service/service-family-support.jpg";
 import serviceEducation from "@/assets/Service/service-education.jpg";
@@ -29,15 +28,15 @@ export const services: Service[] = [
     id: "opd",
     icon: Brain,
     title: "Psychological & Psychiatric OPD",
-    subtitle: "Expert Mental Health Consultations",
+    subtitle: "Comprehensive Outpatient Care",
     description:
-      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department provides comprehensive psychiatric evaluations and psychological assessments conducted by experienced professionals. We offer evidence-based treatments for depression, anxiety, and addiction-related issues.",
+      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and flexible treatment plans. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for depression, anxiety, and addiction-related issues.",
     features: [
-      "Initial psychiatric evaluation",
-      "Psychological testing and assessment",
+      "Psychiatric evaluation & assessment",
       "Medication management",
-      "Individual therapy sessions",
-      "Follow-up consultations",
+      "Flexible therapy scheduling",
+      "Intensive outpatient programmes",
+      "Community support & progress monitoring",
     ],
     image: serviceOpd,
   },
@@ -56,22 +55,6 @@ export const services: Service[] = [
       "Family involvement programmes",
     ],
     image: serviceRehabilitation,
-  },
-  {
-    id: "outpatient",
-    icon: Building,
-    title: "Outpatient Department (OPD)",
-    subtitle: "Flexible Treatment Plans",
-    description:
-      "For those who need treatment while maintaining their daily responsibilities, our OPD offers flexible scheduling and comprehensive care. This programme is ideal for individuals in early stages of recovery or those transitioning from residential treatment.",
-    features: [
-      "Flexible appointment scheduling",
-      "Intensive outpatient programmes",
-      "Regular therapy sessions",
-      "Progress monitoring",
-      "Community support groups",
-    ],
-    image: serviceOutpatient,
   },
   {
     id: "daycare",

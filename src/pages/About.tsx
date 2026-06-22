@@ -5,6 +5,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Shield, Users, Target } from "lucide-react";
 import heroImage from "@/assets/hero-about.jpg";
 import aboutPreview from "@/assets/about-preview.jpg";
+import parvezImg from "@/assets/Parvez Ahemd1.png";
+import pushpalImg from "@/assets/Pushpal Biswas2.png";
+import subhaImg from "@/assets/Subha Ghosh3.png";
 
 const values = [
   {
@@ -72,6 +75,84 @@ const About = () => {
               with compassion, expertise, and a commitment to your wellbeing.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Founders Section */}
+      <section className="section-padding bg-secondary/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
+          >
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mb-4">
+              Meet Our Peer Motivators
+            </h2>
+            <p className="text-muted-foreground text-base sm:text-lg px-2">
+              The dedicated individuals leading our mission of compassionate care and recovery.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+            {[
+              {
+                name: "Parvez Ahemd",
+                role: "Peer Motivator",
+                experience: "35+ Years Collective Experience",
+                details: "Dedicated to helping individuals find their path to recovery through personalized support and guidance. His personal understanding of the journey brings immense value to our community.",
+                image: parvezImg,
+              },
+              {
+                name: "Pushpal Biswas",
+                role: "Peer Motivator",
+                experience: "23+ Years Collective Experience",
+                details: "Passionate about creating a supportive and healing environment. He focuses on integrating holistic wellness with evidence-based practices to ensure lasting recovery.",
+                image: pushpalImg,
+              },
+              {
+                name: "Subha Ghosh",
+                role: "Peer Motivator",
+                experience: "17+ Years Collective Experience",
+                details: "Committed to guiding others through their recovery journey. His compassionate approach helps individuals overcome anxiety and rebuild their lives with confidence.",
+                image: subhaImg,
+              }
+            ].map((founder, index) => (
+              <motion.div
+                key={founder.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                className="bg-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-soft flex flex-col group hover:shadow-elevated transition-shadow duration-300"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <img
+                    src={founder.image}
+                    alt={founder.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+                <div className="p-6 sm:p-8 flex flex-col flex-grow">
+                  <h3 className="font-display text-xl sm:text-2xl text-foreground mb-1">
+                    {founder.name}
+                  </h3>
+                  <p className="text-primary font-medium text-sm sm:text-base mb-3">
+                    {founder.role}
+                  </p>
+                  <p className="text-foreground/80 font-medium text-xs sm:text-sm mb-4 bg-secondary/30 inline-block px-3 py-1.5 rounded-full w-fit">
+                    {founder.experience}
+                  </p>
+                  <p className="text-muted-foreground text-sm leading-relaxed mt-auto">
+                    {founder.details}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
