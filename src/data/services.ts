@@ -7,7 +7,7 @@ import {
   GraduationCap,
   type LucideIcon,
 } from "lucide-react";
-import serviceOpd from "@/assets/Service/service-psychological-opd1.jpg";
+import serviceOpd from "@/assets/Service/service-psychological-opd1.jpeg";
 import serviceRehabilitation from "@/assets/Service/service-rehabilitation.jpeg";
 import serviceDaycare from "@/assets/Service/service-daycare.jpeg";
 import serviceFamily from "@/assets/Service/service-family-support.jpg";
@@ -30,8 +30,9 @@ export const services: Service[] = [
     title: "Psychological & Psychiatric OPD",
     subtitle: "Comprehensive Outpatient Care",
     description:
-      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and flexible treatment plans. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for depression, anxiety, and addiction-related issues.",
+      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and treatment plan. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for Overtress, depression, Marital disharmony, Adolescence complication, anxiety, and addiction-related issues. We have a set of psychiatrist, psychologists, and therapists, who help you the provide appropriate madication counseling therapy and psychological evolution.",
     features: [
+      "Any mental health issues, We have the solutions for you",
       "Psychiatric evaluation & assessment",
       "Medication management",
       "Flexible therapy scheduling",
