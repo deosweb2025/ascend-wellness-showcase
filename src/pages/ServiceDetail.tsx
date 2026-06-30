@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { useEffect } from "react";
+import { ExpertTeam } from "@/components/ExpertTeam";
 
 const ServiceDetail = () => {
   const { serviceId } = useParams();
@@ -60,14 +61,20 @@ const ServiceDetail = () => {
                   </div>
                 </div>
 
-                <div className="relative rounded-3xl overflow-hidden mb-10 shadow-elevated group">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-auto aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                </div>
+                {service.id === "rehabilitation" || service.id === "opd" ? (
+                  <ExpertTeam showMotivators={service.id === "rehabilitation"} />
+                ) : (
+                  <div className="relative rounded-3xl overflow-hidden mb-10 shadow-elevated group">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-auto aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                  </div>
+                )}
 
                 <div className="prose prose-lg max-w-none">
                   <p className="text-muted-foreground text-lg leading-relaxed mb-8">

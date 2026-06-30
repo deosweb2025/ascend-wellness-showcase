@@ -25,23 +25,6 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: "opd",
-    icon: Brain,
-    title: "Psychological & Psychiatric OPD",
-    subtitle: "Comprehensive Outpatient Care",
-    description:
-      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and treatment plan. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for Overtress, depression, Marital disharmony, Adolescence complication, anxiety, and addiction-related issues. We have a set of psychiatrist, psychologists, and therapists, who help you the provide appropriate madication counseling therapy and psychological evolution.",
-    features: [
-      "Any mental health issues, We have the solutions for you",
-      "Psychiatric evaluation & assessment",
-      "Medication management",
-      "Flexible therapy scheduling",
-      "Intensive outpatient programmes",
-      "Community support & progress monitoring",
-    ],
-    image: serviceOpd,
-  },
-  {
     id: "rehabilitation",
     icon: Home,
     title: "Premium In-House Rehabilitation",
@@ -56,6 +39,23 @@ export const services: Service[] = [
       "Family involvement programmes",
     ],
     image: serviceRehabilitation,
+  },
+  {
+    id: "opd",
+    icon: Brain,
+    title: "Psychological & Psychiatric OPD",
+    subtitle: "Comprehensive Outpatient Care",
+    description:
+      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and treatment plan. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for Overtress, depression, Marital disharmony, Adolescence complication, anxiety, and addiction-related issues. We have a set of psychiatrist, psychologists, and therapists, who help you the provide appropriate madication counseling therapy and psychological evolution.",
+    features: [
+      "Any mental health issues, We have the solutions for you",
+      "Psychiatric evaluation & assessment",
+      "Comprehensive Mental Health Care",
+      "Flexible therapy scheduling",
+      "Intensive outpatient programmes",
+      "Community support & progress monitoring",
+    ],
+    image: serviceOpd,
   },
   {
     id: "daycare",

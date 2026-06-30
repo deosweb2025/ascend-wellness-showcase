@@ -64,7 +64,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.9 }}
             className="text-primary-foreground/80 text-base sm:text-lg md:text-xl lg:text-lg font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
           >
-            Experience a new standard of care at the luxury rehab centre in Salt Lake Kolkata. 
+            Experience a new standard of care at the premium rehab centre in Salt Lake Kolkata. 
             Healing with compassion, tailored for every individual & family.
           </motion.p>
 
@@ -84,12 +84,12 @@ export const HeroSection = () => {
               </button>
             </AppointmentModal>
             <a
-              href="https://wa.me/+919331868412?text=Hello, I would like to know more about ASCEND Rehabilitation Centre."
+              href="https://drive.google.com/file/d/1QjeviTo6QmFMqBgE9gZYSbLfJhxaNrsD/view"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/30 text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:bg-primary-foreground/20 w-full sm:w-auto"
             >
-              WhatsApp Now
+              Download Brochure
             </a>
           </motion.div>
         </motion.div>
