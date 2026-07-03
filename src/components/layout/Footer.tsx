@@ -51,6 +51,7 @@ export const Footer = () => {
               height="192"
               className="block h-24 sm:h-28 w-auto mb-2"
               loading="lazy"
+              decoding="async"
             />
             <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-6">
               ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata,

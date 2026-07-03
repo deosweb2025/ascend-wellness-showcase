@@ -10,57 +10,105 @@ import { Link } from "react-router-dom";
 import { ArrowRight, HelpCircle } from "lucide-react";
 import { useEffect } from "react";
 
-const faqs = [
+type FAQCategory = {
+  category: string;
+  items: { question: string; answer: string; }[];
+};
+
+const faqCategories: FAQCategory[] = [
   {
-    question: "What types of addiction does ASCEND treat?",
-    answer:
-      "ASCEND treats a wide range of addictions including alcohol, drugs, prescription medications, screen/internet addiction, gambling, food disorders, workaholism, and other behavioural addictions. Our comprehensive approach addresses both substance abuse and lifestyle disorders.",
+    category: "General Information",
+    items: [
+      { question: "What is a rehabilitation center?", answer: "A rehabilitation center provides treatment and support for individuals towards recovery from substance abuse, mental health issues or behavioral disorders." },
+      { question: "Who can join our rehab program?", answer: "Anyone suffering from drug, alcohol or any other addiction which is disrupting his/her normal life, can apply for admission. Admission is subject to medical evaluation." },
+      { question: "Where are we located?", answer: "FF3, Sector 3, Salt Lake, Kolkata – 700106, West Bengal, India. We are located close to market, hospitals & Nicco Park. We are easily accessible and we are 9.8 km from Airport & 7.4 km from Sealdah Railway Station." },
+      { question: "Is the rehab center licensed and recognized?", answer: "Yes, we are licensed by Government of West Bengal (Health Department) and we are also recognized by Government of India." },
+      { question: "Can I continue studies or work from within the confines of the rehab?", answer: "Yes, all you need is a laptop of your own. We provide the rest." },
+      { question: "Do I require family consent for admission?", answer: "You can get admitted on your own if you’re an adult." }
+    ]
   },
   {
-    question: "How long is the rehabilitation programme?",
-    answer:
-      "The duration of our rehabilitation programme varies based on individual needs. Our residential programme typically ranges from 30 to 90 days, with many patients benefiting from extended care. We also offer flexible outpatient options for those who need to maintain their daily responsibilities.",
+    category: "Admission Process",
+    items: [
+      { question: "How do I admit someone into the rehab?", answer: "Contact us via phone or visit our center. A preliminary assessment is conducted, followed by documentation and consent for admission." },
+      { question: "Is voluntary admission necessary?", answer: "Yes, preferably. However, in extreme cases, a family or guardian’s consent may be considered if the patient is a legal minor or poses harm to self/others." },
+      { question: "Do I need a doctor's referral?", answer: "No, but medical history and existing prescriptions help us tailor treatment effectively." },
+      { question: "What documents are needed at the time of admission?", answer: "Valid ID & address proof, a recent passport sized photo and medical history." }
+    ]
   },
   {
-    question: "What is the 12-Step programme?",
-    answer:
-      "The 12-Step programme is a set of guiding principles outlining a course of action for recovery from addiction. Originally developed by Alcoholics Anonymous, it has been adapted for various forms of addiction. At ASCEND, we integrate these principles with evidence-based therapeutic approaches for comprehensive care.",
+    category: "Programs & Treatment",
+    items: [
+      { question: "What kinds of addictions do we treat?", answer: "We treat alcohol, drugs (heroin, marijuana, cocaine, injections, prescription pills, cough syrup, dendrite, etc.) and lifestyle & behavioural disorders (gambling, screen addiction, sex addiction, etc)." },
+      { question: "What is the duration of our rehab program?", answer: "Programs range from 30 days to 180 days, depending on the severity and progress of a patient." },
+      { question: "What therapies are included?", answer: "Detox, individual counseling, group therapy, CBT, family therapy, yoga & meditation, and relapse prevention." },
+      { question: "Do you offer medical detox?", answer: "Yes, under supervision of certified doctors and nurses, we provide safe detoxification protocols." },
+      { question: "Is medication used during treatment?", answer: "Only when medically necessary and prescribed by licensed doctors." },
+      { question: "Are programs tailored to individual needs?", answer: "The initial phase is common for all after which the treatment is tailored to the requirements of a patient." }
+    ]
   },
   {
-    question: "Is family involvement part of the treatment?",
-    answer:
-      "Yes, family involvement is a crucial component of our treatment approach. We offer family counselling sessions, education programmes, and support groups to help families understand addiction, improve communication, and create a supportive home environment for lasting recovery.",
+    category: "Facilities & Daily Life",
+    items: [
+      { question: "Do we apply the same procedure for every patient?", answer: "We have OPD, admission and post discharge daycare facilities. The procedure for an individual can be one or more of the three." },
+      { question: "What kind of accommodation do you offer?", answer: "We provide dormitory, semi-private, and private rooms with basic to premium facilities." },
+      { question: "Is it a lockdown facility?", answer: "No, it is a monitored environment with structured freedom. Patients cannot leave without discharge approval." },
+      { question: "What is a typical day like in our rehab?", answer: "Structured activities include therapy sessions, timely, tasty & nutritious meals, exercises, yoga & meditation, reflection time, group meetings and leisure & recreation (sound system, TV, gym, carom, swimming pool, café, landscaped gardening)." },
+      { question: "Is spiritual or religious support available?", answer: "Yes, we offer optional spiritual counseling and meditation sessions, regardless of faith." },
+      { question: "Do we provide meals and dietary options?", answer: "Yes, we provide nutritious vegetarian and non-vegetarian meals with dietary adjustments for medical needs." },
+      { question: "Can clients bring their phones or laptops?", answer: "Yes but cannot use those during the initial detoxification phase. We provide metal locker to every patient for safekeeping of such valuables." }
+    ]
   },
   {
-    question: "What amenities are available at the centre?",
-    answer:
-      "ASCEND offers premium amenities including private and shared accommodation options, nutritious meals prepared fresh daily, therapy rooms, common areas for group activities, meditation spaces, and recreational facilities. Our environment is designed to promote healing and comfort.",
+    category: "Family & Communication",
+    items: [
+      { question: "Can family members visit?", answer: "Yes, family visits can be scheduled through our office once the initial detoxification or stabilization phase is complete. Additionally, they can reach out to a patient through our official phones or directly on the patient’s phone." },
+      { question: "Is family counseling available?", answer: "Absolutely. Addiction affects the entire family, and we involve them in the healing process. Group sessions are conducted regularly by us, both physically and virtually and thrice monthly, while individual sessions can be arranged on demand." },
+      { question: "Can I call or video chat with the patient?", answer: "Yes as all the patients are allowed to keep their mobile phones and laptops but only during breaks within their schedules." }
+    ]
   },
   {
-    question: "Do you accept insurance?",
-    answer:
-      "We work with various insurance providers and can help you navigate your coverage options. Please contact our admissions team for specific information about insurance acceptance and payment plans available.",
+    category: "Post-Treatment Support",
+    items: [
+      { question: "Do we offer aftercare services?", answer: "Yes, we have a daycare facility post discharge where we provide individual counselling, group sessions, relapse prevention programs and community reintegration support. We recommend all of our patients to avail this facility for at least 30–90 days depending on their condition as per evaluation done by the team comprising of doctors, psychologists, psychiatrists and peers." },
+      { question: "What if someone relapses post discharge?", answer: "We try to help the individual get back on track through counselling and daycare but if that fails then we suggest re–admission." },
+      { question: "Do you help with job or education reintegration?", answer: "We guide & support them but requirements such as these must be initiated by oneself or his/her family. We offer high speed Wi–Fi and gaps in schedule to accommodate such requirements." }
+    ]
   },
   {
-    question: "Is confidentiality maintained?",
-    answer:
-      "Absolutely. Patient confidentiality is paramount at ASCEND. All medical records, treatment details, and personal information are protected under strict privacy protocols. We adhere to all applicable healthcare privacy regulations.",
+    category: "Cost & Insurance",
+    items: [
+      { question: "How much does the rehab program cost?", answer: "Cost may vary based on accommodation type, amenities availed (gym, swimming pool, etc), additional food specifications, special counselling (if required), medication (if required) & duration (length of stay). Contact us directly for detailed pricing." },
+      { question: "Do you accept health insurance?", answer: "Some policies cover addiction treatment. We assist in paperwork, but coverage depends on the insurer." },
+      { question: "Are there any hidden charges?", answer: "No, all costs are clearly outlined during the admission process." },
+      { question: "Do you offer any financial assistance or EMI options?", answer: "Yes, we have limited sponsorships and flexible payment plans for those in genuine need." }
+    ]
   },
   {
-    question: "What makes ASCEND different from other rehabilitation centres?",
-    answer:
-      "ASCEND combines luxury amenities with world-class medical care. Our multidisciplinary team of psychiatrists, psychologists, and counsellors provides personalised treatment plans. We focus on the 12-Step philosophy, individual and group therapy, holistic wellness practices, and long-term recovery support.",
+    category: "Legal & Confidentiality",
+    items: [
+      { question: "Is the treatment confidential?", answer: "Yes, we maintain strict confidentiality for all clients and do not share any information without consent." },
+      { question: "Will this go on any government or police record?", answer: "No. Admission is entirely private unless there’s a legal or court-mandated requirement." },
+      { question: "Do you admit individuals with criminal backgrounds?", answer: "Addiction and crime go hand in hand. In most cases, addicts are prone to petty criminal activities. We are equipped to deal with such cases." },
+      { question: "Can you help with court-mandated rehab cases?", answer: "We have special & experienced lawyer(s) in our system in order to deal with cases such as these. We provide documented proof of treatment during the rehabilitation." }
+    ]
   },
   {
-    question: "Can I visit the facility before admission?",
-    answer:
-      "Yes, we encourage prospective patients and their families to visit our facility before making a decision. Please contact us to schedule a tour and consultation with our admissions team.",
+    category: "Special Considerations",
+    items: [
+      { question: "Do you treat women and children?", answer: "Yes, we have separate facilities and staff for women, and also offer adolescent rehab programs." },
+      { question: "What languages do your staff speak?", answer: "We provide support in English, Hindi & Bengali." },
+      { question: "Do you allow LGBTQ+ clients?", answer: "Yes, we are an inclusive and non-discriminatory facility." },
+      { question: "What about co-occurring disorders?", answer: "We specialize in dual diagnosis—treating both addiction and mental health conditions together." }
+    ]
   },
   {
-    question: "What support is available after completing the programme?",
-    answer:
-      "We offer comprehensive aftercare support including our daycare programme, outpatient services, alumni support groups, and ongoing counselling. Recovery is a lifelong journey, and we remain committed to supporting our patients long after they complete the primary programme.",
-  },
+    category: "Miscellaneous",
+    items: [
+      { question: "Can I bring my own therapist or continue therapy online?", answer: "Yes, with coordination and approval from our in-house medical team." },
+      { question: "How do I know if someone really needs rehab?", answer: "Signs include loss of control over substance use, withdrawal symptoms, damage or deterioration in biological, psychological & sociological well-being of an individual. If unsure, book an assessment." }
+    ]
+  }
 ];
 
 const FAQ = () => {
@@ -86,7 +134,7 @@ const FAQ = () => {
             </h1>
             <p className="text-muted-foreground text-base sm:text-lg px-2">
               Find answers to common questions about our programmes, facilities,
-              and the recovery process at ASCEND.
+              and the recovery process.
             </p>
           </motion.div>
         </div>
@@ -100,18 +148,33 @@ const FAQ = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Accordion type="single" collapsible className="space-y-3 sm:space-y-4">
-              {faqs.map((faq, index) => (
+            <Accordion type="single" collapsible className="space-y-4 sm:space-y-6">
+              {faqCategories.map((category, catIndex) => (
                 <AccordionItem
-                  key={index}
-                  value={`item-${index}`}
-                  className="bg-card rounded-xl sm:rounded-2xl border-none shadow-soft overflow-hidden"
+                  key={catIndex}
+                  value={`category-${catIndex}`}
+                  className="bg-card rounded-xl sm:rounded-2xl border border-border/50 shadow-soft overflow-hidden"
                 >
-                  <AccordionTrigger className="px-4 sm:px-6 py-4 sm:py-5 text-left font-display text-base sm:text-lg text-foreground hover:no-underline hover:bg-secondary/30 transition-colors">
-                    {faq.question}
+                  <AccordionTrigger className="px-5 sm:px-8 py-5 sm:py-6 text-left hover:no-underline hover:bg-secondary/30 transition-colors group">
+                    <div className="flex items-center gap-4">
+                      <h2 className="font-display text-xl sm:text-2xl text-foreground">
+                        {category.category}
+                      </h2>
+                    </div>
                   </AccordionTrigger>
-                  <AccordionContent className="px-4 sm:px-6 pb-4 sm:pb-5 text-muted-foreground leading-relaxed text-sm sm:text-base">
-                    {faq.answer}
+                  <AccordionContent className="px-5 sm:px-8 pb-6 sm:pb-8">
+                    <div className="space-y-6 sm:space-y-8 mt-2 sm:mt-4">
+                      {category.items.map((faq, index) => (
+                        <div key={index} className="pl-4 sm:pl-6 border-l-2 border-primary/20">
+                          <h3 className="font-display text-lg sm:text-xl text-foreground mb-2 sm:mb-3">
+                            {faq.question}
+                          </h3>
+                          <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </AccordionContent>
                 </AccordionItem>
               ))}

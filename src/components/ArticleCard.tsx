@@ -15,18 +15,22 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group bg-card rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 border border-border/50 flex flex-col h-full"
     >
-      {/* Image Container */}
-      <Link to={`/articles/${article.slug}`} className="relative aspect-[16/9] overflow-hidden block">
-        <motion.img
-          src={article.image}
-          alt={article.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        
-      </Link>
+      <Link 
+        to={`/articles/${article.slug}`}
+        className="group bg-card rounded-3xl overflow-hidden shadow-soft hover:shadow-xl transition-all duration-500 border border-border/50 flex flex-col h-full block cursor-pointer"
+      >
+        {/* Image Container */}
+        <div className="relative aspect-[16/9] overflow-hidden block">
+          <motion.img
+            src={article.image}
+            alt={article.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        </div>
 
       {/* Content Area */}
       <div className="p-6 sm:p-8 flex flex-col flex-1">
@@ -42,9 +46,7 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
         </div>
 
         <h3 className="font-display text-xl sm:text-2xl text-foreground mb-3 leading-tight group-hover:text-primary transition-colors duration-300">
-          <Link to={`/articles/${article.slug}`}>
-            {article.title}
-          </Link>
+          {article.title}
         </h3>
 
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6 line-clamp-3">
@@ -59,15 +61,15 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
             <span className="font-medium">{article.author}</span>
           </div>
 
-          <Link
-            to={`/articles/${article.slug}`}
-            className="inline-flex items-center gap-2 text-primary font-bold text-sm group/btn"
+          <div
+            className="inline-flex items-center gap-2 text-primary font-bold text-sm"
           >
             Read More
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-          </Link>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </div>
         </div>
       </div>
+      </Link>
     </motion.div>
   );
 };

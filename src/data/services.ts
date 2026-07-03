@@ -10,7 +10,7 @@ import {
 import serviceOpd from "@/assets/Service/service-psychological-opd1.jpeg";
 import serviceRehabilitation from "@/assets/Service/service-rehabilitation.jpeg";
 import serviceDaycare from "@/assets/Service/service-daycare.jpeg";
-import serviceFamily from "@/assets/Service/service-family-support.jpg";
+import serviceFamily from "@/assets/Service/service-family-support.jpeg";
 import serviceEducation from "@/assets/Service/service-education.jpg";
 
 export interface Service {

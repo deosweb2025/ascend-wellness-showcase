@@ -64,7 +64,7 @@ const ArticleDetail = () => {
               <div className="flex items-center justify-between py-6 border-y border-border/50">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 overflow-hidden">
-                    <img src={ArticalLogoPic} alt={article.author} className="w-full h-full object-cover" />
+                    <img src={ArticalLogoPic} alt={article.author} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   </div>
                   <div>
                     <div className="text-foreground font-semibold">Written by</div>
@@ -91,6 +91,9 @@ const ArticleDetail = () => {
               src={article.image} 
               alt={article.title} 
               className="w-full h-full object-cover"
+              // @ts-expect-error: fetchpriority is not in React 18 types yet
+              fetchpriority="high"
+              loading="eager"
             />
           </motion.div>
         </section>

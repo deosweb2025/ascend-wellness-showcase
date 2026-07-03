@@ -1,10 +1,10 @@
+import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
 
-export const ServicesOverview = () => {
+export const ServicesOverview = React.memo(() => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
@@ -34,7 +34,7 @@ export const ServicesOverview = () => {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -43,9 +43,11 @@ export const ServicesOverview = () => {
                 initial={{ opacity: 0, y: 40 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="service-card group"
+                className={`service-card group cursor-pointer lg:col-span-2 ${
+                  index === 3 ? "lg:col-start-2" : ""
+                }`}
               >
-                <div className="premium-card h-full flex flex-col">
+                <Link to={`/services/${service.id}`} className="premium-card h-full flex flex-col block">
                   {/* Image */}
                   <div className="service-card-image aspect-[16/10]">
                     <img
@@ -67,15 +69,14 @@ export const ServicesOverview = () => {
                     <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed flex-1 line-clamp-3">
                       {service.description}
                     </p>
-                    <Link
-                      to={`/services/${service.id}`}
+                    <div
                       className="inline-flex items-center gap-2 text-primary text-xs sm:text-sm font-medium mt-3 sm:mt-4 group-hover:gap-3 transition-all duration-300"
                     >
                       Learn More
                       <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
-                    </Link>
+                    </div>
                   </div>
-                </div>
+                </Link>
               </motion.div>
             );
           })}
@@ -99,6 +100,6 @@ export const ServicesOverview = () => {
       </div>
     </section>
   );
-};
+});
 
 export default ServicesOverview;

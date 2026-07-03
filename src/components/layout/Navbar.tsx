@@ -1,9 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import logo from "@/assets/ascend-logo.png";
-import { AppointmentModal } from "@/components/AppointmentModal";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -56,6 +55,9 @@ export const Navbar = () => {
                 width="192"
                 height="192"
                 className="h-30 sm:h-25 md:h-28 lg:h-30 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                // @ts-expect-error: fetchpriority is not in React 18 types yet
+                fetchpriority="high"
+                loading="eager"
               />
             </Link>
 
@@ -82,14 +84,12 @@ export const Navbar = () => {
 
             {/* CTA BUTTON */}
             <div className="hidden lg:flex items-center gap-4">
-              <AppointmentModal>
-                <button
-                  className="flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                >
-                  <Phone className="w-4 h-4" />
-                  Book Appointment
-                </button>
-              </AppointmentModal>
+              <Link
+                to="/contact"
+                className="flex items-center justify-center bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              >
+                Book Appointment
+              </Link>
             </div>
 
             {/* MOBILE MENU BUTTON */}
@@ -156,14 +156,13 @@ export const Navbar = () => {
                   transition={{ delay: 0.4 }}
                   className="mt-6"
                 >
-                  <AppointmentModal>
-                    <button
-                      className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
-                    >
-                      <Phone className="w-4 h-4" />
-                      Book Appointment
-                    </button>
-                  </AppointmentModal>
+                  <Link
+                    to="/contact"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-center bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
+                  >
+                    Book Appointment
+                  </Link>
                 </motion.div>
               </nav>
             </div>

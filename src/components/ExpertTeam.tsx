@@ -10,9 +10,9 @@ import msBipasa from "@/assets/Rehabilitation/Ms. Bipasa Mondal2.jpeg";
 
 import drNKMondal from "@/assets/Rehabilitation/Dr. N. K. Mondal2.jpeg";
 
-import parvez from "@/assets/Parvez Ahemd1.png";
-import pushpal from "@/assets/Pushpal Biswas2.png";
-import subha from "@/assets/Subha Ghosh3.png";
+import parvez from "@/assets/Parvez Ahemd1.jpeg";
+import pushpal from "@/assets/Pushpal Biswas2.jpeg";
+import subha from "@/assets/Subha Ghosh3.jpeg";
 
 const TeamMember = ({ name, role, photo }: { name: string; role: string; photo?: string }) => (
   <div className="flex flex-col overflow-hidden bg-secondary/20 rounded-2xl border border-secondary/50 shadow-sm transition-transform hover:-translate-y-1 h-full">

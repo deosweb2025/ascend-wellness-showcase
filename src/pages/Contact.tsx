@@ -44,6 +44,9 @@ const Contact = () => {
             src={heroImage}
             alt="Contact ASCEND"
             className="w-full h-full object-cover"
+            // @ts-expect-error: fetchpriority is not in React 18 types yet
+            fetchpriority="high"
+            loading="eager"
           />
           <div className="hero-overlay absolute inset-0" />
         </div>
@@ -176,7 +179,7 @@ const Contact = () => {
             >
               <div className="bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-soft">
                 <h3 className="font-display text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">
-                  Book an Appointment
+                  Book Appointment
                 </h3>
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div>

@@ -1,9 +1,10 @@
+import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { ArrowRight } from "lucide-react";
 
-export const HeroSection = () => {
+export const HeroSection = React.memo(() => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
@@ -79,7 +80,7 @@ export const HeroSection = () => {
               <button
                 className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-105 w-full sm:w-auto"
               >
-                Book an Appointment
+                Book Appointment
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
             </AppointmentModal>
@@ -112,6 +113,6 @@ export const HeroSection = () => {
       </div>
     </section>
   );
-};
+});
 
 export default HeroSection;

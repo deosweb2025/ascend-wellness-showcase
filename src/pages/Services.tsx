@@ -20,6 +20,9 @@ const Services = () => {
             src={heroImage}
             alt="ASCEND Services"
             className="w-full h-full object-cover"
+            // @ts-expect-error: fetchpriority is not in React 18 types yet
+            fetchpriority="high"
+            loading="eager"
           />
           <div className="hero-overlay absolute inset-0" />
         </div>
@@ -43,7 +46,7 @@ const Services = () => {
       {/* Services Grid */}
       <section className="section-padding bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-8 sm:gap-10">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
@@ -53,23 +56,27 @@ const Services = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group relative bg-secondary/30 rounded-3xl p-8 border border-secondary/50 hover:bg-secondary/50 transition-all duration-300 flex flex-col h-full"
+                  className={`lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}
                 >
-                  <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <Icon className="w-7 h-7 text-primary" />
-                  </div>
-                  <h3 className="font-display text-2xl text-foreground mb-4">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground text-base leading-relaxed mb-8 flex-grow line-clamp-3">
-                    {service.description}
-                  </p>
                   <Link
                     to={`/services/${service.id}`}
-                    className="inline-flex items-center text-primary font-medium group/link"
+                    className="group relative bg-secondary/30 rounded-3xl p-8 border border-secondary/50 hover:bg-secondary/50 transition-all duration-300 flex flex-col h-full block cursor-pointer"
                   >
-                    Explore Service
-                    <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover/link:translate-x-2" />
+                    <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Icon className="w-7 h-7 text-primary" />
+                    </div>
+                    <h3 className="font-display text-2xl text-foreground mb-4">
+                      {service.title}
+                    </h3>
+                    <p className="text-muted-foreground text-base leading-relaxed mb-8 flex-grow line-clamp-3">
+                      {service.description}
+                    </p>
+                    <div
+                      className="inline-flex items-center text-primary font-medium group/link"
+                    >
+                      Explore Service
+                      <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-2" />
+                    </div>
                   </Link>
                 </motion.div>
               );

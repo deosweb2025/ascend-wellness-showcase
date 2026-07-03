@@ -1,10 +1,10 @@
+import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import aboutImage from "@/assets/about-preview.jpg";
 
-export const AboutPreview = () => {
+export const AboutPreview = React.memo(() => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -69,6 +69,6 @@ export const AboutPreview = () => {
       </div>
     </section>
   );
-};
+});
 
 export default AboutPreview;
