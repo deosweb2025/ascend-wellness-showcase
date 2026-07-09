@@ -73,7 +73,7 @@ export const ExpertTeam = ({ showMotivators = true }: { showMotivators?: boolean
         <div>
           <h4 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Peer Motivators</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <TeamMember name="Parvez Ahemd" role="35+ Years of Collective Experience" photo={parvez} />
+            <TeamMember name="Parvez Ahmed" role="35+ Years of Collective Experience" photo={parvez} />
             <TeamMember name="Pushpal Biswas" role="23+ Years of Collective Experience" photo={pushpal} />
             <TeamMember name="Subha Ghosh" role="17+ Years of Collective Experience" photo={subha} />
           </div>

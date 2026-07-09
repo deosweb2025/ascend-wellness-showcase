@@ -102,7 +102,7 @@ const About = () => {
           <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
             {[
               {
-                name: "Parvez Ahemd",
+                name: "Parvez Ahmed",
                 role: "Peer Motivator",
                 experience: "35+ Years Collective Experience",
                 details: "Dedicated to helping individuals find their path to recovery through personalized support and guidance. His personal understanding of the journey brings immense value to our community.",
