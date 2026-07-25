@@ -35,7 +35,9 @@ export const HeroSection = React.memo(() => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-primary-foreground/90 font-medium text-xs sm:text-sm md:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4 sm:mb-6"
           >
-            Best Premium Rehabilitation Centre in Kolkata
+            <a href="https://ascendindiaseoblog.blogspot.com/2026/04/best-rehabilitation-centre-in-kolkata.html" target="_blank" rel="noopener noreferrer">
+                Best Premium Rehabilitation Centre in Kolkata
+            </a>
           </motion.p>
 
           {/* Main Headline with rubber-band effect */}

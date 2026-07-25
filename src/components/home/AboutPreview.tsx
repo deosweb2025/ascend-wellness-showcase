@@ -40,7 +40,9 @@ export const AboutPreview = React.memo(() => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <span className="text-primary text-sm uppercase tracking-[0.2em] font-medium">
+              <a href="https://ascendindiaseoblog.blogspot.com/2026/05/blog-post.html" target="_blank" rel="noopener noreferrer">
               About ASCEND
+            </a>
             </span>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground mt-3 mb-6">
               Redefining the Approach

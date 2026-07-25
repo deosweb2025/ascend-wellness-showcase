@@ -36,8 +36,10 @@ const Services = () => {
               Our Services
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
+            <a href="https://ascendindiaseoblog.blogspot.com/2026/05/best-premium-affordable-rehab-de.html" target="_blank" rel="noopener noreferrer">
               Providing expert alcohol de-addiction treatment for youth & teenagers 
               alongside comprehensive rehabilitation programmes designed for your journey.
+              </a>
             </p>
           </motion.div>
         </div>

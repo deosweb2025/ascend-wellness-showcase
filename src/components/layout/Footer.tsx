@@ -185,8 +185,10 @@ export const Footer = () => {
             </p>
             <div className="flex flex-col items-center md:items-end gap-1 text-xs sm:text-sm text-background/50">
               <span>
+                <a href="https://ascendindiaseoblog.blogspot.com/2026/06/best-premium-affordable-vip-treatment.html" target="_blank">
                 Best Premium VIP Treatment Affordable Rehabilitation & De-Addiction Centre,
                 Saltlake, Kolkata
+                </a>
               </span>
             </div>
           </div>
