@@ -60,7 +60,7 @@ const Contact = () => {
               Contact Us
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-              Connect with the best rehabilitation centre in Kolkata. 
+              <a href="https://medium.com/@onlineservicesdigitalexposure/why-early-addiction-treatment-can-save-lives-a-guide-to-finding-the-best-rehabilitation-centre-in-7877a7300ed4?sharedUserId=onlineservicesdigitalexposure" target="_blank" rel="noopener noreferrer">Connect with the best rehabilitation centre in Kolkata.</a> 
               Our compassionate team is ready to help you take the first step.
             </p>
           </motion.div>

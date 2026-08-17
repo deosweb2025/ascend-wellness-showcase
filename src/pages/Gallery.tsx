@@ -57,7 +57,7 @@ type GalleryImage = {
   featured?: boolean;
 };
 
-type Tab = "all" | "interior" | "food" | "accommodation" | "common" | "doctor";
+type Tab = "doctor" | "interior" | "accommodation" | "common" | "food";
 
 const interiorImages: GalleryImage[] = [
   { 
@@ -129,7 +129,6 @@ const interiorImages: GalleryImage[] = [
   { src: ca4, title: "Community Space", category: "Common Areas" },
   { src: ca5, title: "Exercise Equipment", category: "Common Areas" },
   { src: ca6, title: "Exercise Area", category: "Common Areas" },
-  
 ];
 
 const foodImages: GalleryImage[] = [
@@ -189,79 +188,129 @@ const doctorImages: GalleryImage[] = [
   { src: doc10, title: "Patient Assessment", category: "Doctor Consultation" },
 ];
 
-const allImages = [...interiorImages, ...foodImages, ...doctorImages];
+const allImages = [...doctorImages, ...interiorImages, ...foodImages];
 
 const Gallery = () => {
-  useEffect(() =>{
-      window.scrollTo(0,0);
-    },[])
-  const [activeTab, setActiveTab] = useState<Tab>("all");
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const [activeTab, setActiveTab] = useState<Tab>("doctor");
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
 
-  const categories = [
-    { id: "all", label: "All Photos", count: allImages.length },
-    { id: "doctor", label: "Doctor Consultation", count: doctorImages.length },
-    { id: "interior", label: "Interior", count: interiorImages.length },
-    { id: "food", label: "Food", count: foodImages.length },
-    { id: "accommodation", label: "Accommodation", count: interiorImages.filter(img => img.category === "Accommodation").length },
-    { id: "common", label: "Common Areas", count: interiorImages.filter(img => img.category === "Common Areas").length },
+  const categories: { id: Tab; label: string }[] = [
+    { id: "doctor", label: "Doctor Consultation" },
+    { id: "interior", label: "Interior" },
+    { id: "accommodation", label: "Accommodation" },
+    { id: "common", label: "Common Areas" },
+    { id: "food", label: "Food" },
   ];
 
-  const filteredImages = activeTab === "all" 
-    ? allImages 
-    : activeTab === "doctor"
-      ? doctorImages
-      : activeTab === "interior" 
-        ? interiorImages 
-        : activeTab === "food" 
-          ? foodImages 
-          : activeTab === "accommodation"
-            ? interiorImages.filter(img => img.category === "Accommodation")
-            : interiorImages.filter(img => img.category === "Common Areas");
+  const categorySections: { id: Tab; title: string; subtitle: string; images: GalleryImage[] }[] = [
+    {
+      id: "doctor",
+      title: "Doctor Consultation",
+      subtitle: "Comprehensive evaluations and personalised therapeutic sessions",
+      images: doctorImages,
+    },
+    {
+      id: "interior",
+      title: "Interior",
+      subtitle: "Comfortable, serene, and modern healing spaces",
+      images: interiorImages,
+    },
+    {
+      id: "accommodation",
+      title: "Accommodation",
+      subtitle: "Private single rooms, double occupancy, and shared living spaces",
+      images: interiorImages.filter((img) => img.category === "Accommodation"),
+    },
+    {
+      id: "common",
+      title: "Common Areas",
+      subtitle: "Spacious lounges, recreation areas, dining halls, and therapy rooms",
+      images: interiorImages.filter((img) => img.category === "Common Areas"),
+    },
+    {
+      id: "food",
+      title: "Food",
+      subtitle: "Fresh, healthy, and balanced meal preparations",
+      images: foodImages,
+    },
+  ];
 
-  const featuredImages = allImages.filter(img => img.featured);
+  const featuredImages = allImages.filter((img) => img.featured);
 
-  const handleImageClick = (image: GalleryImage, index: number) => {
+  const scrollToCategory = (categoryId: Tab) => {
+    setActiveTab(categoryId);
+    const element = document.getElementById(`category-${categoryId}`);
+    if (element) {
+      const yOffset = -120;
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 200;
+      for (const section of categorySections) {
+        const element = document.getElementById(`category-${section.id}`);
+        if (element) {
+          const top = element.offsetTop;
+          const height = element.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveTab(section.id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleImageClick = (image: GalleryImage) => {
     setSelectedImage(image);
-    setLightboxIndex(filteredImages.findIndex(img => img.src === image.src));
+    const index = allImages.findIndex((img) => img.src === image.src);
+    setLightboxIndex(index >= 0 ? index : 0);
     setIsFullscreen(true);
     setIsZoomed(false);
   };
 
   const navigateLightbox = (direction: "prev" | "next") => {
     if (!selectedImage) return;
-    
-    const currentIndex = filteredImages.findIndex(img => img.src === selectedImage.src);
-    let newIndex;
-    
+
+    const currentIndex = allImages.findIndex((img) => img.src === selectedImage.src);
+    let newIndex: number;
+
     if (direction === "next") {
-      newIndex = (currentIndex + 1) % filteredImages.length;
+      newIndex = (currentIndex + 1) % allImages.length;
     } else {
-      newIndex = (currentIndex - 1 + filteredImages.length) % filteredImages.length;
+      newIndex = (currentIndex - 1 + allImages.length) % allImages.length;
     }
-    
-    setSelectedImage(filteredImages[newIndex]);
+
+    setSelectedImage(allImages[newIndex]);
     setLightboxIndex(newIndex);
   };
 
   const toggleFavorite = (imageSrc: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    setFavorites(prev => 
-      prev.includes(imageSrc) 
-        ? prev.filter(src => src !== imageSrc)
-        : [...prev, imageSrc]
+    setFavorites((prev) =>
+      prev.includes(imageSrc) ? prev.filter((src) => src !== imageSrc) : [...prev, imageSrc]
     );
   };
 
   const downloadImage = (imageSrc: string, title: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    const link = document.createElement('a');
+    const link = document.createElement("a");
     link.href = imageSrc;
-    link.download = `ascend-${title.toLowerCase().replace(/\s+/g, '-')}.jpg`;
+    link.download = `ascend-${title.toLowerCase().replace(/\s+/g, "-")}.jpg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -270,24 +319,24 @@ const Gallery = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!selectedImage) return;
-      
-      switch(e.key) {
-        case 'Escape':
+
+      switch (e.key) {
+        case "Escape":
           setSelectedImage(null);
           setIsFullscreen(false);
           setIsZoomed(false);
           break;
-        case 'ArrowLeft':
-          navigateLightbox('prev');
+        case "ArrowLeft":
+          navigateLightbox("prev");
           break;
-        case 'ArrowRight':
-          navigateLightbox('next');
+        case "ArrowRight":
+          navigateLightbox("next");
           break;
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedImage]);
 
   return (
@@ -319,7 +368,7 @@ const Gallery = () => {
               Our Gallery
             </h1>
           </div>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -327,7 +376,7 @@ const Gallery = () => {
           >
             Experience our world-class facilities and healing environment through our visual journey
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
@@ -358,13 +407,13 @@ const Gallery = () => {
           <div className="flex overflow-x-auto gap-4 sm:gap-6 pb-4 sm:pb-6 scrollbar-hide scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0">
             {featuredImages.map((image, index) => (
               <motion.div
-                key={image.src}
+                key={`${image.src}-featured-${index}`}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 className="flex-shrink-0 w-64 sm:w-80 rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer"
-                onClick={() => handleImageClick(image, index)}
+                onClick={() => handleImageClick(image)}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <motion.img
@@ -392,97 +441,117 @@ const Gallery = () => {
         </div>
       </section>
 
-      {/* Gallery Section */}
-      <section className="section-padding bg-background">
+      {/* Sticky Category Nav Buttons Bar */}
+      <div className="sticky top-16 sm:top-20 z-30 bg-background/90 backdrop-blur-md py-4 border-y border-border/40 shadow-sm transition-all">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Enhanced Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-12">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
             {categories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setActiveTab(category.id as Tab)}
-                className={`px-3 sm:px-6 py-2 sm:py-3 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 flex items-center gap-1.5 sm:gap-2 ${
+                onClick={() => scrollToCategory(category.id as Tab)}
+                className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 ${
                   activeTab === category.id
-                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                    : "bg-secondary/50 text-foreground hover:bg-secondary hover:shadow"
+                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105"
+                    : "bg-secondary/70 text-foreground hover:bg-secondary hover:shadow"
                 }`}
               >
-                <span className="hidden sm:inline">{category.label}</span>
-                <span className="sm:hidden">{category.id === "all" ? "All" : category.id === "doctor" ? "Doctors" : category.id === "interior" ? "Interior" : category.id === "food" ? "Food" : category.id === "accommodation" ? "Rooms" : "Common"}</span>
-                <span className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-xs ${
-                  activeTab === category.id 
-                    ? "bg-primary-foreground/20 text-primary-foreground"
-                    : "bg-foreground/10 text-foreground"
-                }`}>
-                  {category.count}
-                </span>
+                {category.label}
               </button>
             ))}
           </div>
+        </div>
+      </div>
 
-          {/* Masonry Grid Layout */}
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 space-y-4 sm:space-y-6"
-          >
-            {filteredImages.map((image, index) => (
+      {/* Gallery Sections - All Images Displayed */}
+      <section className="section-padding bg-background pt-8 sm:pt-12">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
+          {categorySections.map((section) => (
+            <div
+              key={section.id}
+              id={`category-${section.id}`}
+              className="scroll-mt-32"
+            >
+              <div className="mb-6 sm:mb-8 pb-3 border-b border-border/40 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-2xl sm:text-3xl text-foreground font-semibold tracking-tight">
+                    {section.title}
+                  </h2>
+                  <p className="text-muted-foreground text-xs sm:text-sm mt-1">
+                    {section.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              {/* Masonry Grid Layout for Section */}
               <motion.div
-                key={`${image.src}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="break-inside-avoid mb-6"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
+                viewport={{ once: true }}
+                className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 space-y-4 sm:space-y-6"
               >
-                <div 
-                  className="gallery-item group rounded-2xl overflow-hidden bg-card shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
-                  onClick={() => handleImageClick(image, index)}
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <motion.img
-                      src={image.src}
-                      alt={image.title}
-                      className="w-full h-full object-cover"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    
-                    {/* Favorite Button */}
-                    <button
-                      onClick={(e) => toggleFavorite(image.src, e)}
-                      className="absolute top-4 right-4 w-10 h-10 bg-foreground/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-foreground/30"
-                      aria-label="Add to favorites"
+                {section.images.map((image, index) => (
+                  <motion.div
+                    key={`${image.src}-${section.id}-${index}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3) }}
+                    viewport={{ once: true }}
+                    className="break-inside-avoid mb-6"
+                  >
+                    <div
+                      className="gallery-item group rounded-2xl overflow-hidden bg-card shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                      onClick={() => handleImageClick(image)}
                     >
-                      <Heart 
-                        className={`w-5 h-5 ${favorites.includes(image.src) ? 'fill-red-500 text-red-500' : 'text-primary-foreground'}`}
-                      />
-                    </button>
-                    
-                    {/* Image Info Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                      <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                        <h3 className="font-display text-xl text-primary-foreground font-medium mb-2">
-                          {image.title}
-                        </h3>
-                        <p className="text-primary-foreground/80 text-sm mb-3">
-                          {image.category}
-                        </p>
-                        {image.description && (
-                          <p className="text-primary-foreground/90 text-sm leading-relaxed">
-                            {image.description}
-                          </p>
-                        )}
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        <motion.img
+                          src={image.src}
+                          alt={image.title}
+                          className="w-full h-full object-cover"
+                          whileHover={{ scale: 1.05 }}
+                          transition={{ duration: 0.3 }}
+                          loading="lazy"
+                          decoding="async"
+                        />
+
+                        {/* Favorite Button */}
+                        <button
+                          onClick={(e) => toggleFavorite(image.src, e)}
+                          className="absolute top-4 right-4 w-10 h-10 bg-foreground/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-foreground/30 z-10"
+                          aria-label="Add to favorites"
+                        >
+                          <Heart
+                            className={`w-5 h-5 ${
+                              favorites.includes(image.src)
+                                ? "fill-red-500 text-red-500"
+                                : "text-primary-foreground"
+                            }`}
+                          />
+                        </button>
+
+                        {/* Image Info Overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                          <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 className="font-display text-xl text-primary-foreground font-medium mb-2">
+                              {image.title}
+                            </h3>
+                            <p className="text-primary-foreground/80 text-sm mb-3">
+                              {image.category}
+                            </p>
+                            {image.description && (
+                              <p className="text-primary-foreground/90 text-sm leading-relaxed">
+                                {image.description}
+                              </p>
+                            )}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </motion.div>
+                ))}
               </motion.div>
-            ))}
-          </motion.div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -493,7 +562,7 @@ const Gallery = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foreground/95 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foreground/95 backdrop-blur-sm"
             onClick={() => {
               setSelectedImage(null);
               setIsFullscreen(false);
@@ -516,18 +585,20 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
                   <X className="w-6 h-6" />
                 </button>
                 <div className="bg-background/20 backdrop-blur-sm rounded-full px-4 py-2 text-background text-sm">
-                  {lightboxIndex + 1} / {filteredImages.length}
+                  {lightboxIndex + 1} / {allImages.length}
                 </div>
               </div>
-              
+
               <div className="flex items-center gap-3">
                 <button
                   onClick={(e) => toggleFavorite(selectedImage.src, e)}
                   className="w-12 h-12 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110"
                   aria-label="Toggle favorite"
                 >
-                  <Heart 
-                    className={`w-6 h-6 ${favorites.includes(selectedImage.src) ? 'fill-red-500 text-red-500' : ''}`}
+                  <Heart
+                    className={`w-6 h-6 ${
+                      favorites.includes(selectedImage.src) ? "fill-red-500 text-red-500" : ""
+                    }`}
                   />
                 </button>
                 <button
@@ -541,7 +612,7 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
                   onClick={(e) => {
                     e.stopPropagation();
                     setIsFullscreen(true);
-                    setIsZoomed(prev => !prev);
+                    setIsZoomed((prev) => !prev);
                   }}
                   className="w-12 h-12 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110"
                   aria-label="Toggle fullscreen"
@@ -555,7 +626,7 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                navigateLightbox('prev');
+                navigateLightbox("prev");
               }}
               className="absolute left-6 top-1/2 -translate-y-1/2 w-14 h-14 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110 z-10"
               aria-label="Previous image"
@@ -566,7 +637,7 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                navigateLightbox('next');
+                navigateLightbox("next");
               }}
               className="absolute right-6 top-1/2 -translate-y-1/2 w-14 h-14 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110 z-10"
               aria-label="Next image"
@@ -579,15 +650,19 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className={`relative flex items-center justify-center ${isFullscreen ? 'w-screen h-screen' : 'max-w-[90vw] max-h-[90vh]'} transition-all duration-300`}
+              className={`relative flex items-center justify-center ${
+                isFullscreen ? "w-screen h-screen" : "max-w-[90vw] max-h-[90vh]"
+              } transition-all duration-300`}
               onClick={(e) => e.stopPropagation()}
             >
               <img
                 src={selectedImage.src}
                 alt={selectedImage.title}
-                className={`${isFullscreen ? 'w-full h-full rounded-none' : 'w-auto h-auto rounded-2xl'} object-contain shadow-2xl`}
+                className={`${
+                  isFullscreen ? "w-full h-full rounded-none" : "w-auto h-auto rounded-2xl"
+                } object-contain shadow-2xl`}
               />
-              
+
               {/* Image Info */}
               {isFullscreen && !isZoomed && (
                 <motion.div
@@ -605,7 +680,7 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
                         {selectedImage.category}
                       </span>
                       <span className="text-background/70 text-sm">
-                        {filteredImages.length} photos in collection
+                        {allImages.length} photos in collection
                       </span>
                     </div>
                     {selectedImage.description && (
@@ -629,4 +704,4 @@ className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foregro
   );
 };
 
-export default Gallery;
+export default Gallery;Gallery;

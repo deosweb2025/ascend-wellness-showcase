@@ -74,7 +74,7 @@ const About = () => {
               About ASCEND
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-              As the best rehabilitation centre in West Bengal, we redefine recovery 
+              As <a href="https://ascendindiaseoblog.blogspot.com/2026/04/best-rehabilitation-centre-in-kolkata.html" target="_blank">the best rehabilitation centre in Kolkata,</a> we redefine recovery 
               with compassion, expertise, and a commitment to your wellbeing.
             </p>
           </motion.div>
@@ -190,7 +190,7 @@ const About = () => {
               </h2>
               <div className="space-y-3 sm:space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 sm:mb-8">
                 <p>
-                  At ASCEND, we recognize that addiction extends far beyond
+                  <a href="https://ascendindiaseoblog.blogspot.com/2026/08/finding-right-rehabilitation-centre-in.html" target="_blank" rel="noopener noreferrer">At ASCEND</a>, we recognize that addiction extends far beyond
                   substance abuse. Behavioural and lifestyle disorders—including
                   screen addiction, gambling, food disorders, workaholism, and
                   relationship addiction—can be equally devastating to individuals
