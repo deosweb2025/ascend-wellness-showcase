@@ -29,8 +29,44 @@ const ArticleDetail = () => {
     );
   }
 
+  // Build Article JSON-LD Schema
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": article.title,
+    "description": article.excerpt || article.title,
+    "image": article.image,
+    "author": {
+      "@type": "Person",
+      "name": article.author,
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "ASCEND Rehabilitation Centre Kolkata",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ascendindia.org.in/ascend-logo.png",
+      },
+    },
+    "datePublished": article.date,
+    "mainEntityOfPage": `https://ascendindia.org.in/articles/${article.slug}`,
+  };
+
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: article.title,
+        description: article.excerpt || `${article.title} - Read recovery insights from ASCEND Rehabilitation Centre in Kolkata.`,
+        keywords: "alcohol rehabilitation centre in kolkata, best de-addiction center in kolkata, nasha mukti kendra in kolkata, rehab centre in kolkata",
+        canonical: `https://ascendindia.org.in/articles/${article.slug}`,
+        ogImage: article.image,
+        ogType: "article",
+      }}
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <article className="pb-24">
         {/* Article Hero */}
         <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-secondary/30 overflow-hidden">

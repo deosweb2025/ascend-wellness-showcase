@@ -23,7 +23,14 @@ const ServiceDetail = () => {
   const Icon = service.icon;
 
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: `${service.title} - Best Rehabilitation Centre in Kolkata`,
+        description: `${service.description} ASCEND provides expert ${service.title.toLowerCase()} in Salt Lake, Kolkata for alcohol rehab, de-addiction, and detox recovery.`,
+        keywords: `${service.title.toLowerCase()}, alcohol rehabilitation centre in kolkata, best de-addiction center in kolkata, nasha mukti kendra in kolkata, detoxification center in kolkata`,
+        canonical: `https://ascendindia.org.in/services/${service.id}`,
+      }}
+    >
       <div className="pt-40 sm:pt-48 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">

@@ -11,11 +11,14 @@ export const HeroSection = React.memo(() => {
       <div className="absolute inset-0">
         <img
           src="/hero-home.jpg"
-          alt="ASCEND Premium Rehabilitation Centre"
+          alt="ASCEND - Best Rehabilitation Centre in Kolkata, Alcohol Rehab & Nasha Mukti Kendra"
+          width="1920"
+          height="1080"
           className="w-full h-full object-cover"
           // @ts-expect-error: fetchpriority is not in React 18 types yet
           fetchpriority="high"
           loading="eager"
+          decoding="async"
         />
         <div className="hero-overlay absolute inset-0" />
       </div>
@@ -35,12 +38,12 @@ export const HeroSection = React.memo(() => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-primary-foreground/90 font-medium text-xs sm:text-sm md:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4 sm:mb-6"
           >
-            <a href="https://ascendindiaseoblog.blogspot.com/2026/04/best-rehabilitation-centre-in-kolkata.html" target="_blank" rel="noopener noreferrer">
-                Best Premium Rehabilitation Centre in Kolkata
+            <a href="https://ascendindiaseoblog.blogspot.com/2026/04/best-rehabilitation-centre-in-kolkata.html" target="_blank" rel="noopener noreferrer" title="Best Rehabilitation Centre in Kolkata">
+              Best Rehabilitation Centre in Kolkata
             </a>
           </motion.p>
 
-          {/* Main Headline with rubber-band effect */}
+          {/* Main Headline */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.3, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -53,10 +56,10 @@ export const HeroSection = React.memo(() => {
             }}
             className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-primary-foreground mb-4 sm:mb-6 leading-tight"
           >
-            Experience a New
+            Premium Rehab &
             <br />
             <span className="gradient-text-warm drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
-              Standard of Care
+              Detoxification Center
             </span>
           </motion.h1>
 
@@ -67,8 +70,8 @@ export const HeroSection = React.memo(() => {
             transition={{ duration: 0.6, delay: 0.9 }}
             className="text-primary-foreground/80 text-base sm:text-lg md:text-xl lg:text-lg font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
           >
-            Experience a new standard of care at the premium rehab centre in Salt Lake Kolkata. 
-            Healing with compassion, tailored for every individual & family.
+            Experience a new standard of recovery at the best premium rehabilitation centre in Salt Lake, Kolkata. 
+             Healing with compassion, tailored for every individual & family.
           </motion.p>
 
           {/* CTA Buttons */}

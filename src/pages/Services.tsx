@@ -12,17 +12,29 @@ const Services = () => {
   }, []);
 
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: "Rehabilitation & De-Addiction Services in Kolkata | Nasha Mukti Kendra",
+        description:
+          "Comprehensive rehabilitation services in Kolkata: alcohol rehabilitation, drug detox center treatment, 24/7 psychiatric care, OPD consultations, and family therapy in Salt Lake.",
+        keywords:
+          "alcohol rehabilitation centre in kolkata, nasha mukti kendra in kolkata, detoxification center in kolkata, best de-addiction center in kolkata, rehab centre in kolkata",
+        canonical: "https://ascendindia.org.in/services",
+      }}
+    >
       {/* Hero Section */}
       <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroImage}
-            alt="ASCEND Services"
+            alt="ASCEND Rehabilitation Services Kolkata"
+            width="1920"
+            height="1080"
             className="w-full h-full object-cover"
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
+            decoding="async"
           />
           <div className="hero-overlay absolute inset-0" />
         </div>

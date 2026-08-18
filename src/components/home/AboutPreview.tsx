@@ -22,9 +22,12 @@ export const AboutPreview = React.memo(() => {
             <div className="relative rounded-3xl overflow-hidden shadow-elevated">
               <img
                 src={aboutImage}
-                alt="Premium healthcare at ASCEND"
+                alt="ASCEND - Premium Rehabilitation Centre & Nasha Mukti Kendra in Kolkata"
+                width="800"
+                height="600"
                 className="w-full h-auto object-cover aspect-[4/3]"
                 loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
             </div>

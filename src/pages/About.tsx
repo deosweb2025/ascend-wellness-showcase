@@ -47,17 +47,29 @@ const About = () => {
   const valuesInView = useInView(valuesRef, { once: true, margin: "-100px" });
 
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: "About ASCEND - Best Rehabilitation Centre in Kolkata | Salt Lake",
+        description:
+          "Learn about ASCEND, the premier luxury rehab centre near Kolkata. Founded in Salt Lake to provide world-class alcohol rehabilitation, de-addiction, and psychiatric care.",
+        keywords:
+          "best rehabilitation centre in kolkata, luxury rehab centres near kolkata, premium rehabilitation centre in kolkata, rehab centre in kolkata",
+        canonical: "https://ascendindia.org.in/about",
+      }}
+    >
       {/* Hero Section */}
       <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroImage}
-            alt="ASCEND Brand Story"
+            alt="ASCEND Premium Rehabilitation Centre in Kolkata - Brand Story"
+            width="1920"
+            height="1080"
             className="w-full h-full object-cover"
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
+            decoding="async"
           />
           <div className="hero-overlay absolute inset-0" />
         </div>

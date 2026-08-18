@@ -27,9 +27,9 @@ export const ServicesOverview = React.memo(() => {
             <span className="gradient-text">Programmes & Care</span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-md">
-            As a premium detox facility in Kolkata, we offer a complete 
-            spectrum of rehabilitation services tailored to your needs, 
-            from initial assessment to long-term recovery support.
+            As the top luxury rehab centre near Kolkata, we offer a complete 
+            spectrum of rehabilitation services—from alcohol rehabilitation and nasha mukti kendra care 
+            to medically supervised detoxification center programs and 24/7 psychiatric recovery.
           </p>
         </motion.div>
 
@@ -52,9 +52,12 @@ export const ServicesOverview = React.memo(() => {
                   <div className="service-card-image aspect-[16/10]">
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={`${service.title} - Best Rehabilitation Centre in Kolkata`}
+                      width="600"
+                      height="375"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
 

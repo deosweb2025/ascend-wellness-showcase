@@ -36,17 +36,29 @@ const Contact = () => {
   };
 
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: "Contact Best Rehabilitation Centre in Kolkata | Salt Lake Location",
+        description:
+          "Contact ASCEND, the premier rehabilitation centre in Salt Lake, Kolkata. 24/7 helpline for alcohol rehab, drug de-addiction, detoxification center admissions, and confidential consultations.",
+        keywords:
+          "rehabilitation centre near me, best rehabilitation centre in kolkata, luxury rehab centres near kolkata, nasha mukti kendra in kolkata, premium rehab center in kolkata",
+        canonical: "https://ascendindia.org.in/contact",
+      }}
+    >
       {/* Hero Section */}
       <section className="relative min-h-[40vh] sm:min-h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={heroImage}
-            alt="Contact ASCEND"
+            alt="Contact ASCEND Rehabilitation Centre in Salt Lake Kolkata"
+            width="1920"
+            height="1080"
             className="w-full h-full object-cover"
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
+            decoding="async"
           />
           <div className="hero-overlay absolute inset-0" />
         </div>

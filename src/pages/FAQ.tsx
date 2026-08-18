@@ -112,11 +112,41 @@ const faqCategories: FAQCategory[] = [
 ];
 
 const FAQ = () => {
-   useEffect(() =>{
-      window.scrollTo(0,0);
-    },[])
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  // Build FAQPage JSON-LD Schema
+  const allFaqItems = faqCategories.flatMap((cat) => cat.items);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": allFaqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer,
+      },
+    })),
+  };
+
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: "Rehabilitation & Nasha Mukti Kendra FAQs | Kolkata",
+        description:
+          "Frequently asked questions about ASCEND rehabilitation centre in Salt Lake, Kolkata: admission process, alcohol rehab programs, detoxification center guidelines, and visitor policies.",
+        keywords:
+          "rehab centre in kolkata, best rehabilitation centre in kolkata, nasha mukti kendra in kolkata, detoxification center in kolkata",
+        canonical: "https://ascendindia.org.in/faq",
+      }}
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       {/* Hero Section */}
       <section className="bg-secondary/50 pt-40 md:pt-48 pb-12 sm:pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

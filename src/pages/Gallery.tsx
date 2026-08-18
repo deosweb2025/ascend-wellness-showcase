@@ -91,17 +91,6 @@ const interiorImages: GalleryImage[] = [
     featured: true
   },
   { 
-    src: dormitory, 
-    title: "Dormitory", 
-    category: "Accommodation",
-    description: "Shared living spaces promoting peer support"
-  },
-  { 
-    src: dormitory2, 
-    title: "Dormitory", 
-    category: "Accommodation"
-  },
-  { 
     src: dining, 
     title: "Dining Area", 
     category: "Common Areas",
@@ -121,8 +110,6 @@ const interiorImages: GalleryImage[] = [
     description: "Professional kitchen preparing healthy, balanced meals"
   },
   { src: acc1, title: "Premium Room", category: "Accommodation", description: "Modern and comfortable living spaces" },
-  { src: acc2, title: "Comfortable Living", category: "Accommodation" },
-  { src: acc3, title: "Restful Space", category: "Accommodation" },
   { src: ca1, title: "Lounge Area", category: "Common Areas", description: "Relaxing areas for informal gatherings" },
   { src: ca2, title: "Recreation Area", category: "Common Areas" },
   { src: ca3, title: "Support Area", category: "Common Areas" },
@@ -176,7 +163,6 @@ const foodImages: GalleryImage[] = [
 ];
 
 const doctorImages: GalleryImage[] = [
-  { src: doc1, title: "Psychiatric Evaluation", category: "Doctor Consultation", description: "Comprehensive psychological and psychiatric evaluations by our expert team.", featured: true },
   { src: doc2, title: "One-on-One Therapy", category: "Doctor Consultation" },
   { src: doc3, title: "Counselling Session", category: "Doctor Consultation", description: "Personalised therapeutic interventions." },
   { src: doc4, title: "Medical Assessment", category: "Doctor Consultation" },
@@ -204,7 +190,7 @@ const Gallery = () => {
 
   const categories: { id: Tab; label: string }[] = [
     { id: "doctor", label: "Doctor Consultation" },
-    { id: "interior", label: "Interior" },
+    { id: "interior", label: "Interiors" },
     { id: "accommodation", label: "Accommodation" },
     { id: "common", label: "Common Areas" },
     { id: "food", label: "Food" },
@@ -219,7 +205,7 @@ const Gallery = () => {
     },
     {
       id: "interior",
-      title: "Interior",
+      title: "Interiors",
       subtitle: "Comfortable, serene, and modern healing spaces",
       images: interiorImages,
     },
@@ -340,13 +326,24 @@ const Gallery = () => {
   }, [selectedImage]);
 
   return (
-    <PageLayout>
+    <PageLayout
+      seoProps={{
+        title: "Photo Gallery - Best Rehabilitation Centre Facilities in Kolkata",
+        description:
+          "Explore the photo gallery of ASCEND, the premier luxury rehab centre in Salt Lake, Kolkata. View our interiors, doctor consultation rooms, accommodation, common areas, and nutritious food.",
+        keywords:
+          "best rehabilitation centre in kolkata, luxury rehab centres near kolkata, premium rehabilitation centre in kolkata, rehab centre in kolkata",
+        canonical: "https://ascendindia.org.in/gallery",
+      }}
+    >
       {/* Enhanced Hero Section with Parallax */}
       <section className="relative min-h-[50vh] sm:min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 parallax-bg">
           <motion.img
             src={heroImage}
-            alt="ASCEND Gallery"
+            alt="ASCEND Premium Rehabilitation Centre Facilities Kolkata Photo Gallery"
+            width="1920"
+            height="1080"
             className="w-full h-full object-cover"
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
@@ -354,6 +351,7 @@ const Gallery = () => {
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/50 to-foreground/70" />
         </div>
@@ -391,54 +389,6 @@ const Gallery = () => {
             </span>
           </motion.div>
         </motion.div>
-      </section>
-
-      {/* Featured Images Carousel */}
-      <section className="py-8 sm:py-12 bg-gradient-to-b from-secondary/30 to-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-12">
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground mb-3 sm:mb-4">
-              Featured Highlights
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base px-2">
-              Discover our most cherished spaces and experiences
-            </p>
-          </div>
-          <div className="flex overflow-x-auto gap-4 sm:gap-6 pb-4 sm:pb-6 scrollbar-hide scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0">
-            {featuredImages.map((image, index) => (
-              <motion.div
-                key={`${image.src}-featured-${index}`}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="flex-shrink-0 w-64 sm:w-80 rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer"
-                onClick={() => handleImageClick(image)}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <motion.img
-                    src={image.src}
-                    alt={image.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    whileHover={{ scale: 1.05 }}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 sm:p-6">
-                    <div>
-                      <p className="text-primary-foreground font-display text-base sm:text-lg font-medium">
-                        {image.title}
-                      </p>
-                      <p className="text-primary-foreground/80 text-xs sm:text-sm">
-                        {image.category}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Sticky Category Nav Buttons Bar */}
@@ -482,13 +432,13 @@ const Gallery = () => {
                 </div>
               </div>
 
-              {/* Masonry Grid Layout for Section */}
+              {/* Standard Row-by-Row 3-Column Grid Layout */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
-                className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 space-y-4 sm:space-y-6"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
               >
                 {section.images.map((image, index) => (
                   <motion.div
@@ -497,10 +447,10 @@ const Gallery = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3) }}
                     viewport={{ once: true }}
-                    className="break-inside-avoid mb-6"
+                    className="w-full"
                   >
                     <div
-                      className="gallery-item group rounded-2xl overflow-hidden bg-card shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                      className="gallery-item group rounded-2xl overflow-hidden bg-card shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer h-full"
                       onClick={() => handleImageClick(image)}
                     >
                       <div className="relative aspect-[4/3] overflow-hidden">

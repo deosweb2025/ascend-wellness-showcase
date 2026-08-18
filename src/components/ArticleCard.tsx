@@ -24,7 +24,9 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
         <div className="relative aspect-[16/9] overflow-hidden block">
           <motion.img
             src={article.image}
-            alt={article.title}
+            alt={`${article.title} - Best Rehabilitation Centre Kolkata`}
+            width="600"
+            height="338"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             loading="lazy"
             decoding="async"
