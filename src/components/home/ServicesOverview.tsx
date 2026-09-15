@@ -27,8 +27,8 @@ export const ServicesOverview = React.memo(() => {
             <span className="gradient-text">Programmes & Care</span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-md">
-            As the top luxury rehab centre near Kolkata, we offer a complete 
-            spectrum of rehabilitation services—from alcohol rehabilitation and nasha mukti kendra care 
+            As the top <a href="https://ascendindiaseoblog.blogspot.com/2026/09/luxury-rehab-centre-in-kolkata-finding.html">luxury rehab centre near Kolkata</a>, we offer a complete 
+            spectrum of rehabilitation services—from alcohol rehabilitation and <a href="https://ascendindiaseoblog.blogspot.com/2026/08/finding-right-nasha-mukti-kendra-in.html">nasha mukti kendra care</a> 
             to medically supervised detoxification center programs and 24/7 psychiatric recovery.
           </p>
         </motion.div>

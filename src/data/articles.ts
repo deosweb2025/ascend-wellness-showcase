@@ -39,7 +39,7 @@ export const articles: Article[] = [
       <p>His parents, now retired in India, rushed to his side. They brought him back home, seeking every possible medical and psychiatric solution. However, traditional psychiatry and heavy medication became a form of restraint rather than recovery. Harsh felt trapped, eventually leading to a desperate suicide attempt that shook his family to the core.</p>
       
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">A Turning Point: The Kolkata Connection</h2>
-      <p>Fate intervened when his parents saw Mr. Biswas, the head of a premium rehabilitation centre in Kolkata, discussing addiction and psychosis on television. Recognizing a different philosophy of care, they reached out immediately.</p>
+      <p>Fate intervened when his parents saw Mr. Biswas, the head of a <a href="https://ascendindiaseoblog.blogspot.com/2026/09/choosing-premium-rehab-centre-in.html">premium rehabilitation centre in Kolkata,</a> discussing addiction and psychosis on television. Recognizing a different philosophy of care, they reached out immediately.</p>
 
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">A Holistic Path to Lasting Recovery</h2>
       <p>At our Kolkata facility, Harsh's treatment shifted from punishment to understanding. Under the guidance of Mr. Biswas and with the active involvement of his mother (a medical doctor), his heavy medications were carefully and responsibly tapered.</p>
@@ -57,7 +57,7 @@ export const articles: Article[] = [
       
       <blockquote>"Recovery is not just about stopping the drugs; it's about finding a purpose that is stronger than the addiction."</blockquote>
 
-      <p>Today, Harsh lives in Pondicherry, happily married and raising a family. His story is a testament to the power of the right rehabilitation approach—moving from 'Lost' to 'Found' through compassion, science, and holistic care.</p>
+      <p>Today, Harsh lives in Pondicherry, happily married and raising a family. His story is a testament to the power of the <a href="https://ascendindiaseoblog.blogspot.com/2026/09/rehabilitation-centre-in-kolkata-how-to.html">right rehabilitation approach</a>—moving from 'Lost' to 'Found' through compassion, science, and holistic care.</p>
     `,
     // category: "Recovery",
     readTime: 10,
@@ -73,7 +73,7 @@ export const articles: Article[] = [
     excerpt:
       "Discover how the Narcotics Anonymous 'Basic Text' and the Twelve Steps provide a proven framework for sustainable de-addiction and emotional healing.",
     content: `
-      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Finding Freedom Through De-addiction</h2>
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Finding Freedom Through <a href="https://ascendindiaseoblog.blogspot.com/2026/05/addiction-treatment-center-near-me.html">De-addiction</a></h2>
       <p>De-addiction is not merely about quitting substances; it is about rebuilding a life with purpose, dignity, and inner peace. The Narcotics Anonymous Book, often referred to as the “Basic Text,” stands as one of the most trusted guides for individuals seeking long-term recovery from addiction. Rooted in lived experience and spiritual growth, this book has helped millions across the world embrace a drug-free life.</p>
       
       <p>At its core, the philosophy of Narcotics Anonymous revolves around hope, honesty, and community. The book does not promise instant change. Instead, it offers a structured, realistic, and compassionate pathway to sustainable de-addiction.</p>

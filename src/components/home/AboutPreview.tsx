@@ -53,7 +53,7 @@ export const AboutPreview = React.memo(() => {
               <span className="gradient-text">to Recovery</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              ASCEND is recognized as the best de-addiction centre in Kolkata West Bengal,
+              ASCEND is recognized as the <a href="https://ascendrehabcenter.blogspot.com/2026/08/best-de-addiction-center-in-kolkata.html" target="_blank" rel="noopener noreferrer">best de-addiction centre in Kolkata West Bengal</a>,
               offering a premium rehabilitation experience in Salt Lake. We provide
               full-scale recovery from substance abuse and behavioural disorders.
             </p>

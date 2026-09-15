@@ -266,7 +266,7 @@ const About = () => {
                 <p>
                   The 12-Step programme, originally developed for alcohol addiction,
                   has been adapted and proven effective for countless forms of
-                  addictive behaviour. At ASCEND, we integrate these timeless
+                  addictive behaviour. <a href="https://www.ascendindia.org.in/" target="_blank" rel="noopener noreferrer">At ASCEND</a>, we integrate these timeless
                   principles with modern therapeutic techniques.
                 </p>
                 <p>
