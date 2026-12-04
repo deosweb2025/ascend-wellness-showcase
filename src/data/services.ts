@@ -46,7 +46,7 @@ export const services: Service[] = [
     title: "Psychological & Psychiatric OPD",
     subtitle: "Comprehensive Outpatient Care",
     description:
-      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and treatment plan. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for Overtress, depression, Marital disharmony, Adolescence complication, anxiety, and addiction-related issues. We have a set of psychiatrist, psychologists, and therapists, who help you the provide appropriate madication counseling therapy and psychological evolution.",
+      "As a leading stress management and anxiety clinic in Kolkata, our outpatient department (OPD) provides comprehensive psychiatric evaluations and treatment plans. For those who need care while maintaining their daily responsibilities, we offer evidence-based treatments for overstress, depression, marital disharmony, adolescent complications, anxiety, and addiction-related issues. Our team of psychiatrists, psychologists, and therapists provides appropriate medication, counselling therapy, and psychological evaluation.",
     features: [
       "Any mental health issues, We have the solutions for you",
       "Psychiatric evaluation & assessment",

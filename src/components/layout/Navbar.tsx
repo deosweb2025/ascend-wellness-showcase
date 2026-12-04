@@ -22,9 +22,11 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const scrolled = window.scrollY > 50;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -35,18 +37,15 @@ export const Navbar = () => {
   return (
     <>
       {/* HEADER */}
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           isScrolled || !isHomePage
             ? "bg-background/95 backdrop-blur-md shadow-soft"
             : "bg-transparent"
         }`}
       >
         <div className="container mx-auto px-4 lg:px-8">
-          <nav className="flex items-center justify-between h-16 md:h-20">
+          <nav className="flex items-center justify-between h-16 md:h-20" aria-label="Main navigation">
             {/* LOGO */}
             <Link to="/" className="flex items-center h-full group shrink-0">
               <img
@@ -54,10 +53,11 @@ export const Navbar = () => {
                 alt="ASCEND Premium Rehabilitation Centre"
                 width="192"
                 height="192"
-                className="h-30 sm:h-25 md:h-28 lg:h-30 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-20 sm:h-24 md:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 // @ts-expect-error: fetchpriority is not in React 18 types yet
                 fetchpriority="high"
                 loading="eager"
+                decoding="async"
               />
             </Link>
 
@@ -108,7 +108,7 @@ export const Navbar = () => {
             </button>
           </nav>
         </div>
-      </motion.header>
+      </header>
 
       {/* MOBILE MENU */}
       <AnimatePresence>

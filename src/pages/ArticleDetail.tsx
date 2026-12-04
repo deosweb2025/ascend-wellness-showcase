@@ -29,27 +29,40 @@ const ArticleDetail = () => {
     );
   }
 
-  // Build Article JSON-LD Schema
+  // Build Article JSON-LD Schema with ISO 8601 date and absolute image URL
+  const parsedDate = Date.parse(article.date);
+  const isoDate = Number.isNaN(parsedDate)
+    ? "2026-04-22"
+    : new Date(parsedDate).toISOString().split("T")[0];
+  const absoluteArticleImage = article.image.startsWith("http")
+    ? article.image
+    : `https://ascendindia.org.in${article.image.startsWith("/") ? "" : "/"}${article.image}`;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": article.title,
     "description": article.excerpt || article.title,
-    "image": article.image,
+    "image": absoluteArticleImage,
     "author": {
-      "@type": "Person",
+      "@type": "Organization",
       "name": article.author,
     },
     "publisher": {
       "@type": "Organization",
-      "name": "ASCEND Rehabilitation Centre Kolkata",
+      "@id": "https://ascendindia.org.in/#organization",
+      "name": "ASCEND – Premium Rehabilitation Centre",
       "logo": {
         "@type": "ImageObject",
         "url": "https://ascendindia.org.in/ascend-logo.png",
       },
     },
-    "datePublished": article.date,
-    "mainEntityOfPage": `https://ascendindia.org.in/articles/${article.slug}`,
+    "datePublished": isoDate,
+    "dateModified": isoDate,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://ascendindia.org.in/articles/${article.slug}`,
+    },
   };
 
   return (
@@ -57,9 +70,9 @@ const ArticleDetail = () => {
       seoProps={{
         title: article.title,
         description: article.excerpt || `${article.title} - Read recovery insights from ASCEND Rehabilitation Centre in Kolkata.`,
-        keywords: "alcohol rehabilitation centre in kolkata, best de-addiction center in kolkata, nasha mukti kendra in kolkata, rehab centre in kolkata",
+        keywords: "best rehabilitation centre in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
         canonical: `https://ascendindia.org.in/articles/${article.slug}`,
-        ogImage: article.image,
+        ogImage: absoluteArticleImage,
         ogType: "article",
       }}
     >

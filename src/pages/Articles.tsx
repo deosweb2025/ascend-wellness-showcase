@@ -13,11 +13,11 @@ const Articles = () => {
   return (
     <PageLayout
       seoProps={{
-        title: "Rehabilitation Articles & Addiction Recovery Insights | Kolkata",
+        title: "De-Addiction & Rehabilitation Articles | ASCEND Kolkata",
         description:
-          "Read expert articles on alcohol rehabilitation, drug de-addiction recovery, nasha mukti kendra guidance, and detoxification center strategies by ASCEND Kolkata.",
+          "Read recovery stories and expert insights from ASCEND, the best rehabilitation & de-addiction centre in Kolkata, covering Nesha Mukti Kendra care, 12-Step healing, and peer motivation.",
         keywords:
-          "best de-addiction center in kolkata, alcohol rehabilitation centre in kolkata, rehab centre in kolkata, nasha mukti kendra in kolkata",
+          "best de-addiction centre in kolkata, best rehab in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/articles",
       }}
     >

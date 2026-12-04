@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { PageLayout } from "@/components/layout";
-import { Phone, Mail, MapPin, Clock, Send, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-contact.jpg";
 
@@ -38,11 +38,11 @@ const Contact = () => {
   return (
     <PageLayout
       seoProps={{
-        title: "Contact Best Rehabilitation Centre in Kolkata | Salt Lake Location",
+        title: "Contact Best Rehabilitation Centre in Kolkata | Salt Lake",
         description:
-          "Contact ASCEND, the premier rehabilitation centre in Salt Lake, Kolkata. 24/7 helpline for alcohol rehab, drug de-addiction, detoxification center admissions, and confidential consultations.",
+          "Contact ASCEND, FF3, FF Block, Sector 3, Salt Lake, Kolkata – 700106. 24/7 helpline (+91 93318 68412) for best de-addiction centre, Nesha Mukti Kendra, and rehab admissions.",
         keywords:
-          "rehabilitation centre near me, best rehabilitation centre in kolkata, luxury rehab centres near kolkata, nasha mukti kendra in kolkata, premium rehab center in kolkata",
+          "best rehabilitation centre in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata, premium rehab centre in kolkata",
         canonical: "https://ascendindia.org.in/contact",
       }}
     >
@@ -72,8 +72,11 @@ const Contact = () => {
               Contact Us
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-              <a href="https://medium.com/@onlineservicesdigitalexposure/why-early-addiction-treatment-can-save-lives-a-guide-to-finding-the-best-rehabilitation-centre-in-7877a7300ed4?sharedUserId=onlineservicesdigitalexposure" target="_blank" rel="noopener noreferrer">Connect with the best rehabilitation centre in Kolkata.</a> 
-              Our compassionate team is ready to help you take the first step.
+              Connect with{" "}
+              <Link to="/about" className="underline underline-offset-4 hover:text-primary-foreground">
+                the best rehabilitation centre in Kolkata
+              </Link>
+              . Our compassionate team in Salt Lake is ready to help you take the first step.
             </p>
           </motion.div>
         </div>
@@ -106,10 +109,19 @@ const Contact = () => {
                       Address
                     </h3>
                     <p className="text-muted-foreground text-sm sm:text-base">
-                      FF3, Sector 3, Salt Lake,
+                      FF3, FF Block, Sector 3, Salt Lake (Bidhannagar),
                       <br />
-                      Kolkata – 700 106
+                      Near Water Tank No. 12, Kolkata – 700 106
                     </p>
+                    <a
+                      href="https://share.google/Zqh3tjosK3vrkssVc"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-primary hover:underline text-xs sm:text-sm font-medium mt-1.5"
+                    >
+                      View Google Business Profile &amp; Directions
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
 

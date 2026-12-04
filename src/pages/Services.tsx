@@ -14,11 +14,11 @@ const Services = () => {
   return (
     <PageLayout
       seoProps={{
-        title: "Rehabilitation & De-Addiction Services in Kolkata | Nasha Mukti Kendra",
+        title: "Best De-Addiction & Rehabilitation Services in Kolkata",
         description:
-          "Comprehensive rehabilitation services in Kolkata: alcohol rehabilitation, drug detox center treatment, 24/7 psychiatric care, OPD consultations, and family therapy in Salt Lake.",
+          "Comprehensive recovery services at ASCEND Kolkata: premium in-house rehabilitation, alcohol & drug de-addiction, Nesha Mukti Kendra care, psychiatric OPD, and daycare in Salt Lake.",
         keywords:
-          "alcohol rehabilitation centre in kolkata, nasha mukti kendra in kolkata, detoxification center in kolkata, best de-addiction center in kolkata, rehab centre in kolkata",
+          "best de-addiction centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, premium rehab centre in kolkata, rehab center in kolkata, best rehab in kolkata",
         canonical: "https://ascendindia.org.in/services",
       }}
     >
@@ -48,10 +48,11 @@ const Services = () => {
               Our Services
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-            <a href="https://ascendindiaseoblog.blogspot.com/2026/05/best-premium-affordable-rehab-de.html" target="_blank" rel="noopener noreferrer">
-              Providing expert alcohol de-addiction treatment for youth & teenagers 
-              alongside comprehensive rehabilitation programmes designed for your journey.
-              </a>
+              Providing expert{" "}
+              <Link to="/services/rehabilitation" className="underline underline-offset-4 hover:text-primary-foreground">
+                alcohol &amp; drug de-addiction treatment in Kolkata
+              </Link>{" "}
+              alongside medically supervised rehabilitation programmes designed for lasting recovery.
             </p>
           </motion.div>
         </div>

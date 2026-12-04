@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { X, ChevronLeft, ChevronRight, Maximize2, Download, Heart } from "lucide-react";
@@ -196,38 +196,41 @@ const Gallery = () => {
     { id: "food", label: "Food" },
   ];
 
-  const categorySections: { id: Tab; title: string; subtitle: string; images: GalleryImage[] }[] = [
-    {
-      id: "doctor",
-      title: "Doctor Consultation",
-      subtitle: "Comprehensive evaluations and personalised therapeutic sessions",
-      images: doctorImages,
-    },
-    {
-      id: "interior",
-      title: "Interiors",
-      subtitle: "Comfortable, serene, and modern healing spaces",
-      images: interiorImages,
-    },
-    {
-      id: "accommodation",
-      title: "Accommodation",
-      subtitle: "Private single rooms, double occupancy, and shared living spaces",
-      images: interiorImages.filter((img) => img.category === "Accommodation"),
-    },
-    {
-      id: "common",
-      title: "Common Areas",
-      subtitle: "Spacious lounges, recreation areas, dining halls, and therapy rooms",
-      images: interiorImages.filter((img) => img.category === "Common Areas"),
-    },
-    {
-      id: "food",
-      title: "Food",
-      subtitle: "Fresh, healthy, and balanced meal preparations",
-      images: foodImages,
-    },
-  ];
+  const categorySections = useMemo<{ id: Tab; title: string; subtitle: string; images: GalleryImage[] }[]>(
+    () => [
+      {
+        id: "doctor",
+        title: "Doctor Consultation",
+        subtitle: "Comprehensive evaluations and personalised therapeutic sessions",
+        images: doctorImages,
+      },
+      {
+        id: "interior",
+        title: "Interiors",
+        subtitle: "Comfortable, serene, and modern healing spaces",
+        images: interiorImages,
+      },
+      {
+        id: "accommodation",
+        title: "Accommodation",
+        subtitle: "Private single rooms, double occupancy, and shared living spaces",
+        images: interiorImages.filter((img) => img.category === "Accommodation"),
+      },
+      {
+        id: "common",
+        title: "Common Areas",
+        subtitle: "Spacious lounges, recreation areas, dining halls, and therapy rooms",
+        images: interiorImages.filter((img) => img.category === "Common Areas"),
+      },
+      {
+        id: "food",
+        title: "Food",
+        subtitle: "Fresh, healthy, and balanced meal preparations",
+        images: foodImages,
+      },
+    ],
+    []
+  );
 
   const featuredImages = allImages.filter((img) => img.featured);
 
@@ -259,7 +262,7 @@ const Gallery = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [categorySections]);
 
   const handleImageClick = (image: GalleryImage) => {
     setSelectedImage(image);
@@ -269,21 +272,24 @@ const Gallery = () => {
     setIsZoomed(false);
   };
 
-  const navigateLightbox = (direction: "prev" | "next") => {
-    if (!selectedImage) return;
+  const navigateLightbox = useCallback(
+    (direction: "prev" | "next") => {
+      if (!selectedImage) return;
 
-    const currentIndex = allImages.findIndex((img) => img.src === selectedImage.src);
-    let newIndex: number;
+      const currentIndex = allImages.findIndex((img) => img.src === selectedImage.src);
+      let newIndex: number;
 
-    if (direction === "next") {
-      newIndex = (currentIndex + 1) % allImages.length;
-    } else {
-      newIndex = (currentIndex - 1 + allImages.length) % allImages.length;
-    }
+      if (direction === "next") {
+        newIndex = (currentIndex + 1) % allImages.length;
+      } else {
+        newIndex = (currentIndex - 1 + allImages.length) % allImages.length;
+      }
 
-    setSelectedImage(allImages[newIndex]);
-    setLightboxIndex(newIndex);
-  };
+      setSelectedImage(allImages[newIndex]);
+      setLightboxIndex(newIndex);
+    },
+    [selectedImage]
+  );
 
   const toggleFavorite = (imageSrc: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -323,16 +329,16 @@ const Gallery = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedImage]);
+  }, [selectedImage, navigateLightbox]);
 
   return (
     <PageLayout
       seoProps={{
-        title: "Photo Gallery - Best Rehabilitation Centre Facilities in Kolkata",
+        title: "Gallery – Premium Rehab Centre Facilities in Kolkata",
         description:
-          "Explore the photo gallery of ASCEND, the premier luxury rehab centre in Salt Lake, Kolkata. View our interiors, doctor consultation rooms, accommodation, common areas, and nutritious food.",
+          "Explore the photo gallery of ASCEND, a premium rehabilitation centre in Salt Lake, Kolkata. View consultation rooms, private & shared accommodation, common areas, and meals.",
         keywords:
-          "best rehabilitation centre in kolkata, luxury rehab centres near kolkata, premium rehabilitation centre in kolkata, rehab centre in kolkata",
+          "premium rehab centre in kolkata, premium rehabilitation centre in kolkata, best rehabilitation centre in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/gallery",
       }}
     >
@@ -646,12 +652,14 @@ const Gallery = () => {
         )}
       </AnimatePresence>
 
-      {/* Helper Text */}
-      <div className="fixed bottom-6 right-6 bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-foreground/70 shadow-lg z-40">
-        Use ← → arrows to navigate • Click image to close
-      </div>
+      {/* Helper Text — only shown while lightbox is open */}
+      {selectedImage && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-background/90 backdrop-blur-sm rounded-full px-4 py-2 text-xs sm:text-sm text-foreground/80 shadow-lg z-[60] pointer-events-none">
+          Use ← → arrows to navigate • Press Esc or click outside to close
+        </div>
+      )}
     </PageLayout>
   );
 };
 
-export default Gallery;Gallery;
+export default Gallery;

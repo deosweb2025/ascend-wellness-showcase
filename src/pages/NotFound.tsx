@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Home, ArrowLeft } from "lucide-react";
+import { Home } from "lucide-react";
+import { SEOHead } from "@/components/layout/SEOHead";
 
 const NotFound = () => {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
+      <SEOHead
+        title="Page Not Found (404) | ASCEND Kolkata"
+        description="The requested page could not be found on ASCEND Rehabilitation Centre Kolkata."
+        noindex
+      />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -20,7 +26,7 @@ const NotFound = () => {
         </p>
         <Link
           to="/"
-          className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-glow hover:scale-105"
+          className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-glow hover:scale-105"
         >
           <Home className="w-4 h-4" />
           Back to Home

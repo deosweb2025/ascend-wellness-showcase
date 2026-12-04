@@ -36,13 +36,13 @@ export const ExpertTeam = ({ showMotivators = true }: { showMotivators?: boolean
   return (
     <div className="mb-10 space-y-10">
       <div className="text-center mb-8">
-        <h3 className="font-display text-2xl text-foreground">Our Expert Team</h3>
+        <h2 className="font-display text-2xl text-foreground">Our Expert Team</h2>
         <p className="text-muted-foreground mt-2">Dedicated professionals supporting your recovery journey</p>
       </div>
 
       {/* 1st row: 3 psychiatrists */}
       <div>
-        <h4 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Psychiatrists</h4>
+        <h3 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Psychiatrists</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <TeamMember name="Dr. Suparna Roy Chatterjee" role="MD (Psychiatry)" photo={drSuparna} />
           <TeamMember name="Dr. Arunangshu Poddar" role="MD (Psychiatry)" photo={drArunangshu} />
@@ -52,7 +52,7 @@ export const ExpertTeam = ({ showMotivators = true }: { showMotivators?: boolean
 
       {/* 2nd row: 3 psychologists */}
       <div>
-        <h4 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Psychologists</h4>
+        <h3 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Psychologists</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <TeamMember name="Ms. Pallavi Majumder" role="M.Phil in Clinical Psychologist" photo={msPallavi} />
           <TeamMember name="Ms. Sucheta Chowdhury" role="M.Phil in Clinical Psychologist" photo={msSucheta} />
@@ -62,7 +62,7 @@ export const ExpertTeam = ({ showMotivators = true }: { showMotivators?: boolean
 
       {/* 3rd row: 1 General Physician */}
       <div>
-        <h4 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">General Physician</h4>
+        <h3 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">General Physician</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <TeamMember name="Dr. N. K. Mondal" role="M.B.B.S (General Physician)" photo={drNKMondal} />
         </div>
@@ -71,7 +71,7 @@ export const ExpertTeam = ({ showMotivators = true }: { showMotivators?: boolean
       {/* 4th row: 3 peer motivators */}
       {showMotivators && (
         <div>
-          <h4 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Peer Motivators</h4>
+          <h3 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Peer Motivators</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             <TeamMember name="Parvez Ahmed" role="35+ Years of Collective Experience" photo={parvez} />
             <TeamMember name="Pushpal Biswas" role="23+ Years of Collective Experience" photo={pushpal} />

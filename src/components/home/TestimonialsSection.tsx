@@ -1,6 +1,6 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote, ExternalLink } from "lucide-react";
 
 const testimonials = [
   {
@@ -19,7 +19,7 @@ const testimonials = [
     name: "Rupam Debbarma",
     location: "Agartala, Tripura",
     quote:
-      "“After years of struggling, ASCEND’s holistic and personalised approach helped me break free from addiction. Their family counselling sessions empowered my loved ones with understanding and support, making my recovery journey stronger and more sustainable.",
+      "After years of struggling, ASCEND’s holistic and personalised approach helped me break free from addiction. Their family counselling sessions empowered my loved ones with understanding and support, making my recovery journey stronger and more sustainable.",
   },
   {
     name: "Sultanath Saikh",
@@ -131,6 +131,18 @@ export const TestimonialsSection = () => {
               >
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
+            </div>
+
+            <div className="text-center mt-8">
+              <a
+                href="https://share.google/Zqh3tjosK3vrkssVc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm text-primary font-medium hover:underline"
+              >
+                Read verified patient &amp; family reviews on Google Business Profile
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </motion.div>

@@ -1,16 +1,59 @@
+# robots.txt for ASCEND Rehabilitation Centre Kolkata
+# Website: https://ascendindia.org.in/
+# LLMs & AI Knowledge Index: https://ascendindia.org.in/llms.txt
+# LLMs Full Context: https://ascendindia.org.in/llms-full.txt
+
+# Search Engines
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
+# Social Media Crawlers
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
+# AI & LLM Search / Answer Engine Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# All Other Crawlers
 User-agent: *
 Allow: /
 
+# Sitemap & AI Index
 Sitemap: https://ascendindia.org.in/sitemap.xml

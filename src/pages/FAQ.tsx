@@ -21,7 +21,7 @@ const faqCategories: FAQCategory[] = [
     items: [
       { question: "What is a rehabilitation center?", answer: "A rehabilitation center provides treatment and support for individuals towards recovery from substance abuse, mental health issues or behavioral disorders." },
       { question: "Who can join our rehab program?", answer: "Anyone suffering from drug, alcohol or any other addiction which is disrupting his/her normal life, can apply for admission. Admission is subject to medical evaluation." },
-      { question: "Where are we located?", answer: "FF3, Sector 3, Salt Lake, Kolkata – 700106, West Bengal, India. We are located close to market, hospitals & Nicco Park. We are easily accessible and we are 9.8 km from Airport & 7.4 km from Sealdah Railway Station." },
+      { question: "Where are we located?", answer: "FF3, FF Block, Sector 3, Salt Lake (Bidhannagar), Near Water Tank No. 12, Kolkata – 700106, West Bengal, India. We are located close to markets, hospitals & Nicco Park, 9.8 km from Kolkata Airport and 7.4 km from Sealdah Railway Station." },
       { question: "Is the rehab center licensed and recognized?", answer: "Yes, we are licensed by Government of West Bengal (Health Department) and we are also recognized by Government of India." },
       { question: "Can I continue studies or work from within the confines of the rehab?", answer: "Yes, all you need is a laptop of your own. We provide the rest." },
       { question: "Do I require family consent for admission?", answer: "You can get admitted on your own if you’re an adult." }
@@ -134,11 +134,11 @@ const FAQ = () => {
   return (
     <PageLayout
       seoProps={{
-        title: "Rehabilitation & Nasha Mukti Kendra FAQs | Kolkata",
+        title: "Rehab & Nesha Mukti Kendra FAQs | ASCEND Kolkata",
         description:
-          "Frequently asked questions about ASCEND rehabilitation centre in Salt Lake, Kolkata: admission process, alcohol rehab programs, detoxification center guidelines, and visitor policies.",
+          "Frequently asked questions about ASCEND, the best rehabilitation & de-addiction centre in Salt Lake, Kolkata: Nesha Mukti Kendra admissions, detox, costs, and 24/7 care.",
         keywords:
-          "rehab centre in kolkata, best rehabilitation centre in kolkata, nasha mukti kendra in kolkata, detoxification center in kolkata",
+          "best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/faq",
       }}
     >

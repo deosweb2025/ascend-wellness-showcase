@@ -25,9 +25,9 @@ const ServiceDetail = () => {
   return (
     <PageLayout
       seoProps={{
-        title: `${service.title} - Best Rehabilitation Centre in Kolkata`,
-        description: `${service.description} ASCEND provides expert ${service.title.toLowerCase()} in Salt Lake, Kolkata for alcohol rehab, de-addiction, and detox recovery.`,
-        keywords: `${service.title.toLowerCase()}, alcohol rehabilitation centre in kolkata, best de-addiction center in kolkata, nasha mukti kendra in kolkata, detoxification center in kolkata`,
+        title: `${service.title} in Kolkata | ASCEND Rehab`,
+        description: `${service.description} ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata offering ${service.title.toLowerCase()}, de-addiction, and detox recovery.`,
+        keywords: `${service.title.toLowerCase()}, best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata`,
         canonical: `https://ascendindia.org.in/services/${service.id}`,
       }}
     >
@@ -88,9 +88,9 @@ const ServiceDetail = () => {
                     {service.description}
                   </p>
 
-                  <h3 className="font-display text-2xl text-foreground mb-6">
+                  <h2 className="font-display text-2xl text-foreground mb-6">
                     Key Features & Benefits
-                  </h3>
+                  </h2>
                   <div className="grid sm:grid-cols-2 gap-4 mb-10">
                     {service.features.map((feature, idx) => (
                       <motion.div
@@ -136,7 +136,7 @@ const ServiceDetail = () => {
                       className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/30 rounded-full font-bold hover:bg-primary-foreground/10 transition-all"
                     >
                       <Phone className="w-5 h-5" />
-                      +91 9331 868 412
+                      +91 93318 68412
                     </a>
                   </div>
                 </div>

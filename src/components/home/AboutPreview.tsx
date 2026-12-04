@@ -43,9 +43,9 @@ export const AboutPreview = React.memo(() => {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <span className="text-primary text-sm uppercase tracking-[0.2em] font-medium">
-              <a href="https://ascendindiaseoblog.blogspot.com/2026/05/blog-post.html" target="_blank" rel="noopener noreferrer">
-              About ASCEND
-            </a>
+              <Link to="/about" className="hover:underline">
+                About ASCEND
+              </Link>
             </span>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground mt-3 mb-6">
               Redefining the Approach
@@ -53,14 +53,17 @@ export const AboutPreview = React.memo(() => {
               <span className="gradient-text">to Recovery</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              ASCEND is recognized as the <a href="https://ascendrehabcenter.blogspot.com/2026/08/best-de-addiction-center-in-kolkata.html" target="_blank" rel="noopener noreferrer">best de-addiction centre in Kolkata West Bengal</a>,
-              offering a premium rehabilitation experience in Salt Lake. We provide
-              full-scale recovery from substance abuse and behavioural disorders.
+              ASCEND is trusted as the{" "}
+              <Link to="/services/rehabilitation" className="text-primary font-medium hover:underline">
+                best de-addiction centre in Kolkata
+              </Link>
+              , offering a premium rehab centre experience in Salt Lake, Sector 3. We provide
+              full-scale recovery from alcohol, substance abuse, and behavioural disorders.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-              As an affordable drug rehab in Kolkata West Bengal, our compassionate 
-              team of psychiatrists and counsellors provide personalized care using 
-              the globally proven 12-Step recovery model in a supportive environment.
+              As an accessible and licensed rehab center in Kolkata, West Bengal, our
+              team of MD psychiatrists, clinical psychologists, and peer motivators deliver
+              personalized care using the globally proven 12-Step recovery model.
             </p>
             <Link
               to="/about"

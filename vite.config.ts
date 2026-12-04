@@ -14,14 +14,14 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
-    react(), 
+    react(),
     mode === "development" && componentTagger(),
     ViteImageOptimizer({
       png: { quality: 80 },
       jpeg: { quality: 80 },
       jpg: { quality: 80 },
       webp: { quality: 80 },
-    })
+    }),
   ].filter(Boolean),
   resolve: {
     alias: {
@@ -29,11 +29,15 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
+    target: "es2020",
+    cssCodeSplit: true,
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          ui: ['framer-motion', 'lucide-react'],
+          vendor: ["react", "react-dom", "react-router-dom"],
+          motion: ["framer-motion"],
+          icons: ["lucide-react"],
         },
       },
     },

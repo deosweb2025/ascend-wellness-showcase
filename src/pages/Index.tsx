@@ -13,11 +13,11 @@ const Index = () => {
   return (
     <PageLayout
       seoProps={{
-        title: "Best Rehabilitation Centre in Kolkata | Nasha Mukti Kendra & Alcohol Rehab",
+        title: "ASCEND – Best Rehabilitation & De-Addiction Centre in Kolkata",
         description:
-          "ASCEND is the best rehabilitation centre in Kolkata offering luxury rehab near Salt Lake, alcohol rehabilitation, nasha mukti kendra inpatient care, de-addiction, and detoxification center treatment.",
+          "ASCEND is the best rehabilitation centre & premium rehab in Kolkata (Salt Lake, Sector 3). Licensed de-addiction centre, Nesha & Nasha Mukti Kendra, medical detox, and 24/7 care.",
         keywords:
-          "best rehabilitation centre in kolkata, rehab centre in kolkata, alcohol rehabilitation centre in kolkata, nasha mukti kendra in kolkata, luxury rehab centres near kolkata, rehabilitation centre near me, premium rehabilitation centre in kolkata, best de-addiction center in kolkata, premium rehab center in kolkata, detoxification center in kolkata",
+          "best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, premium rehab centre in kolkata, premium rehabilitation centre in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/",
       }}
     >

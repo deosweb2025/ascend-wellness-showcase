@@ -43,22 +43,24 @@ const Counter = ({
   useEffect(() => {
     if (!inView) return;
 
-    let start = 0;
-    const end = value;
-    const duration = 2000;
-    const increment = end / (duration / 16);
+    const duration = 1600;
+    let rafId = 0;
+    let startTime: number | null = null;
 
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
+    const step = (timestamp: number) => {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const nextVal = Math.floor(progress * value);
+      setCount((prev) => (prev === nextVal ? prev : nextVal));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(step);
       } else {
-        setCount(Math.floor(start));
+        setCount(value);
       }
-    }, 16);
+    };
 
-    return () => clearInterval(timer);
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
   }, [inView, value]);
 
   return (

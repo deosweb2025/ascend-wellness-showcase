@@ -7,82 +7,55 @@ import { ArrowRight } from "lucide-react";
 export const HeroSection = React.memo(() => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
+      {/* Background Image (WebP with JPEG fallback, immediate LCP) */}
       <div className="absolute inset-0">
-        <img
-          src="/hero-home.jpg"
-          alt="ASCEND - Best Rehabilitation Centre in Kolkata, Alcohol Rehab & Nasha Mukti Kendra"
-          width="1920"
-          height="1080"
-          className="w-full h-full object-cover"
-          // @ts-expect-error: fetchpriority is not in React 18 types yet
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-        />
+        <picture>
+          <source srcSet="/hero-home.webp" type="image/webp" />
+          <img
+            src="/hero-home.jpg"
+            alt="ASCEND - Best Rehabilitation Centre in Kolkata, Alcohol Rehab & Nasha Mukti Kendra"
+            width="1920"
+            height="1080"
+            className="w-full h-full object-cover"
+            // @ts-expect-error: fetchpriority is not in React 18 types yet
+            fetchpriority="high"
+            loading="eager"
+            decoding="sync"
+          />
+        </picture>
         <div className="hero-overlay absolute inset-0" />
       </div>
 
-      {/* Content */}
+      {/* Content — immediately visible on first paint for fast FCP/LCP */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-4xl mx-auto px-2 sm:px-0"
-        >
+        <div className="max-w-4xl mx-auto px-2 sm:px-0">
           {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-primary-foreground/90 font-medium text-xs sm:text-sm md:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4 sm:mb-6"
-          >
-            <a href="https://ascendindiaseoblog.blogspot.com/2026/04/best-rehabilitation-centre-in-kolkata.html" target="_blank" rel="noopener noreferrer" title="Best Rehabilitation Centre in Kolkata">
+          <p className="text-primary-foreground/90 font-medium text-xs sm:text-sm md:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4 sm:mb-6">
+            <Link to="/about" title="Best Rehabilitation Centre in Kolkata">
               Best Rehabilitation Centre in Kolkata
-            </a>
-          </motion.p>
+            </Link>
+          </p>
 
           {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.3, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{
-              duration: 1,
-              delay: 0.5,
-              type: "spring",
-              stiffness: 100,
-              damping: 10,
-            }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-primary-foreground mb-4 sm:mb-6 leading-tight"
-          >
-            Premium Rehab &
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-primary-foreground mb-4 sm:mb-6 leading-tight">
+            Premium Rehabilitation
             <br />
             <span className="gradient-text-warm drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
-              Detoxification Center
+              Centre in Kolkata
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Subheading */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="text-primary-foreground/80 text-base sm:text-lg md:text-xl lg:text-lg font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
-          >
-            Experience a new standard of recovery at the best premium rehabilitation centre in Salt Lake, Kolkata. 
-             Healing with compassion, tailored for every individual & family.
-          </motion.p>
+          <p className="text-primary-foreground/85 text-base sm:text-lg md:text-xl lg:text-lg font-light max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
+            Recognized as the best rehab and de-addiction centre in Salt Lake, Kolkata.
+            Government-licensed Nesha Mukti Kendra &amp; medical detoxification care tailored for every individual and family.
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0"
-          >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0">
             <AppointmentModal>
               <button
+                type="button"
                 className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-105 w-full sm:w-auto"
               >
                 Book Appointment
@@ -97,15 +70,13 @@ export const HeroSection = React.memo(() => {
             >
               Download Brochure
             </a>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Scroll indicator - hidden on mobile */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
+        <div
           className="absolute -bottom-24 left-1/2 -translate-x-1/2 hidden sm:block"
+          aria-hidden="true"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}
@@ -114,7 +85,7 @@ export const HeroSection = React.memo(() => {
           >
             <div className="w-1.5 h-3 bg-primary-foreground/50 rounded-full" />
           </motion.div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

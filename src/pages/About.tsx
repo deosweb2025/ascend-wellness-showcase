@@ -49,11 +49,11 @@ const About = () => {
   return (
     <PageLayout
       seoProps={{
-        title: "About ASCEND - Best Rehabilitation Centre in Kolkata | Salt Lake",
+        title: "About ASCEND – Best Rehabilitation Centre in Kolkata",
         description:
-          "Learn about ASCEND, the premier luxury rehab centre near Kolkata. Founded in Salt Lake to provide world-class alcohol rehabilitation, de-addiction, and psychiatric care.",
+          "Learn about ASCEND, the licensed premium rehabilitation centre and best rehab in Salt Lake, Kolkata for alcohol de-addiction, Nesha Mukti Kendra care, and psychiatric recovery.",
         keywords:
-          "best rehabilitation centre in kolkata, luxury rehab centres near kolkata, premium rehabilitation centre in kolkata, rehab centre in kolkata",
+          "best rehabilitation centre in kolkata, best rehab in kolkata, premium rehabilitation centre in kolkata, premium rehab centre in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/about",
       }}
     >
@@ -86,8 +86,11 @@ const About = () => {
               About ASCEND
             </h1>
             <p className="text-primary-foreground/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
-              As <a href="https://ascendindiaseoblog.blogspot.com/2026/04/best-rehabilitation-centre-in-kolkata.html" target="_blank">the best rehabilitation centre in Kolkata,</a> we redefine recovery 
-              with compassion, expertise, and a commitment to your wellbeing.
+              As{" "}
+              <Link to="/services/rehabilitation" className="underline underline-offset-4 hover:text-primary-foreground">
+                the best rehabilitation centre in Kolkata
+              </Link>
+              , we redefine recovery with compassion, clinical expertise, and a commitment to your wellbeing.
             </p>
           </motion.div>
         </div>
@@ -202,7 +205,10 @@ const About = () => {
               </h2>
               <div className="space-y-3 sm:space-y-4 text-muted-foreground leading-relaxed text-sm sm:text-base mb-6 sm:mb-8">
                 <p>
-                  <a href="https://ascendindiaseoblog.blogspot.com/2026/08/finding-right-rehabilitation-centre-in.html" target="_blank" rel="noopener noreferrer">At ASCEND</a>, we recognize that addiction extends far beyond
+                  <Link to="/services" className="text-primary font-medium hover:underline">
+                    At ASCEND
+                  </Link>
+                  , we recognize that addiction extends far beyond
                   substance abuse. Behavioural and lifestyle disorders—including
                   screen addiction, gambling, food disorders, workaholism, and
                   relationship addiction—can be equally devastating to individuals
@@ -266,8 +272,11 @@ const About = () => {
                 <p>
                   The 12-Step programme, originally developed for alcohol addiction,
                   has been adapted and proven effective for countless forms of
-                  addictive behaviour. <a href="https://www.ascendindia.org.in/" target="_blank" rel="noopener noreferrer">At ASCEND</a>, we integrate these timeless
-                  principles with modern therapeutic techniques.
+                  addictive behaviour.{" "}
+                  <Link to="/" className="text-primary font-medium hover:underline">
+                    At ASCEND
+                  </Link>
+                  , we integrate these timeless principles with modern therapeutic techniques.
                 </p>
                 <p>
                   Our approach is non-religious, focusing on personal growth,
