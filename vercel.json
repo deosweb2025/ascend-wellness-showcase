@@ -49,6 +49,11 @@
     { "source": "/articles/lost-found-journey-back-to-life", "destination": "/og/articles-lost-found.html" },
     { "source": "/articles/finding-freedom-through-de-addiction", "destination": "/og/articles-finding-freedom.html" },
     { "source": "/articles/role-of-peer-motivators", "destination": "/og/articles-peer-motivators.html" },
+    { "source": "/articles/ascend-infrastructure-healing-environment-kolkata", "destination": "/og/articles-infrastructure.html" },
+    { "source": "/articles/west-bengal-best-premium-rehab-centre", "destination": "/og/articles-west-bengal-rehab.html" },
+    { "source": "/articles/experienced-psychiatrists-psychologists-general-physician-kolkata", "destination": "/og/articles-clinical-team.html" },
+    { "source": "/articles/working-professionals-wfh-rehab-mobile-laptop-allowed", "destination": "/og/articles-wfh-support.html" },
+    { "source": "/articles/well-designed-rehabilitation-programme-individual-recreation-group-counselling", "destination": "/og/articles-rehab-programme.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import domAnimation from "@/lib/motionFeatures";
+import { articles } from "@/data/articles";
 import Index from "@/pages/Index";
 import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
@@ -78,6 +79,8 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     { path: "/gallery", expectedType: "website", expectedUrl: "https://ascendindia.org.in/gallery", titleIncludes: "Gallery" },
     { path: "/articles", expectedType: "website", expectedUrl: "https://ascendindia.org.in/articles", titleIncludes: "Articles" },
     { path: "/articles/lost-found-journey-back-to-life", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/lost-found-journey-back-to-life", titleIncludes: "Lost & Found" },
+    { path: "/articles/ascend-infrastructure-healing-environment-kolkata", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/ascend-infrastructure-healing-environment-kolkata", titleIncludes: "Infrastructure" },
+    { path: "/articles/working-professionals-wfh-rehab-mobile-laptop-allowed", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/working-professionals-wfh-rehab-mobile-laptop-allowed", titleIncludes: "Work-From-Home" },
     { path: "/faq", expectedType: "website", expectedUrl: "https://ascendindia.org.in/faq", titleIncludes: "FAQs" },
     { path: "/contact", expectedType: "website", expectedUrl: "https://ascendindia.org.in/contact", titleIncludes: "Contact" },
   ];
@@ -103,7 +106,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
 
       if (rc.expectedType === "article") {
         expect(getMeta('meta[property="article:published_time"]')).toBeTruthy();
-        expect(getMeta('meta[property="article:author"]')).toBe("Clinical Team");
+        expect(getMeta('meta[property="article:author"]')).toBeTruthy();
       } else {
         expect(document.querySelectorAll('meta[property^="article:"]')).toHaveLength(0);
       }
@@ -139,6 +142,13 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     expect(getMeta('meta[name="robots"]')).toBe("noindex, nofollow");
   });
 
+  it("assigns a unique author name and unique passport avatar to every article", () => {
+    const uniqueNames = new Set(articles.map((a) => a.author));
+    const uniqueAvatars = new Set(articles.map((a) => a.authorAvatar));
+    expect(uniqueNames.size).toBe(articles.length);
+    expect(uniqueAvatars.size).toBe(articles.length);
+  });
+
   it("verifies vercel.json OG rewrites match generated dist/og HTML shells when built", () => {
     const distOgDir = path.resolve("dist/og");
     if (!fs.existsSync(distOgDir)) return;
@@ -146,7 +156,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     const ogRewrites = vercel.rewrites.filter((r: { destination: string }) =>
       r.destination.startsWith("/og/")
     );
-    expect(ogRewrites.length).toBe(14);
+    expect(ogRewrites.length).toBe(19);
     for (const rw of ogRewrites) {
       const targetFile = path.resolve("dist", rw.destination.replace(/^\//, ""));
       expect(fs.existsSync(targetFile)).toBe(true);

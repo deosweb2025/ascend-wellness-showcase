@@ -197,7 +197,7 @@ const OG_ROUTES: OgRouteDef[] = [
     articleMeta: {
       publishedTime: "2026-04-22T00:00:00+05:30",
       modifiedTime: "2026-04-22T00:00:00+05:30",
-      author: "Clinical Team",
+      author: "Suman Bar",
       section: "Recovery & Rehabilitation",
       tags: ["Recovery", "Mental Health", "Wellness", "Success Stories"],
     },
@@ -218,7 +218,7 @@ const OG_ROUTES: OgRouteDef[] = [
     articleMeta: {
       publishedTime: "2026-04-18T00:00:00+05:30",
       modifiedTime: "2026-04-18T00:00:00+05:30",
-      author: "Clinical Team",
+      author: "Sayam Sinha Roy",
       section: "Recovery & Rehabilitation",
       tags: ["Recovery", "Mental Health", "Wellness", "Success Stories"],
     },
@@ -239,9 +239,114 @@ const OG_ROUTES: OgRouteDef[] = [
     articleMeta: {
       publishedTime: "2026-04-22T00:00:00+05:30",
       modifiedTime: "2026-04-22T00:00:00+05:30",
-      author: "Clinical Team",
-      section: "Recovery & Rehabilitation",
-      tags: ["Recovery", "Mental Health", "Wellness", "Success Stories"],
+      author: "Rahul Chanda Sil",
+      section: "Clinical Team",
+      tags: ["Peer Motivators", "Recovery", "Empathy", "Mental Health"],
+    },
+  },
+  {
+    outFile: "articles-infrastructure.html",
+    routePath: "/articles/ascend-infrastructure-healing-environment-kolkata",
+    title: "Inside ASCEND's Infrastructure: A Healing Environment in Kolkata | ASCEND",
+    description:
+      "Discover how ASCEND's thoughtfully designed Salt Lake campus—with private suites, therapy rooms, gym, swimming pool, café, and landscaped gardens—supports calm, dignified recovery.",
+    keywords:
+      "ascend infrastructure kolkata, premium rehab facilities salt lake, luxury rehabilitation centre kolkata, rehab rooms kolkata",
+    imagePrefix: "CommonArea1-",
+    imageWidth: 1400,
+    imageHeight: 933,
+    imageAlt: "Inside ASCEND's Infrastructure: A Healing Environment in Kolkata",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-05-10T00:00:00+05:30",
+      modifiedTime: "2026-05-10T00:00:00+05:30",
+      author: "Rohan Roy",
+      section: "Facility & Infrastructure",
+      tags: ["Infrastructure", "Salt Lake Kolkata", "Accommodation", "Premium Rehab"],
+    },
+  },
+  {
+    outFile: "articles-west-bengal-rehab.html",
+    routePath: "/articles/west-bengal-best-premium-rehab-centre",
+    title: "Why ASCEND Is West Bengal's Best Premium Rehab Centre | ASCEND",
+    description:
+      "Licensed by the Government of West Bengal and recognized by the Government of India, see what makes ASCEND the most trusted premium rehabilitation centre in Kolkata and Eastern India.",
+    keywords:
+      "west bengal best premium rehab centre, best rehabilitation centre in west bengal, licensed de-addiction centre kolkata, best rehab in kolkata",
+    imagePrefix: "CommonArea3-",
+    imageWidth: 1400,
+    imageHeight: 933,
+    imageAlt: "Why ASCEND Is West Bengal's Best Premium Rehab Centre",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-05-18T00:00:00+05:30",
+      modifiedTime: "2026-05-18T00:00:00+05:30",
+      author: "Arjun Chatterjee",
+      section: "Facility & Infrastructure",
+      tags: ["West Bengal Rehab", "Licensed Centre", "De-addiction", "Confidentiality"],
+    },
+  },
+  {
+    outFile: "articles-clinical-team.html",
+    routePath: "/articles/experienced-psychiatrists-psychologists-general-physician-kolkata",
+    title: "Our Clinical Team: Experienced Psychiatrists, Psychologists & General Physician | ASCEND",
+    description:
+      "Meet the MD psychiatrists, M.Phil clinical psychologists, general physician, and veteran peer motivators who lead evidence-based addiction and mental health care at ASCEND Kolkata.",
+    keywords:
+      "experienced psychiatrists in kolkata, clinical psychologists kolkata, general physician rehab kolkata, dual diagnosis treatment kolkata",
+    imagePrefix: "Doctor Consultation7-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Our Clinical Team: Experienced Psychiatrists, Psychologists & General Physician",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-06-02T00:00:00+05:30",
+      modifiedTime: "2026-06-02T00:00:00+05:30",
+      author: "Sourav Banerjee",
+      section: "Clinical Team",
+      tags: ["Psychiatrists", "Clinical Psychologists", "General Physician", "Dual Diagnosis"],
+    },
+  },
+  {
+    outFile: "articles-wfh-support.html",
+    routePath: "/articles/working-professionals-wfh-rehab-mobile-laptop-allowed",
+    title: "Work-From-Home in Rehab: How Professionals Stay Connected at ASCEND | ASCEND",
+    description:
+      "At ASCEND Kolkata, working professionals and students can continue remote work or studies during recovery—with laptops, mobile phones, high-speed Wi-Fi, and dedicated schedule windows.",
+    keywords:
+      "work from home rehab kolkata, laptop allowed rehabilitation centre india, working professionals de-addiction kolkata, executive rehab salt lake",
+    imagePrefix: "Accommodation3-",
+    imageWidth: 1400,
+    imageHeight: 933,
+    imageAlt: "Work-From-Home in Rehab: How Professionals Stay Connected at ASCEND",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-06-14T00:00:00+05:30",
+      modifiedTime: "2026-06-14T00:00:00+05:30",
+      author: "Ritwik Mukherjee",
+      section: "Programmes & Care",
+      tags: ["Work From Home", "Working Professionals", "Laptop Allowed", "Confidential Rehab"],
+    },
+  },
+  {
+    outFile: "articles-rehab-programme.html",
+    routePath: "/articles/well-designed-rehabilitation-programme-individual-recreation-group-counselling",
+    title: "Inside Our Rehabilitation Programme: Individual Therapy, Recreation & Group Counselling | ASCEND",
+    description:
+      "Explore how ASCEND's structured daily rehabilitation programme blends individual therapy, group counselling, 12-Step sessions, nutritious meals, and holistic recreation for lasting recovery.",
+    keywords:
+      "structured rehabilitation programme kolkata, individual therapy group counselling rehab, holistic recreation rehab centre, best de-addiction programme west bengal",
+    imagePrefix: "Doctor Consultation5-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Inside Our Rehabilitation Programme: Individual Therapy, Recreation & Group Counselling",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-06-24T00:00:00+05:30",
+      modifiedTime: "2026-06-24T00:00:00+05:30",
+      author: "Anirban Sengupta",
+      section: "Programmes & Care",
+      tags: ["Individual Therapy", "Group Counselling", "Recreation", "12-Step Programme"],
     },
   },
 ];

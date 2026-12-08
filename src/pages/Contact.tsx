@@ -172,13 +172,14 @@ const Contact = () => {
                     <h3 className="font-display text-base sm:text-lg text-foreground mb-1">
                       Working Hours
                     </h3>
-                    <p className="text-muted-foreground text-sm sm:text-base">
-                      Mon – Fri: 8:30 AM – 5:00 PM
-                      <br />
-                      Sat – Sun: Closed
-                    </p>
+                    <div className="text-muted-foreground text-sm sm:text-base space-y-1">
+                      <p>
+                        <span className="font-medium text-foreground">OPD:</span> Tue – Sun, 11:00 AM – 8:00 PM
+                      </p>
+                      <p>Monday: Closed (OPD)</p>
+                    </div>
                     <p className="text-primary font-medium mt-2 text-sm sm:text-base">
-                      24/7 Emergency Services Available
+                      Rehabilitation: Open 24/7 (Every Day)
                     </p>
                   </div>
                 </div>
@@ -336,6 +337,19 @@ const Contact = () => {
                       />
                     </div>
                   </div>
+                  <p className="text-xs text-muted-foreground">
+                    {formData.service === "Rehabilitation Programme"
+                      ? "Rehabilitation & Emergency Admissions: Open 24/7 every day."
+                      : "OPD Timings: Tue – Sun, 11:00 AM – 8:00 PM (Monday Closed) • Rehabilitation: Open 24/7."}
+                  </p>
+                  {formData.date &&
+                    (formData.service === "Psychiatric Consultation" ||
+                      formData.service === "Outpatient Treatment") &&
+                    new Date(`${formData.date}T00:00:00`).getDay() === 1 && (
+                      <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                        Note: OPD is closed on Mondays. Please choose Tuesday – Sunday (11:00 AM – 8:00 PM), or select Rehabilitation for 24/7 assistance.
+                      </p>
+                    )}
 
                   <div>
                     <label

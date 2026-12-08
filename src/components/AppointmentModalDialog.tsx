@@ -93,7 +93,10 @@ export default function AppointmentModalDialog({
                     onClick={() => setService("Residential Rehabilitation")}
                     className="w-full flex items-center justify-between p-4 rounded-xl border border-border cursor-pointer hover:bg-primary/5 hover:border-primary/50 transition-all text-left group"
                   >
-                    <span className="text-foreground font-medium">Residential Rehabilitation</span>
+                    <div>
+                      <span className="block text-foreground font-medium">Residential Rehabilitation</span>
+                      <span className="block text-xs text-muted-foreground mt-0.5">Open 24/7 (Every Day)</span>
+                    </div>
                     <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                   </button>
                   <button
@@ -101,7 +104,10 @@ export default function AppointmentModalDialog({
                     onClick={() => setService("OPD")}
                     className="w-full flex items-center justify-between p-4 rounded-xl border border-border cursor-pointer hover:bg-primary/5 hover:border-primary/50 transition-all text-left group"
                   >
-                    <span className="text-foreground font-medium">OPD</span>
+                    <div>
+                      <span className="block text-foreground font-medium">OPD</span>
+                      <span className="block text-xs text-muted-foreground mt-0.5">Tue – Sun: 11:00 AM – 8:00 PM • Mon Closed</span>
+                    </div>
                     <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
                   </button>
 
@@ -199,28 +205,33 @@ export default function AppointmentModalDialog({
                 )}
 
                 {service === "OPD" && (
-                  <div className="p-4 bg-muted/30 rounded-xl border border-primary/10 text-sm leading-relaxed text-foreground">
-                    Please visit our{" "}
-                    <a href="/" className="text-primary font-medium hover:underline">
-                      website
-                    </a>
-                    , send us a WhatsApp message (
-                    <a
-                      href="https://wa.me/919331868412"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium hover:underline text-primary"
-                    >
-                      9331868412
-                    </a>
-                    ), or call us (
-                    <a
-                      href="tel:919331868412"
-                      className="font-medium hover:underline text-primary"
-                    >
-                      9331868412
-                    </a>
-                    ) for further assistance.
+                  <div className="p-4 bg-muted/30 rounded-xl border border-primary/10 text-sm leading-relaxed text-foreground space-y-2">
+                    <p className="font-medium text-primary">
+                      OPD Hours: Tuesday – Sunday, 11:00 AM – 8:00 PM (Closed on Mondays)
+                    </p>
+                    <p>
+                      Please visit our{" "}
+                      <a href="/" className="text-primary font-medium hover:underline">
+                        website
+                      </a>
+                      , send us a WhatsApp message (
+                      <a
+                        href="https://wa.me/919331868412"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium hover:underline text-primary"
+                      >
+                        9331868412
+                      </a>
+                      ), or call us (
+                      <a
+                        href="tel:919331868412"
+                        className="font-medium hover:underline text-primary"
+                      >
+                        9331868412
+                      </a>
+                      ) for further assistance.
+                    </p>
                   </div>
                 )}
 

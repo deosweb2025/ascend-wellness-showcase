@@ -3,7 +3,7 @@ import { services } from "@/data/services";
 import { PageLayout } from "@/components/layout";
 import { ServiceSidebar } from "@/components/layout/ServiceSidebar";
 import { m } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Phone, Clock } from "lucide-react";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { useEffect } from "react";
 import { ExpertTeam } from "@/components/ExpertTeam";
@@ -70,6 +70,14 @@ const ServiceDetail = () => {
                     <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground mt-1">
                       {service.title}
                     </h1>
+                    {(service.id === "opd" || service.id === "rehabilitation") && (
+                      <p className="inline-flex items-center gap-2 mt-3 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-medium">
+                        <Clock className="w-4 h-4 flex-shrink-0" />
+                        {service.id === "opd"
+                          ? "OPD Hours: Tue – Sun, 11:00 AM – 8:00 PM (Monday Closed)"
+                          : "Open 24/7 Every Day • Round-the-Clock Care"}
+                      </p>
+                    )}
                   </div>
                 </div>
 

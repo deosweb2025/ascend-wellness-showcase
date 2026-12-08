@@ -1,21 +1,31 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { m } from "framer-motion";
 import { ArrowLeft, Clock, Calendar, Tag, Share2, Check } from "lucide-react";
 import { PageLayout } from "@/components/layout";
 import { articles } from "@/data/articles";
-import { useEffect, useState } from "react";
-import ArticalLogoPic from "@/assets/articles/ArticalLogoPic.jpeg";
-
-const ARTICLE_TAGS = ["Recovery", "Mental Health", "Wellness", "Success Stories"];
+import { ArticleCard } from "@/components/ArticleCard";
+import { useEffect, useMemo, useState } from "react";
 
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const article = articles.find((a) => a.slug === slug);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  const relatedArticles = useMemo(() => {
+    if (!article) return [];
+    const sameCategory = articles.filter(
+      (a) => a.slug !== article.slug && a.category === article.category
+    );
+    const others = articles.filter(
+      (a) => a.slug !== article.slug && a.category !== article.category
+    );
+    return [...sameCategory, ...others].slice(0, 3);
+  }, [article]);
 
   if (!article) {
     return (
@@ -68,6 +78,18 @@ const ArticleDetail = () => {
     }
   };
 
+  // Delegate internal route clicks inside article HTML to React Router
+  const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    const anchor = target?.closest("a");
+    if (!anchor) return;
+    const href = anchor.getAttribute("href");
+    if (href && href.startsWith("/")) {
+      e.preventDefault();
+      navigate(href);
+    }
+  };
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -75,7 +97,7 @@ const ArticleDetail = () => {
     "description": article.excerpt || article.title,
     "image": absoluteArticleImage,
     "author": {
-      "@type": "Organization",
+      "@type": "Person",
       "name": article.author,
     },
     "publisher": {
@@ -89,6 +111,7 @@ const ArticleDetail = () => {
     },
     "datePublished": isoDate,
     "dateModified": isoDate,
+    "articleSection": article.category,
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": articleUrl,
@@ -100,19 +123,19 @@ const ArticleDetail = () => {
       seoProps={{
         title: article.title,
         description: article.excerpt || `${article.title} - Read recovery insights from ASCEND Rehabilitation Centre in Kolkata.`,
-        keywords: "best rehabilitation centre in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
+        keywords: article.keywords,
         canonical: articleUrl,
         ogImage: absoluteArticleImage,
         ogImageAlt: article.title,
-        ogImageWidth: 1200,
-        ogImageHeight: 800,
+        ogImageWidth: article.ogImageWidth,
+        ogImageHeight: article.ogImageHeight,
         ogType: "article",
         articleMeta: {
           publishedTime: `${isoDate}T00:00:00+05:30`,
           modifiedTime: `${isoDate}T00:00:00+05:30`,
           author: article.author,
-          section: "Recovery & Rehabilitation",
-          tags: ARTICLE_TAGS,
+          section: article.category,
+          tags: article.tags,
         },
       }}
     >
@@ -136,6 +159,9 @@ const ArticleDetail = () => {
               </Link>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
+                <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                  {article.category}
+                </span>
                 <span className="text-muted-foreground flex items-center gap-1.5 text-sm">
                   <Clock className="w-4 h-4" />
                   {article.readTime} min read
@@ -154,11 +180,11 @@ const ArticleDetail = () => {
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 overflow-hidden">
                     <img
-                      src={ArticalLogoPic}
+                      src={article.authorAvatar}
                       alt={article.author}
                       width="48"
                       height="48"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                       loading="lazy"
                       decoding="async"
                     />
@@ -219,6 +245,7 @@ const ArticleDetail = () => {
             className="max-w-3xl mx-auto"
           >
             <div
+              onClick={handleContentClick}
               className="prose prose-lg prose-primary max-w-none 
                 prose-headings:font-display prose-headings:text-foreground
                 prose-p:text-muted-foreground prose-p:leading-relaxed
@@ -233,7 +260,7 @@ const ArticleDetail = () => {
                 <Tag className="w-4 h-4" />
                 Tags:
               </span>
-              {ARTICLE_TAGS.map((tag) => (
+              {article.tags.map((tag) => (
                 <span key={tag} className="text-sm bg-secondary px-4 py-1.5 rounded-full text-foreground">
                   {tag}
                 </span>
@@ -241,6 +268,22 @@ const ArticleDetail = () => {
             </div>
           </m.div>
         </section>
+
+        {/* Related Articles */}
+        {relatedArticles.length > 0 && (
+          <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-16 border-t border-border/50">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-8 text-center">
+                More Insights from ASCEND
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {relatedArticles.map((related, idx) => (
+                  <ArticleCard key={related.id} article={related} index={idx} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </article>
     </PageLayout>
   );

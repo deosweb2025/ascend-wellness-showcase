@@ -233,10 +233,14 @@ export const Footer = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-teal-300 mt-0.5 flex-shrink-0" />
-                  <div className="text-background/80 text-sm">
-                    <p>Mon – Fri: 8:30 AM – 5:00 PM</p>
-                    <p>Sat – Sun: Closed</p>
-                    <p className="text-teal-300 font-medium mt-1">24/7 Emergency Services</p>
+                  <div className="text-background/80 text-sm space-y-1">
+                    <p>
+                      <span className="font-medium text-background">OPD:</span> Tue – Sun, 11:00 AM – 8:00 PM
+                    </p>
+                    <p className="text-background/70 text-xs">Monday: Closed (OPD)</p>
+                    <p className="text-teal-300 font-medium pt-0.5">
+                      Rehabilitation: Open 24/7 (Every Day)
+                    </p>
                   </div>
                 </li>
               </ul>
