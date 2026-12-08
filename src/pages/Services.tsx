@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect } from "react";
 import { PageLayout } from "@/components/layout";
 import { ArrowRight } from "lucide-react";
@@ -16,10 +16,15 @@ const Services = () => {
       seoProps={{
         title: "Best De-Addiction & Rehabilitation Services in Kolkata",
         description:
-          "Comprehensive recovery services at ASCEND Kolkata: premium in-house rehabilitation, alcohol & drug de-addiction, Nesha Mukti Kendra care, psychiatric OPD, and daycare in Salt Lake.",
+          "Comprehensive recovery services at ASCEND Kolkata: premium in-house rehabilitation, alcohol & drug de-addiction, Nesha Mukti Kendra care, psychiatric OPD, and daycare in kolkata.",
         keywords:
           "best de-addiction centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, premium rehab centre in kolkata, rehab center in kolkata, best rehab in kolkata",
         canonical: "https://ascendindia.org.in/services",
+        ogImage: heroImage,
+        ogImageAlt: "ASCEND Rehabilitation & De-Addiction Services in Kolkata",
+        ogImageWidth: 1920,
+        ogImageHeight: 945,
+        ogType: "website",
       }}
     >
       {/* Hero Section */}
@@ -39,7 +44,7 @@ const Services = () => {
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -54,7 +59,7 @@ const Services = () => {
               </Link>{" "}
               alongside medically supervised rehabilitation programmes designed for lasting recovery.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -65,7 +70,7 @@ const Services = () => {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <motion.div
+                <m.div
                   key={service.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -80,9 +85,9 @@ const Services = () => {
                     <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-7 h-7 text-primary" />
                     </div>
-                    <h3 className="font-display text-2xl text-foreground mb-4">
+                    <h2 className="font-display text-2xl text-foreground mb-4">
                       {service.title}
-                    </h3>
+                    </h2>
                     <p className="text-muted-foreground text-base leading-relaxed mb-8 flex-grow line-clamp-3">
                       {service.description}
                     </p>
@@ -93,7 +98,7 @@ const Services = () => {
                       <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-2" />
                     </div>
                   </Link>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

@@ -1,8 +1,387 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+
+const SITE_ORIGIN = "https://ascendindia.org.in";
+
+interface OgRouteDef {
+  outFile: string;
+  routePath: string;
+  title: string;
+  description: string;
+  keywords: string;
+  imagePrefix?: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageAlt: string;
+  ogType: "website" | "article";
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime: string;
+    author: string;
+    section: string;
+    tags: string[];
+  };
+}
+
+const OG_ROUTES: OgRouteDef[] = [
+  {
+    outFile: "services.html",
+    routePath: "/services",
+    title: "Best De-Addiction & Rehabilitation Services in Kolkata | ASCEND",
+    description:
+      "Comprehensive recovery services at ASCEND Kolkata: premium in-house rehabilitation, alcohol & drug de-addiction, Nesha Mukti Kendra care, psychiatric OPD, and daycare in Kolkata.",
+    keywords:
+      "best de-addiction centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, premium rehab centre in kolkata, rehab center in kolkata, best rehab in kolkata",
+    imagePrefix: "hero-services-",
+    imageWidth: 1920,
+    imageHeight: 945,
+    imageAlt: "ASCEND Rehabilitation & De-Addiction Services in Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "about.html",
+    routePath: "/about",
+    title: "About ASCEND – Best Rehabilitation Centre in Kolkata",
+    description:
+      "Learn about ASCEND, the licensed premium rehabilitation centre and best rehab in Kolkata for alcohol de-addiction, Nesha Mukti Kendra care, and psychiatric recovery.",
+    keywords:
+      "best rehabilitation centre in kolkata, best rehab in kolkata, premium rehabilitation centre in kolkata, premium rehab centre in kolkata, rehab center in kolkata",
+    imagePrefix: "hero-about-",
+    imageWidth: 1440,
+    imageHeight: 810,
+    imageAlt: "About ASCEND – Best Rehabilitation Centre in Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "gallery.html",
+    routePath: "/gallery",
+    title: "Gallery – Premium Rehab Centre Facilities in Kolkata | ASCEND",
+    description:
+      "Explore the photo gallery of ASCEND, a premium rehabilitation centre in Kolkata. View consultation rooms, private & shared accommodation, common areas, and meals.",
+    keywords:
+      "premium rehab centre in kolkata, premium rehabilitation centre in kolkata, best rehabilitation centre in kolkata, rehab center in kolkata",
+    imagePrefix: "hero-gallery-",
+    imageWidth: 1920,
+    imageHeight: 935,
+    imageAlt: "ASCEND Premium Rehabilitation Centre Facilities Photo Gallery Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "articles.html",
+    routePath: "/articles",
+    title: "De-Addiction & Rehabilitation Articles | ASCEND Kolkata",
+    description:
+      "Read recovery stories and expert insights from ASCEND, the best rehabilitation & de-addiction centre in Kolkata, covering Nesha Mukti Kendra care, 12-Step healing, and peer motivation.",
+    keywords:
+      "best de-addiction centre in kolkata, best rehab in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
+    imagePrefix: "lost_and_found_article-",
+    imageWidth: 1000,
+    imageHeight: 1000,
+    imageAlt: "ASCEND Kolkata De-Addiction & Recovery Articles",
+    ogType: "website",
+  },
+  {
+    outFile: "faq.html",
+    routePath: "/faq",
+    title: "Rehab & Nesha Mukti Kendra FAQs | ASCEND Kolkata",
+    description:
+      "Frequently asked questions about ASCEND, the best rehabilitation & de-addiction centre in Kolkata: Nesha Mukti Kendra admissions, detox, costs, and 24/7 care.",
+    keywords:
+      "best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    imageAlt: "Frequently Asked Questions – ASCEND Rehabilitation Centre Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "contact.html",
+    routePath: "/contact",
+    title: "Contact Best Rehabilitation Centre in Kolkata | Salt Lake | ASCEND",
+    description:
+      "Contact ASCEND, FF3, FF Block, Sector 3, Kolkata – 700106. 24/7 helpline (+91 93318 68412) for best de-addiction centre, Nesha Mukti Kendra, and rehab admissions.",
+    keywords:
+      "best rehabilitation centre in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata, premium rehab centre in kolkata",
+    imagePrefix: "hero-contact-",
+    imageWidth: 1920,
+    imageHeight: 1028,
+    imageAlt: "Contact ASCEND Rehabilitation Centre in Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "services-rehabilitation.html",
+    routePath: "/services/rehabilitation",
+    title: "Premium In-House Rehabilitation in Kolkata | ASCEND Rehab",
+    description:
+      "Recognised as the best rehabilitation centre in West Bengal, our flagship residential programme offers 24/7 medical supervision, therapy, 12-Step recovery, and holistic care in Kolkata.",
+    keywords:
+      "premium in-house rehabilitation, best rehabilitation centre in kolkata, best rehab in kolkata, nesha mukti kendra in kolkata",
+    imagePrefix: "service-rehabilitation-",
+    imageWidth: 1200,
+    imageHeight: 801,
+    imageAlt: "Premium In-House Rehabilitation – ASCEND Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "services-opd.html",
+    routePath: "/services/opd",
+    title: "Psychological & Psychiatric OPD in Kolkata | ASCEND Rehab",
+    description:
+      "Comprehensive outpatient psychiatric evaluation, clinical psychology, medication management, and counselling therapy in Kolkata.",
+    keywords:
+      "psychological and psychiatric opd, stress management and anxiety clinic in kolkata, best de-addiction centre in kolkata",
+    imagePrefix: "service-psychological-opd1-",
+    imageWidth: 1200,
+    imageHeight: 813,
+    imageAlt: "Psychological & Psychiatric OPD – ASCEND Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "services-daycare.html",
+    routePath: "/services/daycare",
+    title: "Post-Rehabilitation Daycare in Kolkata | ASCEND Rehab",
+    description:
+      "Structured post-rehabilitation daycare with relapse prevention training, life skills development, and peer support groups in Kolkata.",
+    keywords:
+      "post-rehabilitation daycare, relapse prevention kolkata, best rehab in kolkata",
+    imagePrefix: "service-daycare-",
+    imageWidth: 1200,
+    imageHeight: 800,
+    imageAlt: "Post-Rehabilitation Daycare – ASCEND Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "services-family.html",
+    routePath: "/services/family",
+    title: "Family Support & Counselling in Kolkata | ASCEND Rehab",
+    description:
+      "Family therapy sessions, addiction education, communication training, and boundary-setting guidance for families in Kolkata.",
+    keywords:
+      "family support counselling kolkata, addiction family therapy, best rehabilitation centre in kolkata",
+    imagePrefix: "service-family-support-",
+    imageWidth: 1200,
+    imageHeight: 799,
+    imageAlt: "Family Support & Counselling – ASCEND Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "services-education.html",
+    routePath: "/services/education",
+    title: "Informal Education for Children in Kolkata | ASCEND Rehab",
+    description:
+      "Preventive substance-abuse awareness, interactive workshops, and peer mentoring programmes for children and young adults in Kolkata.",
+    keywords:
+      "informal education for children, substance abuse prevention kolkata, social awareness development",
+    imagePrefix: "service-education-",
+    imageWidth: 1400,
+    imageHeight: 933,
+    imageAlt: "Informal Education for Children – ASCEND Kolkata",
+    ogType: "website",
+  },
+  {
+    outFile: "articles-lost-found.html",
+    routePath: "/articles/lost-found-journey-back-to-life",
+    title: "Lost & Found – A Journey Back to Life | ASCEND Kolkata",
+    description:
+      "The powerful true story of Harsh's journey from drug-induced psychosis in Europe to finding clarity and purpose through holistic rehabilitation in Kolkata.",
+    keywords:
+      "recovery story kolkata, drug-induced psychosis rehabilitation, best rehabilitation centre in kolkata",
+    imagePrefix: "lost_and_found_article-",
+    imageWidth: 1000,
+    imageHeight: 1000,
+    imageAlt: "Lost & Found – A Journey Back to Life",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-04-22T00:00:00+05:30",
+      modifiedTime: "2026-04-22T00:00:00+05:30",
+      author: "Clinical Team",
+      section: "Recovery & Rehabilitation",
+      tags: ["Recovery", "Mental Health", "Wellness", "Success Stories"],
+    },
+  },
+  {
+    outFile: "articles-finding-freedom.html",
+    routePath: "/articles/finding-freedom-through-de-addiction",
+    title: "Finding Freedom Through De-addiction | ASCEND Kolkata",
+    description:
+      "Discover how the Narcotics Anonymous 'Basic Text' and the Twelve Steps provide a proven framework for sustainable de-addiction and emotional healing.",
+    keywords:
+      "de-addiction twelve steps, narcotics anonymous basic text, best de-addiction centre in kolkata",
+    imagePrefix: "holistic_wellness_article-",
+    imageWidth: 960,
+    imageHeight: 1200,
+    imageAlt: "Finding Freedom Through De-addiction",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-04-18T00:00:00+05:30",
+      modifiedTime: "2026-04-18T00:00:00+05:30",
+      author: "Clinical Team",
+      section: "Recovery & Rehabilitation",
+      tags: ["Recovery", "Mental Health", "Wellness", "Success Stories"],
+    },
+  },
+  {
+    outFile: "articles-peer-motivators.html",
+    routePath: "/articles/role-of-peer-motivators",
+    title: "The Role of Peer Motivators | ASCEND Kolkata",
+    description:
+      "Explore how Peer Motivators—carefully handpicked individuals with lived experience—act as the bridge between struggle and stability at our premium rehabilitation centre.",
+    keywords:
+      "peer motivators rehabilitation, addiction recovery support kolkata, premium rehab centre in kolkata",
+    imagePrefix: "family_support_article-",
+    imageWidth: 1200,
+    imageHeight: 800,
+    imageAlt: "The Role of Peer Motivators",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-04-22T00:00:00+05:30",
+      modifiedTime: "2026-04-22T00:00:00+05:30",
+      author: "Clinical Team",
+      section: "Recovery & Rehabilitation",
+      tags: ["Recovery", "Mental Health", "Wellness", "Success Stories"],
+    },
+  },
+];
+
+const escapeHtmlAttr = (str: string) =>
+  str
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+function ogStaticPagesPlugin(): Plugin {
+  let outDir = "dist";
+
+  return {
+    name: "vite-og-static-pages",
+    apply: "build",
+    configResolved(config) {
+      outDir = config.build.outDir || "dist";
+    },
+    closeBundle() {
+      const distDir = path.resolve(__dirname, outDir);
+      const indexHtmlPath = path.join(distDir, "index.html");
+      if (!fs.existsSync(indexHtmlPath)) return;
+
+      const baseHtml = fs.readFileSync(indexHtmlPath, "utf-8");
+      const assetsDir = path.join(distDir, "assets");
+      const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
+
+      const ogDir = path.join(distDir, "og");
+      fs.mkdirSync(ogDir, { recursive: true });
+
+      for (const route of OG_ROUTES) {
+        const matchedAsset = route.imagePrefix
+          ? assetFiles.find((f) => f.startsWith(route.imagePrefix!) && /\.(jpe?g|png)$/i.test(f))
+          : undefined;
+        const ogImageUrl = matchedAsset
+          ? `${SITE_ORIGIN}/assets/${matchedAsset}`
+          : `${SITE_ORIGIN}/hero-home.jpg`;
+        const ogImageType = ogImageUrl.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
+        const canonicalUrl = `${SITE_ORIGIN}${route.routePath}`;
+
+        const escapedTitle = escapeHtmlAttr(route.title);
+        const escapedDesc = escapeHtmlAttr(route.description);
+        const escapedKeywords = escapeHtmlAttr(route.keywords);
+        const escapedAlt = escapeHtmlAttr(route.imageAlt);
+
+        let html = baseHtml;
+        html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapedTitle}</title>`);
+        html = html.replace(
+          /<meta name="description" content="[^"]*"\s*\/?>/,
+          `<meta name="description" content="${escapedDesc}" />`
+        );
+        html = html.replace(
+          /<meta name="keywords" content="[^"]*"\s*\/?>/,
+          `<meta name="keywords" content="${escapedKeywords}" />`
+        );
+        html = html.replace(
+          /<link rel="canonical" href="[^"]*"\s*\/?>/,
+          `<link rel="canonical" href="${canonicalUrl}" />`
+        );
+        html = html.replace(
+          /<meta property="og:type" content="[^"]*"\s*\/?>/,
+          `<meta property="og:type" content="${route.ogType}" />`
+        );
+        html = html.replace(
+          /<meta property="og:url" content="[^"]*"\s*\/?>/,
+          `<meta property="og:url" content="${canonicalUrl}" />`
+        );
+        html = html.replace(
+          /<meta property="og:title" content="[^"]*"\s*\/?>/,
+          `<meta property="og:title" content="${escapedTitle}" />`
+        );
+        html = html.replace(
+          /<meta property="og:description" content="[^"]*"\s*\/?>/,
+          `<meta property="og:description" content="${escapedDesc}" />`
+        );
+        html = html.replace(
+          /<meta property="og:image" content="[^"]*"\s*\/?>/,
+          `<meta property="og:image" content="${ogImageUrl}" />`
+        );
+        html = html.replace(
+          /<meta property="og:image:secure_url" content="[^"]*"\s*\/?>/,
+          `<meta property="og:image:secure_url" content="${ogImageUrl}" />`
+        );
+        html = html.replace(
+          /<meta property="og:image:type" content="[^"]*"\s*\/?>/,
+          `<meta property="og:image:type" content="${ogImageType}" />`
+        );
+        html = html.replace(
+          /<meta property="og:image:width" content="[^"]*"\s*\/?>/,
+          `<meta property="og:image:width" content="${route.imageWidth}" />`
+        );
+        html = html.replace(
+          /<meta property="og:image:height" content="[^"]*"\s*\/?>/,
+          `<meta property="og:image:height" content="${route.imageHeight}" />`
+        );
+        html = html.replace(
+          /<meta property="og:image:alt" content="[^"]*"\s*\/?>/,
+          `<meta property="og:image:alt" content="${escapedAlt}" />`
+        );
+        html = html.replace(
+          /<meta name="twitter:url" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:url" content="${canonicalUrl}" />`
+        );
+        html = html.replace(
+          /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:title" content="${escapedTitle}" />`
+        );
+        html = html.replace(
+          /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:description" content="${escapedDesc}" />`
+        );
+        html = html.replace(
+          /<meta name="twitter:image" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:image" content="${ogImageUrl}" />`
+        );
+        html = html.replace(
+          /<meta name="twitter:image:alt" content="[^"]*"\s*\/?>/,
+          `<meta name="twitter:image:alt" content="${escapedAlt}" />`
+        );
+
+        if (route.ogType === "article" && route.articleMeta) {
+          const articleTags = [
+            `<meta property="article:published_time" content="${route.articleMeta.publishedTime}" />`,
+            `<meta property="article:modified_time" content="${route.articleMeta.modifiedTime}" />`,
+            `<meta property="article:author" content="${escapeHtmlAttr(route.articleMeta.author)}" />`,
+            `<meta property="article:section" content="${escapeHtmlAttr(route.articleMeta.section)}" />`,
+            ...route.articleMeta.tags.map(
+              (tag) => `<meta property="article:tag" content="${escapeHtmlAttr(tag)}" />`
+            ),
+          ].join("\n    ");
+          html = html.replace("</head>", `    ${articleTags}\n  </head>`);
+        }
+
+        fs.writeFileSync(path.join(ogDir, route.outFile), html, "utf-8");
+      }
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -22,6 +401,7 @@ export default defineConfig(({ mode }) => ({
       jpg: { quality: 80 },
       webp: { quality: 80 },
     }),
+    ogStaticPagesPlugin(),
   ].filter(Boolean),
   resolve: {
     alias: {
@@ -36,7 +416,6 @@ export default defineConfig(({ mode }) => ({
       output: {
         manualChunks: {
           vendor: ["react", "react-dom", "react-router-dom"],
-          motion: ["framer-motion"],
           icons: ["lucide-react"],
         },
       },

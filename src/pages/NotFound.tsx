@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Home } from "lucide-react";
 import { SEOHead } from "@/components/layout/SEOHead";
 
@@ -11,7 +11,7 @@ const NotFound = () => {
         description="The requested page could not be found on ASCEND Rehabilitation Centre Kolkata."
         noindex
       />
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -31,7 +31,7 @@ const NotFound = () => {
           <Home className="w-4 h-4" />
           Back to Home
         </Link>
-      </motion.div>
+      </m.div>
     </div>
   );
 };

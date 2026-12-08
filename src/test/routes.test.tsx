@@ -1,0 +1,157 @@
+import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
+import { render, cleanup, waitFor } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { LazyMotion, MotionConfig } from "framer-motion";
+import fs from "node:fs";
+import path from "node:path";
+
+import domAnimation from "@/lib/motionFeatures";
+import Index from "@/pages/Index";
+import Services from "@/pages/Services";
+import ServiceDetail from "@/pages/ServiceDetail";
+import About from "@/pages/About";
+import Gallery from "@/pages/Gallery";
+import Articles from "@/pages/Articles";
+import ArticleDetail from "@/pages/ArticleDetail";
+import FAQ from "@/pages/FAQ";
+import Contact from "@/pages/Contact";
+import NotFound from "@/pages/NotFound";
+
+const getMeta = (selector: string) =>
+  document.querySelector(selector)?.getAttribute("content");
+
+function renderRoute(initialEntry: string) {
+  return render(
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={domAnimation}>
+        <MemoryRouter initialEntries={[initialEntry]}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:serviceId" element={<ServiceDetail />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/articles" element={<Articles />} />
+            <Route path="/articles/:slug" element={<ArticleDetail />} />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </MemoryRouter>
+      </LazyMotion>
+    </MotionConfig>
+  );
+}
+
+describe("Full Website Route Rendering & Open Graph Integration", () => {
+  beforeAll(() => {
+    class MockIntersectionObserver {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    Object.defineProperty(window, "IntersectionObserver", {
+      writable: true,
+      value: MockIntersectionObserver,
+    });
+    Object.defineProperty(window, "scrollTo", {
+      writable: true,
+      value: () => {},
+    });
+  });
+
+  afterEach(() => {
+    cleanup();
+    document.head.innerHTML = "";
+  });
+
+  const routeCases: Array<{
+    path: string;
+    expectedType: "website" | "article";
+    expectedUrl: string;
+    titleIncludes: string;
+  }> = [
+    { path: "/", expectedType: "website", expectedUrl: "https://ascendindia.org.in/", titleIncludes: "ASCEND" },
+    { path: "/services", expectedType: "website", expectedUrl: "https://ascendindia.org.in/services", titleIncludes: "Services" },
+    { path: "/services/rehabilitation", expectedType: "website", expectedUrl: "https://ascendindia.org.in/services/rehabilitation", titleIncludes: "Rehabilitation" },
+    { path: "/about", expectedType: "website", expectedUrl: "https://ascendindia.org.in/about", titleIncludes: "About ASCEND" },
+    { path: "/gallery", expectedType: "website", expectedUrl: "https://ascendindia.org.in/gallery", titleIncludes: "Gallery" },
+    { path: "/articles", expectedType: "website", expectedUrl: "https://ascendindia.org.in/articles", titleIncludes: "Articles" },
+    { path: "/articles/lost-found-journey-back-to-life", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/lost-found-journey-back-to-life", titleIncludes: "Lost & Found" },
+    { path: "/faq", expectedType: "website", expectedUrl: "https://ascendindia.org.in/faq", titleIncludes: "FAQs" },
+    { path: "/contact", expectedType: "website", expectedUrl: "https://ascendindia.org.in/contact", titleIncludes: "Contact" },
+  ];
+
+  for (const rc of routeCases) {
+    it(`renders ${rc.path} cleanly with complete Open Graph tags`, async () => {
+      renderRoute(rc.path);
+      await waitFor(() => {
+        expect(document.title).toContain(rc.titleIncludes);
+      });
+
+      expect(getMeta('meta[property="og:type"]')).toBe(rc.expectedType);
+      expect(getMeta('meta[property="og:url"]')).toBe(rc.expectedUrl);
+      expect(getMeta('meta[property="og:title"]')).toBe(document.title);
+      expect(getMeta('meta[property="og:description"]')).toBeTruthy();
+      expect(getMeta('meta[property="og:image"]')).toMatch(/^https:\/\/ascendindia\.org\.in\//);
+      expect(getMeta('meta[property="og:image:secure_url"]')).toBe(getMeta('meta[property="og:image"]'));
+      expect(getMeta('meta[property="og:image:alt"]')).toBeTruthy();
+      expect(getMeta('meta[property="og:site_name"]')).toBeTruthy();
+      expect(getMeta('meta[property="og:locale"]')).toBe("en_IN");
+      expect(getMeta('meta[name="twitter:card"]')).toBe("summary_large_image");
+      expect(getMeta('meta[name="twitter:image:alt"]')).toBeTruthy();
+
+      if (rc.expectedType === "article") {
+        expect(getMeta('meta[property="article:published_time"]')).toBeTruthy();
+        expect(getMeta('meta[property="article:author"]')).toBe("Clinical Team");
+      } else {
+        expect(document.querySelectorAll('meta[property^="article:"]')).toHaveLength(0);
+      }
+    });
+  }
+
+  it("displays verified dynamic-by-year figures on homepage stats (15+ in 2026, 16+ in 2027)", () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2026-06-15T12:00:00Z"));
+      const { getByText, queryByText, unmount } = renderRoute("/");
+      expect(getByText("15+")).toBeInTheDocument();
+      expect(getByText("24/7")).toBeInTheDocument();
+      expect(getByText("1000+")).toBeInTheDocument();
+      expect(getByText("100%")).toBeInTheDocument();
+      expect(queryByText("0+")).toBeNull();
+      expect(queryByText("0/7")).toBeNull();
+      unmount();
+
+      vi.setSystemTime(new Date("2027-01-01T12:00:00Z"));
+      const view2027 = renderRoute("/");
+      expect(view2027.getByText("16+")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("renders 404 page with noindex", async () => {
+    renderRoute("/does-not-exist");
+    await waitFor(() => {
+      expect(document.title).toContain("404");
+    });
+    expect(getMeta('meta[name="robots"]')).toBe("noindex, nofollow");
+  });
+
+  it("verifies vercel.json OG rewrites match generated dist/og HTML shells when built", () => {
+    const distOgDir = path.resolve("dist/og");
+    if (!fs.existsSync(distOgDir)) return;
+    const vercel = JSON.parse(fs.readFileSync(path.resolve("vercel.json"), "utf-8"));
+    const ogRewrites = vercel.rewrites.filter((r: { destination: string }) =>
+      r.destination.startsWith("/og/")
+    );
+    expect(ogRewrites.length).toBe(14);
+    for (const rw of ogRewrites) {
+      const targetFile = path.resolve("dist", rw.destination.replace(/^\//, ""));
+      expect(fs.existsSync(targetFile)).toBe(true);
+      const html = fs.readFileSync(targetFile, "utf-8");
+      expect(html).toContain(`<meta property="og:url" content="https://ascendindia.org.in${rw.source}" />`);
+    }
+  });
+});

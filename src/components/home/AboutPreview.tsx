@@ -1,8 +1,8 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import aboutImage from "@/assets/about-preview.jpg";
+import aboutImage from "@/assets/about-preview.webp";
 
 export const AboutPreview = React.memo(() => {
   const ref = useRef(null);
@@ -13,7 +13,7 @@ export const AboutPreview = React.memo(() => {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
@@ -34,10 +34,10 @@ export const AboutPreview = React.memo(() => {
             {/* Decorative element */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-sage/30 rounded-3xl -z-10" />
             <div className="absolute -top-6 -left-6 w-24 h-24 bg-secondary rounded-2xl -z-10" />
-          </motion.div>
+          </m.div>
 
           {/* Content */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -57,7 +57,7 @@ export const AboutPreview = React.memo(() => {
               <Link to="/services/rehabilitation" className="text-primary font-medium hover:underline">
                 best de-addiction centre in Kolkata
               </Link>
-              , offering a premium rehab centre experience in Salt Lake, Sector 3. We provide
+              , offering a premium rehab centre experience in Kolkata. We provide
               full-scale recovery from alcohol, substance abuse, and behavioural disorders.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed mb-6">
@@ -72,7 +72,7 @@ export const AboutPreview = React.memo(() => {
               Learn Our Story
               <ArrowRight className="w-5 h-5" />
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

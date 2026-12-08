@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Calendar, User } from "lucide-react";
 import { Article } from "@/data/articles";
@@ -10,7 +10,7 @@ interface ArticleCardProps {
 
 export const ArticleCard = ({ article, index }: ArticleCardProps) => {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -22,7 +22,7 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
       >
         {/* Image Container */}
         <div className="relative aspect-[16/9] overflow-hidden block">
-          <motion.img
+          <img
             src={article.image}
             alt={`${article.title} - Best Rehabilitation Centre Kolkata`}
             width="600"
@@ -72,6 +72,6 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
         </div>
       </div>
       </Link>
-    </motion.div>
+    </m.div>
   );
 };

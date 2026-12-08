@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { Phone, Mail, MapPin, Clock, Send, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -40,10 +40,15 @@ const Contact = () => {
       seoProps={{
         title: "Contact Best Rehabilitation Centre in Kolkata | Salt Lake",
         description:
-          "Contact ASCEND, FF3, FF Block, Sector 3, Salt Lake, Kolkata – 700106. 24/7 helpline (+91 93318 68412) for best de-addiction centre, Nesha Mukti Kendra, and rehab admissions.",
+          "Contact ASCEND, FF3, FF Block, Sector 3, Kolkata – 700106. 24/7 helpline (+91 93318 68412) for best de-addiction centre, Nesha Mukti Kendra, and rehab admissions.",
         keywords:
           "best rehabilitation centre in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata, premium rehab centre in kolkata",
         canonical: "https://ascendindia.org.in/contact",
+        ogImage: heroImage,
+        ogImageAlt: "Contact ASCEND Rehabilitation Centre in Kolkata",
+        ogImageWidth: 1920,
+        ogImageHeight: 1028,
+        ogType: "website",
       }}
     >
       {/* Hero Section */}
@@ -51,9 +56,9 @@ const Contact = () => {
         <div className="absolute inset-0">
           <img
             src={heroImage}
-            alt="Contact ASCEND Rehabilitation Centre in Salt Lake Kolkata"
+            alt="Contact ASCEND Rehabilitation Centre in Kolkata"
             width="1920"
-            height="1080"
+            height="1028"
             className="w-full h-full object-cover"
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
@@ -63,7 +68,7 @@ const Contact = () => {
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -76,9 +81,9 @@ const Contact = () => {
               <Link to="/about" className="underline underline-offset-4 hover:text-primary-foreground">
                 the best rehabilitation centre in Kolkata
               </Link>
-              . Our compassionate team in Salt Lake is ready to help you take the first step.
+              . Our compassionate team in Kolkata is ready to help you take the first step.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -87,7 +92,7 @@ const Contact = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20">
             {/* Contact Info */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
@@ -193,18 +198,18 @@ const Contact = () => {
                   className="sm:h-[300px]"
                 />
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Contact Form */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <div className="bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-soft">
-                <h3 className="font-display text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">
+                <h2 className="font-display text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">
                   Book Appointment
-                </h3>
+                </h2>
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div>
                     <label
@@ -363,7 +368,7 @@ const Contact = () => {
                   </p>
                 </form>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>

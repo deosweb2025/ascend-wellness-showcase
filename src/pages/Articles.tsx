@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { BookOpen } from "lucide-react";
 import { articles } from "@/data/articles";
@@ -19,6 +19,11 @@ const Articles = () => {
         keywords:
           "best de-addiction centre in kolkata, best rehab in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/articles",
+        ogImage: articles[0]?.image,
+        ogImageAlt: "ASCEND Kolkata De-Addiction & Recovery Articles",
+        ogImageWidth: 1000,
+        ogImageHeight: 1000,
+        ogType: "website",
       }}
     >
       {/* Hero Section */}
@@ -28,7 +33,7 @@ const Articles = () => {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -43,7 +48,7 @@ const Articles = () => {
             <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
               Expert guidance and powerful true stories of recovery. Discover how others have reclaimed their lives and found new purpose.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -51,7 +56,7 @@ const Articles = () => {
       <section className="section-padding bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -60,7 +65,7 @@ const Articles = () => {
               {articles.map((article, index) => (
                 <ArticleCard key={article.id} article={article} index={index} />
               ))}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
       </section>

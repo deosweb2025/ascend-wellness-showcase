@@ -1,4 +1,13 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+export interface ArticleOGMeta {
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  section?: string;
+  tags?: string[];
+}
 
 export interface SEOProps {
   title?: string;
@@ -6,11 +15,17 @@ export interface SEOProps {
   keywords?: string;
   canonical?: string;
   ogImage?: string;
-  ogType?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
+  ogType?: "website" | "article";
+  articleMeta?: ArticleOGMeta;
   noindex?: boolean;
 }
 
 const SITE_ORIGIN = "https://ascendindia.org.in";
+const SITE_NAME = "ASCEND – Premium Rehabilitation Centre Kolkata";
 
 const DEFAULT_KEYWORDS =
   "best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, premium rehab centre in kolkata, premium rehabilitation centre in kolkata, rehab center in kolkata, alcohol rehabilitation centre in kolkata, detoxification center in kolkata";
@@ -25,6 +40,13 @@ const toAbsoluteUrl = (url: string) => {
   if (!url) return `${SITE_ORIGIN}/hero-home.jpg`;
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
   return `${SITE_ORIGIN}${url.startsWith("/") ? "" : "/"}${url}`;
+};
+
+const inferImageMimeType = (url: string): string => {
+  const cleanUrl = url.split("?")[0].toLowerCase();
+  if (cleanUrl.endsWith(".png")) return "image/png";
+  if (cleanUrl.endsWith(".webp")) return "image/webp";
+  return "image/jpeg";
 };
 
 const ROUTE_LABELS: Record<string, string> = {
@@ -47,9 +69,16 @@ export const SEOHead = ({
   keywords,
   canonical,
   ogImage = `${SITE_ORIGIN}/hero-home.jpg`,
+  ogImageAlt,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogImageType,
   ogType = "website",
+  articleMeta,
   noindex = false,
 }: SEOProps) => {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     // 1. Update Document Title cleanly without duplicating brand/city suffixes
     const fullTitle = title
@@ -59,10 +88,10 @@ export const SEOHead = ({
       : DEFAULT_TITLE;
     document.title = fullTitle;
 
-    // Helper to update meta element
+    // Helper to update or create a meta element
     const updateMetaTag = (
       selector: string,
-      attrName: string,
+      attrName: "name" | "property",
       attrVal: string,
       contentVal: string
     ) => {
@@ -95,7 +124,6 @@ export const SEOHead = ({
     updateMetaTag('meta[name="keywords"]', "name", "keywords", pageKeywords);
 
     // 4. Canonical Tag (normalize without trailing slash except root)
-    const pathname = window.location.pathname;
     const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
     const pageCanonical = canonical || `${SITE_ORIGIN}${cleanPath}`;
     let canonicalLink = document.querySelector('link[rel="canonical"]');
@@ -106,21 +134,66 @@ export const SEOHead = ({
     }
     canonicalLink.setAttribute("href", pageCanonical);
 
-    // 5. OpenGraph & Twitter Tags (ensure absolute image URL)
+    // 5. Full Open Graph & Twitter Tags
     const absoluteOgImage = toAbsoluteUrl(ogImage);
+    const resolvedImageAlt = ogImageAlt || fullTitle;
+    const resolvedImageType = ogImageType || inferImageMimeType(absoluteOgImage);
+
+    updateMetaTag('meta[property="og:type"]', "property", "og:type", ogType);
+    updateMetaTag('meta[property="og:site_name"]', "property", "og:site_name", SITE_NAME);
+    updateMetaTag('meta[property="og:locale"]', "property", "og:locale", "en_IN");
     updateMetaTag('meta[property="og:title"]', "property", "og:title", fullTitle);
     updateMetaTag('meta[property="og:description"]', "property", "og:description", pageDescription);
     updateMetaTag('meta[property="og:url"]', "property", "og:url", pageCanonical);
     updateMetaTag('meta[property="og:image"]', "property", "og:image", absoluteOgImage);
-    updateMetaTag('meta[property="og:type"]', "property", "og:type", ogType);
+    updateMetaTag('meta[property="og:image:secure_url"]', "property", "og:image:secure_url", absoluteOgImage);
+    updateMetaTag('meta[property="og:image:type"]', "property", "og:image:type", resolvedImageType);
+    updateMetaTag('meta[property="og:image:width"]', "property", "og:image:width", String(ogImageWidth));
+    updateMetaTag('meta[property="og:image:height"]', "property", "og:image:height", String(ogImageHeight));
+    updateMetaTag('meta[property="og:image:alt"]', "property", "og:image:alt", resolvedImageAlt);
 
+    updateMetaTag('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     updateMetaTag('meta[name="twitter:title"]', "name", "twitter:title", fullTitle);
     updateMetaTag('meta[name="twitter:description"]', "name", "twitter:description", pageDescription);
     updateMetaTag('meta[name="twitter:url"]', "name", "twitter:url", pageCanonical);
     updateMetaTag('meta[name="twitter:image"]', "name", "twitter:image", absoluteOgImage);
+    updateMetaTag('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", resolvedImageAlt);
 
-    // 6. Dynamic BreadcrumbList JSON-LD per route
-    if (!noindex) {
+    // 6. Clean up previous article:* tags, then inject when ogType === "article"
+    document.querySelectorAll('meta[property^="article:"]').forEach((el) => el.remove());
+
+    if (ogType === "article" && articleMeta) {
+      const addArticleMeta = (property: string, content: string) => {
+        const meta = document.createElement("meta");
+        meta.setAttribute("property", property);
+        meta.setAttribute("content", content);
+        document.head.appendChild(meta);
+      };
+
+      if (articleMeta.publishedTime) {
+        addArticleMeta("article:published_time", articleMeta.publishedTime);
+      }
+      if (articleMeta.modifiedTime) {
+        addArticleMeta("article:modified_time", articleMeta.modifiedTime);
+      }
+      if (articleMeta.author) {
+        addArticleMeta("article:author", articleMeta.author);
+      }
+      if (articleMeta.section) {
+        addArticleMeta("article:section", articleMeta.section);
+      }
+      if (articleMeta.tags?.length) {
+        for (const tag of articleMeta.tags) {
+          addArticleMeta("article:tag", tag);
+        }
+      }
+    }
+
+    // 7. Dynamic BreadcrumbList JSON-LD per route (remove on noindex)
+    const existingBreadcrumb = document.getElementById("seo-breadcrumbs");
+    if (noindex) {
+      existingBreadcrumb?.remove();
+    } else {
       const segments = cleanPath.split("/").filter(Boolean);
       const itemListElement = [
         {
@@ -146,7 +219,7 @@ export const SEOHead = ({
         }),
       ];
 
-      let breadcrumbScript = document.getElementById("seo-breadcrumbs") as HTMLScriptElement | null;
+      let breadcrumbScript = existingBreadcrumb as HTMLScriptElement | null;
       if (!breadcrumbScript) {
         breadcrumbScript = document.createElement("script");
         breadcrumbScript.id = "seo-breadcrumbs";
@@ -159,7 +232,21 @@ export const SEOHead = ({
         itemListElement,
       });
     }
-  }, [title, description, keywords, canonical, ogImage, ogType, noindex]);
+  }, [
+    pathname,
+    title,
+    description,
+    keywords,
+    canonical,
+    ogImage,
+    ogImageAlt,
+    ogImageWidth,
+    ogImageHeight,
+    ogImageType,
+    ogType,
+    articleMeta,
+    noindex,
+  ]);
 
   return null;
 };

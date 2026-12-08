@@ -14,6 +14,7 @@ import logo from "@/assets/ascend-logo.png";
 import { services } from "@/data/services";
 
 const GMB_PROFILE_URL = "https://share.google/Zqh3tjosK3vrkssVc";
+const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/sXFTutoU4aWrEfkE8";
 
 const quickLinks = [
   { name: "Home", path: "/" },
@@ -54,7 +55,7 @@ export const Footer = () => {
               loading="lazy"
               decoding="async"
             />
-            <p className="text-background/70 text-sm leading-relaxed mb-4 sm:mb-5">
+            <p className="text-background/80 text-sm leading-relaxed mb-4 sm:mb-5">
               ASCEND is the Best Rehabilitation Centre in Kolkata, offering
               world-class recovery programmes and VIP treatment with compassion
               and expertise. Our mission is to empower individuals to overcome
@@ -65,7 +66,7 @@ export const Footer = () => {
                 href="https://www.facebook.com/indiascend"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/80 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                 aria-label="Facebook"
               >
                 <Facebook className="w-4 h-4" />
@@ -74,7 +75,7 @@ export const Footer = () => {
                 href="https://www.instagram.com/indiaascend"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/80 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -83,7 +84,7 @@ export const Footer = () => {
                 href="https://www.youtube.com/@AscendIndiaFF3"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/80 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                 aria-label="YouTube"
               >
                 <Youtube className="w-4 h-4" />
@@ -92,7 +93,7 @@ export const Footer = () => {
                 href={GMB_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/60 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/80 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                 aria-label="Google Business Profile"
                 title="View ASCEND on Google Business Profile"
               >
@@ -174,14 +175,14 @@ export const Footer = () => {
                 </svg>
               </span>
               <div className="min-w-0 text-left">
-                <span className="block text-xs font-semibold text-background group-hover:text-primary transition-colors truncate">
+                <span className="block text-xs font-semibold text-background group-hover:text-teal-300 transition-colors truncate">
                   Google Business Profile
                 </span>
-                <span className="block text-[11px] text-background/60 truncate">
+                <span className="block text-[11px] text-background/80 truncate">
                   Reviews, Photos &amp; Directions
                 </span>
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-background/50 group-hover:text-primary transition-colors flex-shrink-0" />
+              <ExternalLink className="w-3.5 h-3.5 text-background/75 group-hover:text-teal-300 transition-colors flex-shrink-0" />
             </a>
           </div>
 
@@ -193,49 +194,49 @@ export const Footer = () => {
             <address className="not-italic">
               <ul className="space-y-3 sm:space-y-4">
                 <li className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-teal-300 mt-0.5 flex-shrink-0" />
                   <a
-                    href={GMB_PROFILE_URL}
+                    href={GOOGLE_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-background/70 hover:text-background text-sm transition-colors group"
-                    aria-label="Open ASCEND Salt Lake Kolkata location on Google Business Profile"
+                    className="text-background/80 hover:text-background text-sm transition-colors group"
+                    aria-label="Open ASCEND Salt Lake Kolkata location on Google Maps"
                   >
                     <span>
                       FF3, FF Block, Sector 3, Salt Lake,
                       <br />
                       Near Water Tank No. 12, Kolkata – 700 106
                     </span>
-                    <span className="mt-1 inline-flex items-center gap-1 text-xs text-primary group-hover:underline">
+                    <span className="mt-1.5 flex items-center gap-1 text-xs text-teal-300 group-hover:underline">
                       View on Google Maps
                       <ExternalLink className="w-3 h-3" />
                     </span>
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0" />
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-teal-300 flex-shrink-0" />
                   <a
                     href="tel:+919331868412"
-                    className="text-background/70 hover:text-background text-sm transition-colors"
+                    className="text-background/80 hover:text-background text-sm transition-colors"
                   >
                     +91 93318 68412
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0" />
+                  <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-teal-300 flex-shrink-0" />
                   <a
                     href="mailto:help@ascendindia.org.in"
-                    className="text-background/70 hover:text-background text-sm transition-colors break-all"
+                    className="text-background/80 hover:text-background text-sm transition-colors break-all"
                   >
                     help@ascendindia.org.in
                   </a>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
-                  <div className="text-background/70 text-sm">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-teal-300 mt-0.5 flex-shrink-0" />
+                  <div className="text-background/80 text-sm">
                     <p>Mon – Fri: 8:30 AM – 5:00 PM</p>
                     <p>Sat – Sun: Closed</p>
-                    <p className="text-primary mt-1">24/7 Emergency Services</p>
+                    <p className="text-teal-300 font-medium mt-1">24/7 Emergency Services</p>
                   </div>
                 </li>
               </ul>
@@ -243,32 +244,28 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Divider — padded on right for desktop floating call/WhatsApp buttons */}
-        <div className="border-t border-background/10 mt-8 sm:mt-12 pt-6 sm:pt-8 md:pr-20 lg:pr-24">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
-            <p className="text-background/50 text-xs sm:text-sm text-center md:text-left">
-              © {new Date().getFullYear()} ASCEND – Premium Rehabilitation
-              Centre. || Developed &amp; Maintained by{" "}
-              <a
-                href="https://teamdeoskolkata.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                <span className="text-accent font-semibold">
-                  Digital Exposure Online Services
-                </span>
-              </a>
-            </p>
-            <div className="flex flex-col items-center md:items-end gap-1 text-xs sm:text-sm text-background/50 text-center md:text-right">
-              <Link
-                to="/services/rehabilitation"
-                className="hover:text-background/80 transition-colors"
-              >
-                Best Premium Rehabilitation &amp; De-Addiction Centre in Salt Lake, Kolkata
-              </Link>
-            </div>
-          </div>
+        {/* Divider — symmetrically padded on desktop for floating call/WhatsApp buttons */}
+        <div className="border-t border-background/10 mt-8 sm:mt-12 pt-6 sm:pt-8 md:px-16 lg:px-20">
+          <p className="text-background/75 text-xs sm:text-sm text-center leading-relaxed">
+            © {new Date().getFullYear()} ASCEND –{" "}
+            <Link
+              to="/services/rehabilitation"
+              className="hover:text-background hover:underline transition-colors"
+            >
+              Best Premium Rehabilitation &amp; De-Addiction Centre in Kolkata
+            </Link>
+            . || Developed &amp; Maintained by{" "}
+            <a
+              href="https://teamdeoskolkata.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
+              <span className="text-accent font-semibold">
+                Digital Exposure Online Services
+              </span>
+            </a>
+          </p>
         </div>
       </div>
     </footer>

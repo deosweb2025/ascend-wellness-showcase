@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
@@ -12,7 +12,7 @@ export const ServicesOverview = React.memo(() => {
     <section ref={ref} className="section-padding bg-secondary/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
@@ -37,14 +37,14 @@ export const ServicesOverview = React.memo(() => {
             </Link>{" "}
             to medically supervised detoxification and 24/7 psychiatric support.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <motion.div
+              <m.div
                 key={service.id}
                 initial={{ opacity: 0, y: 40 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -86,13 +86,13 @@ export const ServicesOverview = React.memo(() => {
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
 
         {/* CTA */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
@@ -105,7 +105,7 @@ export const ServicesOverview = React.memo(() => {
             View All Services
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

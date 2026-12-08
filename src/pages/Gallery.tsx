@@ -1,17 +1,15 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { X, ChevronLeft, ChevronRight, Maximize2, Download, Heart } from "lucide-react";
 import heroImage from "@/assets/hero-gallery.jpg";
 
 // Interior Gallery Images
-import singleBed from "@/assets/gallery/single-bed.png";
-import doubleBed from "@/assets/gallery/double-bed2.png";
-import doubleBed2 from "@/assets/gallery/double-bed.png";
+import singleBed from "@/assets/gallery/single-bed.webp";
+import doubleBed from "@/assets/gallery/double-bed2.webp";
+import doubleBed2 from "@/assets/gallery/double-bed.webp";
 import fiveSharing from "@/assets/gallery/fivesharing.jpg";
-import fiveSharing2 from "@/assets/gallery/fivesharing2.png";
-import dormitory from "@/assets/gallery/dormitory.png";
-import dormitory2 from "@/assets/gallery/dormitory2.png";
+import fiveSharing2 from "@/assets/gallery/fivesharing2.webp";
 import dining from "@/assets/gallery/dining.jpg";
 import classroom from "@/assets/gallery/classroom.jpg";
 import kitchen from "@/assets/gallery/kitchen.jpg";
@@ -26,7 +24,6 @@ import dinner2 from "@/assets/gallery/dinner2.jpg";
 import dinner3 from "@/assets/gallery/dinner3.jpg";
 
 // Doctor Consultation Images
-import doc1 from "@/assets/AddPhotos/Doctor Consultation1.jpg";
 import doc2 from "@/assets/AddPhotos/Doctor Consultation2.jpg";
 import doc3 from "@/assets/AddPhotos/Doctor Consultation3.jpg";
 import doc4 from "@/assets/AddPhotos/Doctor Consultation4.jpg";
@@ -37,10 +34,8 @@ import doc8 from "@/assets/AddPhotos/Doctor Consultation8.jpg";
 import doc9 from "@/assets/AddPhotos/Doctor Consultation9.jpg";
 import doc10 from "@/assets/AddPhotos/Doctor Consultation10.jpg";
 
-// New Categorized Images
+// Categorized Images
 import acc1 from "@/assets/AddPhotos/Accommodation1.jpg";
-import acc2 from "@/assets/AddPhotos/Accommodation2.jpg";
-import acc3 from "@/assets/AddPhotos/Accommodation3.jpg";
 import ca1 from "@/assets/AddPhotos/CommonArea1.jpg";
 import ca2 from "@/assets/AddPhotos/CommonArea2.jpg";
 import ca3 from "@/assets/AddPhotos/CommonArea3.jpg";
@@ -54,60 +49,56 @@ type GalleryImage = {
   title: string;
   category: string;
   description?: string;
-  featured?: boolean;
 };
 
 type Tab = "doctor" | "interior" | "accommodation" | "common" | "food";
 
 const interiorImages: GalleryImage[] = [
-  { 
-    src: singleBed, 
-    title: "Single Bed Room", 
+  {
+    src: singleBed,
+    title: "Single Bed Room",
     category: "Accommodation",
     description: "Private single rooms designed for personal healing journey",
-    featured: true
   },
-  { 
-    src: doubleBed, 
-    title: "Double Bed Room", 
+  {
+    src: doubleBed,
+    title: "Double Bed Room",
     category: "Accommodation",
-    description: "Comfortable double occupancy rooms with premium amenities"
+    description: "Comfortable double occupancy rooms with premium amenities",
   },
-  { 
-    src: doubleBed2, 
-    title: "Double Bed Room (Alternative)", 
-    category: "Accommodation"
-  },
-  { 
-    src: fiveSharing, 
-    title: "Five Sharing Room", 
+  {
+    src: doubleBed2,
+    title: "Double Bed Room (Alternative)",
     category: "Accommodation",
-    description: "Group accommodation fostering community healing"
   },
-  { 
-    src: fiveSharing2, 
-    title: "Five Sharing Room", 
+  {
+    src: fiveSharing,
+    title: "Five Sharing Room",
     category: "Accommodation",
-    featured: true
+    description: "Group accommodation fostering community healing",
   },
-  { 
-    src: dining, 
-    title: "Dining Area", 
+  {
+    src: fiveSharing2,
+    title: "Five Sharing Room",
+    category: "Accommodation",
+  },
+  {
+    src: dining,
+    title: "Dining Area",
     category: "Common Areas",
     description: "Spacious dining hall serving nutritious meals",
-    featured: true
   },
-  { 
-    src: classroom, 
-    title: "Therapy Room", 
+  {
+    src: classroom,
+    title: "Therapy Room",
     category: "Common Areas",
-    description: "Dedicated spaces for individual and group therapy sessions"
+    description: "Dedicated spaces for individual and group therapy sessions",
   },
-  { 
-    src: kitchen, 
-    title: "Kitchen Facilities", 
+  {
+    src: kitchen,
+    title: "Kitchen Facilities",
     category: "Common Areas",
-    description: "Professional kitchen preparing healthy, balanced meals"
+    description: "Professional kitchen preparing healthy, balanced meals",
   },
   { src: acc1, title: "Premium Room", category: "Accommodation", description: "Modern and comfortable living spaces" },
   { src: ca1, title: "Lounge Area", category: "Common Areas", description: "Relaxing areas for informal gatherings" },
@@ -119,45 +110,43 @@ const interiorImages: GalleryImage[] = [
 ];
 
 const foodImages: GalleryImage[] = [
-  { 
-    src: breakfast, 
-    title: "Nutritious Breakfast", 
+  {
+    src: breakfast,
+    title: "Nutritious Breakfast",
     category: "Food",
     description: "Balanced morning meals to start the day right",
-    featured: true
   },
-  { 
-    src: breakfast2, 
-    title: "Alternative Breakfast", 
-    category: "Food"
+  {
+    src: breakfast2,
+    title: "Alternative Breakfast",
+    category: "Food",
   },
-  { 
-    src: lunch, 
-    title: "Balanced Lunch", 
+  {
+    src: lunch,
+    title: "Balanced Lunch",
     category: "Food",
     description: "Wholesome midday meals designed by nutritionists",
-    featured: true
   },
-  { 
-    src: salad, 
-    title: "Fresh Salad Bar", 
+  {
+    src: salad,
+    title: "Fresh Salad Bar",
     category: "Food",
-    description: "Daily fresh salads with organic ingredients"
+    description: "Daily fresh salads with organic ingredients",
   },
-  { 
-    src: dinner1, 
-    title: "Traditional Dinner", 
-    category: "Food"
+  {
+    src: dinner1,
+    title: "Traditional Dinner",
+    category: "Food",
   },
-  { 
-    src: dinner2, 
-    title: "Evening Meal", 
-    category: "Food"
+  {
+    src: dinner2,
+    title: "Evening Meal",
+    category: "Food",
   },
-  { 
-    src: dinner3, 
-    title: "Evening Meal", 
-    category: "Food"
+  {
+    src: dinner3,
+    title: "Evening Meal",
+    category: "Food",
   },
   { src: lunchNew, title: "Nutritious Lunch", category: "Food", description: "Healthy and balanced midday meals" },
 ];
@@ -168,7 +157,7 @@ const doctorImages: GalleryImage[] = [
   { src: doc4, title: "Medical Assessment", category: "Doctor Consultation" },
   { src: doc5, title: "Therapeutic Guidance", category: "Doctor Consultation" },
   { src: doc6, title: "Doctor Follow-up", category: "Doctor Consultation" },
-  { src: doc7, title: "Specialist Consultation", category: "Doctor Consultation", featured: true },
+  { src: doc7, title: "Specialist Consultation", category: "Doctor Consultation" },
   { src: doc8, title: "Mental Health Check-in", category: "Doctor Consultation" },
   { src: doc9, title: "Care Strategy Meeting", category: "Doctor Consultation" },
   { src: doc10, title: "Patient Assessment", category: "Doctor Consultation" },
@@ -232,36 +221,37 @@ const Gallery = () => {
     []
   );
 
-  const featuredImages = allImages.filter((img) => img.featured);
-
   const scrollToCategory = (categoryId: Tab) => {
     setActiveTab(categoryId);
     const element = document.getElementById(`category-${categoryId}`);
     if (element) {
       const yOffset = -120;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
+  // Use IntersectionObserver instead of scroll-listener offsetTop reads (avoids layout thrashing)
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
-      for (const section of categorySections) {
-        const element = document.getElementById(`category-${section.id}`);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveTab(section.id);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id.replace("category-", "") as Tab;
+            setActiveTab(id);
             break;
           }
         }
-      }
-    };
+      },
+      { rootMargin: "-160px 0px -60% 0px", threshold: 0.05 }
+    );
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    for (const section of categorySections) {
+      const el = document.getElementById(`category-${section.id}`);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
   }, [categorySections]);
 
   const handleImageClick = (image: GalleryImage) => {
@@ -277,13 +267,10 @@ const Gallery = () => {
       if (!selectedImage) return;
 
       const currentIndex = allImages.findIndex((img) => img.src === selectedImage.src);
-      let newIndex: number;
-
-      if (direction === "next") {
-        newIndex = (currentIndex + 1) % allImages.length;
-      } else {
-        newIndex = (currentIndex - 1 + allImages.length) % allImages.length;
-      }
+      const newIndex =
+        direction === "next"
+          ? (currentIndex + 1) % allImages.length
+          : (currentIndex - 1 + allImages.length) % allImages.length;
 
       setSelectedImage(allImages[newIndex]);
       setLightboxIndex(newIndex);
@@ -336,24 +323,29 @@ const Gallery = () => {
       seoProps={{
         title: "Gallery – Premium Rehab Centre Facilities in Kolkata",
         description:
-          "Explore the photo gallery of ASCEND, a premium rehabilitation centre in Salt Lake, Kolkata. View consultation rooms, private & shared accommodation, common areas, and meals.",
+          "Explore the photo gallery of ASCEND, a premium rehabilitation centre in Kolkata. View consultation rooms, private & shared accommodation, common areas, and meals.",
         keywords:
           "premium rehab centre in kolkata, premium rehabilitation centre in kolkata, best rehabilitation centre in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/gallery",
+        ogImage: heroImage,
+        ogImageAlt: "ASCEND Premium Rehabilitation Centre Facilities Photo Gallery Kolkata",
+        ogImageWidth: 1920,
+        ogImageHeight: 935,
+        ogType: "website",
       }}
     >
       {/* Enhanced Hero Section with Parallax */}
       <section className="relative min-h-[50vh] sm:min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 parallax-bg">
-          <motion.img
+          <m.img
             src={heroImage}
             alt="ASCEND Premium Rehabilitation Centre Facilities Kolkata Photo Gallery"
             width="1920"
-            height="1080"
+            height="935"
             className="w-full h-full object-cover"
-            initial={{ scale: 1.1 }}
+            initial={{ scale: 1.06 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
@@ -361,7 +353,7 @@ const Gallery = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/50 to-foreground/70" />
         </div>
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
@@ -372,29 +364,19 @@ const Gallery = () => {
               Our Gallery
             </h1>
           </div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-primary-foreground/90 text-base sm:text-xl md:text-2xl max-w-3xl mx-auto mb-6 sm:mb-8 leading-relaxed px-2"
-          >
+          <p className="text-primary-foreground/90 text-base sm:text-xl md:text-2xl max-w-3xl mx-auto mb-6 sm:mb-8 leading-relaxed px-2">
             Experience our world-class facilities and healing environment through our visual journey
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="inline-flex gap-2 sm:gap-3 bg-foreground/10 backdrop-blur-sm rounded-full px-4 sm:px-6 py-2 sm:py-3"
-          >
+          </p>
+          <div className="inline-flex gap-2 sm:gap-3 bg-foreground/20 backdrop-blur-sm rounded-full px-4 sm:px-6 py-2 sm:py-3">
             <span className="text-primary-foreground font-medium text-sm sm:text-base">
               {allImages.length} Photos
             </span>
             <span className="text-primary-foreground/70">•</span>
-            <span className="text-primary-foreground/80 text-sm sm:text-base">
+            <span className="text-primary-foreground/90 text-sm sm:text-base">
               Updated regularly
             </span>
-          </motion.div>
-        </motion.div>
+          </div>
+        </m.div>
       </section>
 
       {/* Sticky Category Nav Buttons Bar */}
@@ -403,8 +385,9 @@ const Gallery = () => {
           <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
             {categories.map((category) => (
               <button
+                type="button"
                 key={category.id}
-                onClick={() => scrollToCategory(category.id as Tab)}
+                onClick={() => scrollToCategory(category.id)}
                 className={`px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 ${
                   activeTab === category.id
                     ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-105"
@@ -418,7 +401,7 @@ const Gallery = () => {
         </div>
       </div>
 
-      {/* Gallery Sections - All Images Displayed */}
+      {/* Gallery Sections */}
       <section className="section-padding bg-background pt-8 sm:pt-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
           {categorySections.map((section) => (
@@ -438,21 +421,10 @@ const Gallery = () => {
                 </div>
               </div>
 
-              {/* Standard Row-by-Row 3-Column Grid Layout */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {section.images.map((image, index) => (
-                  <motion.div
+                  <div
                     key={`${image.src}-${section.id}-${index}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3) }}
-                    viewport={{ once: true }}
                     className="w-full"
                   >
                     <div
@@ -460,18 +432,19 @@ const Gallery = () => {
                       onClick={() => handleImageClick(image)}
                     >
                       <div className="relative aspect-[4/3] overflow-hidden">
-                        <motion.img
+                        <img
                           src={image.src}
                           alt={image.title}
-                          className="w-full h-full object-cover"
-                          whileHover={{ scale: 1.05 }}
-                          transition={{ duration: 0.3 }}
+                          width="800"
+                          height="600"
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                           loading="lazy"
                           decoding="async"
                         />
 
                         {/* Favorite Button */}
                         <button
+                          type="button"
                           onClick={(e) => toggleFavorite(image.src, e)}
                           className="absolute top-4 right-4 w-10 h-10 bg-foreground/20 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-foreground/30 z-10"
                           aria-label="Add to favorites"
@@ -491,7 +464,7 @@ const Gallery = () => {
                             <h3 className="font-display text-xl text-primary-foreground font-medium mb-2">
                               {image.title}
                             </h3>
-                            <p className="text-primary-foreground/80 text-sm mb-3">
+                            <p className="text-primary-foreground/85 text-sm mb-3">
                               {image.category}
                             </p>
                             {image.description && (
@@ -503,9 +476,9 @@ const Gallery = () => {
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
-              </motion.div>
+              </div>
             </div>
           ))}
         </div>
@@ -514,7 +487,7 @@ const Gallery = () => {
       {/* Enhanced Lightbox */}
       <AnimatePresence mode="wait">
         {selectedImage && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -529,6 +502,7 @@ const Gallery = () => {
             <div className="absolute top-6 left-6 right-6 flex justify-between items-center z-10">
               <div className="flex items-center gap-4">
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedImage(null);
@@ -547,6 +521,7 @@ const Gallery = () => {
 
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={(e) => toggleFavorite(selectedImage.src, e)}
                   className="w-12 h-12 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110"
                   aria-label="Toggle favorite"
@@ -558,6 +533,7 @@ const Gallery = () => {
                   />
                 </button>
                 <button
+                  type="button"
                   onClick={(e) => downloadImage(selectedImage.src, selectedImage.title, e)}
                   className="w-12 h-12 bg-background/20 hover:bg-background/30 backdrop-blur-sm rounded-full flex items-center justify-center text-background transition-all hover:scale-110"
                   aria-label="Download image"
@@ -565,6 +541,7 @@ const Gallery = () => {
                   <Download className="w-6 h-6" />
                 </button>
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setIsFullscreen(true);
@@ -580,6 +557,7 @@ const Gallery = () => {
 
             {/* Navigation Arrows */}
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 navigateLightbox("prev");
@@ -591,6 +569,7 @@ const Gallery = () => {
             </button>
 
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 navigateLightbox("next");
@@ -602,7 +581,7 @@ const Gallery = () => {
             </button>
 
             {/* Main Image */}
-            <motion.div
+            <m.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -621,7 +600,7 @@ const Gallery = () => {
 
               {/* Image Info */}
               {isFullscreen && !isZoomed && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
@@ -635,7 +614,7 @@ const Gallery = () => {
                       <span className="px-3 py-1 bg-background/20 backdrop-blur-sm rounded-full text-background text-sm">
                         {selectedImage.category}
                       </span>
-                      <span className="text-background/70 text-sm">
+                      <span className="text-background/80 text-sm">
                         {allImages.length} photos in collection
                       </span>
                     </div>
@@ -645,10 +624,10 @@ const Gallery = () => {
                       </p>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 

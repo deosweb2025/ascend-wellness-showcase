@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   Users,
@@ -8,7 +8,7 @@ import {
   Calendar,
   Utensils,
 } from "lucide-react";
-import parallaxImage from "@/assets/parallax-cta.jpg";
+import parallaxImage from "@/assets/parallax-cta.webp";
 
 const features = [
   {
@@ -46,61 +46,62 @@ const features = [
 export const WhyAscend = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const shouldLoadBg = useInView(ref, { once: true, margin: "400px" });
 
   return (
     <section
       ref={ref}
-      className="relative py-24 md:py-32 lg:py-40 overflow-hidden"
+      className="relative py-24 md:py-32 lg:py-40 overflow-hidden bg-foreground"
     >
-      {/* Parallax Background */}
+      {/* Parallax Background (lazy-loaded near viewport) */}
       <div
         className="absolute inset-0 parallax-bg"
-        style={{ backgroundImage: `url(${parallaxImage})` }}
+        style={shouldLoadBg ? { backgroundImage: `url(${parallaxImage})` } : undefined}
       />
-      <div className="absolute inset-0 bg-foreground/80" />
+      <div className="absolute inset-0 bg-foreground/85" />
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 px-2"
         >
-          <span className="text-primary text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
+          <span className="text-teal-300 text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
             Our Difference
           </span>
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-background mt-2 sm:mt-3 mb-4 sm:mb-6">
             What Sets ASCEND Apart?
           </h2>
-          <p className="text-background/70 text-base sm:text-xs md:text-lg">
+          <p className="text-background/85 text-base sm:text-lg">
             We combine clinical excellence with compassionate care to create{" "}
-            <br />a truly transformative recovery experience.
+            <br className="hidden sm:inline" />a truly transformative recovery experience.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-5xl mx-auto">
           {features.map((feature, index) => (
-            <motion.div
+            <m.div
               key={feature.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="flex items-start gap-3 sm:gap-4 p-4 sm:p-6 bg-background/10 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-background/10 hover:bg-background/15 transition-colors duration-300"
+              className="flex items-start gap-3 sm:gap-4 p-4 sm:p-6 bg-background/10 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-background/15 hover:bg-background/15 transition-colors duration-300"
             >
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/20 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-teal-300/20 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-teal-300" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-display text-base sm:text-lg text-background mb-1">
                   {feature.title}
                 </h3>
-                <p className="text-background/60 text-xs sm:text-sm">
+                <p className="text-background/80 text-xs sm:text-sm">
                   {feature.description}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

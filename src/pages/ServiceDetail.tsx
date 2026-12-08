@@ -2,7 +2,7 @@ import { useParams, Navigate, Link } from "react-router-dom";
 import { services } from "@/data/services";
 import { PageLayout } from "@/components/layout";
 import { ServiceSidebar } from "@/components/layout/ServiceSidebar";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft, CheckCircle2, Phone } from "lucide-react";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { useEffect } from "react";
@@ -26,9 +26,14 @@ const ServiceDetail = () => {
     <PageLayout
       seoProps={{
         title: `${service.title} in Kolkata | ASCEND Rehab`,
-        description: `${service.description} ASCEND is a premium rehabilitation centre in Salt Lake, Kolkata offering ${service.title.toLowerCase()}, de-addiction, and detox recovery.`,
+        description: `${service.description} ASCEND is a premium rehabilitation centre in Kolkata offering ${service.title.toLowerCase()}, de-addiction, and detox recovery.`,
         keywords: `${service.title.toLowerCase()}, best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata`,
         canonical: `https://ascendindia.org.in/services/${service.id}`,
+        ogImage: service.image,
+        ogImageAlt: `${service.title} – ASCEND Rehabilitation Centre Kolkata`,
+        ogImageWidth: 1200,
+        ogImageHeight: 800,
+        ogType: "website",
       }}
     >
       <div className="pt-40 sm:pt-48 pb-16 sm:pb-24">
@@ -41,7 +46,7 @@ const ServiceDetail = () => {
 
             {/* Main Content */}
             <div className="lg:w-2/3">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
@@ -75,8 +80,10 @@ const ServiceDetail = () => {
                     <img
                       src={service.image}
                       alt={service.title}
+                      width="1200"
+                      height="675"
                       className="w-full h-auto aspect-[16/9] object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
@@ -93,7 +100,7 @@ const ServiceDetail = () => {
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4 mb-10">
                     {service.features.map((feature, idx) => (
-                      <motion.div
+                      <m.div
                         key={idx}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -104,7 +111,7 @@ const ServiceDetail = () => {
                         <span className="text-foreground/90 font-medium">
                           {feature}
                         </span>
-                      </motion.div>
+                      </m.div>
                     ))}
                   </div>
                 </div>
@@ -140,7 +147,7 @@ const ServiceDetail = () => {
                     </a>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </div>

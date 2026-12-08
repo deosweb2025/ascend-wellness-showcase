@@ -19,6 +19,12 @@ const Index = () => {
         keywords:
           "best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, premium rehab centre in kolkata, premium rehabilitation centre in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/",
+        ogImage: "https://ascendindia.org.in/hero-home.jpg",
+        ogImageAlt: "ASCEND – Best Rehabilitation & De-Addiction Centre in Kolkata",
+        ogImageWidth: 1920,
+        ogImageHeight: 1080,
+        ogImageType: "image/jpeg",
+        ogType: "website",
       }}
     >
       <HeroSection />

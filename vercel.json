@@ -10,7 +10,7 @@
       ]
     },
     {
-      "source": "/(hero-home\\.webp|hero-home\\.jpg|ascend-logo\\.png|favicon\\.ico)",
+      "source": "/(hero-home\\.webp|hero-home-mobile\\.webp|hero-home\\.jpg|ascend-logo\\.png|favicon\\.ico)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -35,6 +35,20 @@
   "rewrites": [
     { "source": "/llm.txt", "destination": "/llms.txt" },
     { "source": "/LLM.txt", "destination": "/llms.txt" },
+    { "source": "/services", "destination": "/og/services.html" },
+    { "source": "/about", "destination": "/og/about.html" },
+    { "source": "/gallery", "destination": "/og/gallery.html" },
+    { "source": "/articles", "destination": "/og/articles.html" },
+    { "source": "/faq", "destination": "/og/faq.html" },
+    { "source": "/contact", "destination": "/og/contact.html" },
+    { "source": "/services/rehabilitation", "destination": "/og/services-rehabilitation.html" },
+    { "source": "/services/opd", "destination": "/og/services-opd.html" },
+    { "source": "/services/daycare", "destination": "/og/services-daycare.html" },
+    { "source": "/services/family", "destination": "/og/services-family.html" },
+    { "source": "/services/education", "destination": "/og/services-education.html" },
+    { "source": "/articles/lost-found-journey-back-to-life", "destination": "/og/articles-lost-found.html" },
+    { "source": "/articles/finding-freedom-through-de-addiction", "destination": "/og/articles-finding-freedom.html" },
+    { "source": "/articles/role-of-peer-motivators", "destination": "/og/articles-peer-motivators.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

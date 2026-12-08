@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import {
   Accordion,
@@ -136,10 +136,15 @@ const FAQ = () => {
       seoProps={{
         title: "Rehab & Nesha Mukti Kendra FAQs | ASCEND Kolkata",
         description:
-          "Frequently asked questions about ASCEND, the best rehabilitation & de-addiction centre in Salt Lake, Kolkata: Nesha Mukti Kendra admissions, detox, costs, and 24/7 care.",
+          "Frequently asked questions about ASCEND, the best rehabilitation & de-addiction centre in Kolkata: Nesha Mukti Kendra admissions, detox, costs, and 24/7 care.",
         keywords:
           "best rehabilitation centre in kolkata, best rehab in kolkata, best de-addiction centre in kolkata, nesha mukti kendra in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/faq",
+        ogImage: "https://ascendindia.org.in/hero-home.jpg",
+        ogImageAlt: "Frequently Asked Questions – ASCEND Rehabilitation Centre Kolkata",
+        ogImageWidth: 1920,
+        ogImageHeight: 1080,
+        ogType: "website",
       }}
     >
       <script
@@ -150,7 +155,7 @@ const FAQ = () => {
       {/* Hero Section */}
       <section className="bg-secondary/50 pt-40 md:pt-48 pb-12 sm:pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -166,14 +171,14 @@ const FAQ = () => {
               Find answers to common questions about our programmes, facilities,
               and the recovery process.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* FAQ Section */}
       <section className="section-padding bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -209,10 +214,10 @@ const FAQ = () => {
                 </AccordionItem>
               ))}
             </Accordion>
-          </motion.div>
+          </m.div>
 
           {/* CTA */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
@@ -228,7 +233,7 @@ const FAQ = () => {
               Contact Us
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </PageLayout>

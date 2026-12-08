@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/ascend-logo.png";
 
@@ -34,6 +33,15 @@ export const Navbar = () => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen]);
+
   return (
     <>
       {/* HEADER */}
@@ -54,8 +62,6 @@ export const Navbar = () => {
                 width="192"
                 height="192"
                 className="h-20 sm:h-24 md:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                // @ts-expect-error: fetchpriority is not in React 18 types yet
-                fetchpriority="high"
                 loading="eager"
                 decoding="async"
               />
@@ -71,10 +77,10 @@ export const Navbar = () => {
                     isHomePage && !isScrolled
                       ? location.pathname === link.path
                         ? "text-white"
-                        : "text-white/80 hover:text-white"
+                        : "text-white/90 hover:text-white"
                       : location.pathname === link.path
                         ? "text-primary"
-                        : "text-foreground/80 hover:text-primary"
+                        : "text-foreground/85 hover:text-primary"
                   }`}
                 >
                   {link.name}
@@ -94,11 +100,14 @@ export const Navbar = () => {
 
             {/* MOBILE MENU BUTTON */}
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`lg:hidden p-2 ${
                 isHomePage && !isScrolled ? "text-white" : "text-foreground"
               }`}
               aria-label="Toggle mobile menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {isMobileMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -111,64 +120,48 @@ export const Navbar = () => {
       </header>
 
       {/* MOBILE MENU */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 lg:hidden"
-          >
-            {/* Overlay */}
-            <div
-              className="absolute inset-0 bg-black/30 backdrop-blur-sm"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="fixed inset-0 z-40 lg:hidden animate-in fade-in duration-200"
+        >
+          {/* Overlay */}
+          <div
+            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
 
-            {/* Sidebar */}
-            <div className="absolute right-0 top-0 bottom-0 w-72 sm:w-80 bg-background shadow-xl p-6 pt-24">
-              <nav className="flex flex-col gap-6">
-                {navLinks.map((link, index) => (
-                  <motion.div
-                    key={link.path}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Link
-                      to={link.path}
-                      className={`text-lg font-medium ${
-                        location.pathname === link.path
-                          ? "text-primary"
-                          : "text-foreground/80 hover:text-primary"
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  </motion.div>
-                ))}
-
-                {/* MOBILE CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="mt-6"
+          {/* Sidebar */}
+          <div className="absolute right-0 top-0 bottom-0 w-72 sm:w-80 bg-background shadow-xl p-6 pt-24 animate-in slide-in-from-right duration-300">
+            <nav className="flex flex-col gap-6" aria-label="Mobile navigation">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`text-lg font-medium transition-colors ${
+                    location.pathname === link.path
+                      ? "text-primary"
+                      : "text-foreground/85 hover:text-primary"
+                  }`}
                 >
-                  <Link
-                    to="/contact"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-center bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
-                  >
-                    Book Appointment
-                  </Link>
-                </motion.div>
-              </nav>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {link.name}
+                </Link>
+              ))}
+
+              {/* MOBILE CTA */}
+              <div className="mt-6">
+                <Link
+                  to="/contact"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-center bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
+                >
+                  Book Appointment
+                </Link>
+              </div>
+            </nav>
+          </div>
+        </div>
+      )}
     </>
   );
 };

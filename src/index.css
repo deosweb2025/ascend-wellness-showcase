@@ -20,8 +20,8 @@
     --popover: 40 30% 99%;
     --popover-foreground: 200 25% 18%;
 
-    /* Primary: Elegant teal-blue for trust and healing */
-    --primary: 178 35% 35%;
+    /* Primary: Elegant teal-blue for trust and healing (WCAG AA calibrated) */
+    --primary: 178 38% 30%;
     --primary-foreground: 40 30% 98%;
 
     /* Secondary: Warm sand/beige */
@@ -30,7 +30,7 @@
 
     /* Muted: Soft sage green tones */
     --muted: 80 15% 92%;
-    --muted-foreground: 200 15% 45%;
+    --muted-foreground: 200 18% 36%;
 
     /* Accent: Sage green for wellness */
     --accent: 120 18% 85%;
@@ -107,6 +107,7 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
   }
 
@@ -114,6 +115,7 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: "kern" 1, "liga" 1;
     overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     position: relative;
   }

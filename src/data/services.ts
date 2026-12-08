@@ -1,7 +1,6 @@
 import {
   Brain,
   Home,
-  Building,
   Sun,
   Users,
   GraduationCap,

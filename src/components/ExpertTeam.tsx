@@ -18,7 +18,15 @@ const TeamMember = ({ name, role, photo }: { name: string; role: string; photo?:
   <div className="flex flex-col overflow-hidden bg-secondary/20 rounded-2xl border border-secondary/50 shadow-sm transition-transform hover:-translate-y-1 h-full">
     <div className="w-full bg-primary/10 flex items-center justify-center">
       {photo ? (
-        <img src={photo} alt={name} className="w-full h-auto block" loading="lazy" decoding="async" />
+        <img
+          src={photo}
+          alt={name}
+          width="238"
+          height="268"
+          className="w-full h-auto block"
+          loading="lazy"
+          decoding="async"
+        />
       ) : (
         <div className="w-full aspect-[3/4] flex items-center justify-center">
           <User className="w-16 h-16 text-primary/40" />
@@ -54,9 +62,9 @@ export const ExpertTeam = ({ showMotivators = true }: { showMotivators?: boolean
       <div>
         <h3 className="text-lg font-semibold text-primary mb-4 border-b border-primary/20 pb-2">Psychologists</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          <TeamMember name="Ms. Pallavi Majumder" role="M.Phil in Clinical Psychologist" photo={msPallavi} />
-          <TeamMember name="Ms. Sucheta Chowdhury" role="M.Phil in Clinical Psychologist" photo={msSucheta} />
-          <TeamMember name="Ms. Bipasa Mondal" role="M.Phil in Clinical Psychologist" photo={msBipasa} />
+          <TeamMember name="Ms. Pallavi Majumder" role="M.Phil in Clinical Psychology" photo={msPallavi} />
+          <TeamMember name="Ms. Sucheta Chowdhury" role="M.Phil in Clinical Psychology" photo={msSucheta} />
+          <TeamMember name="Ms. Bipasa Mondal" role="M.Phil in Clinical Psychology" photo={msBipasa} />
         </div>
       </div>
 

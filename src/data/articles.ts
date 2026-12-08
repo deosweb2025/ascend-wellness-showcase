@@ -1,5 +1,5 @@
 // src/data/articles.ts
-import lostFoundImg from "@/assets/articles/lost_and_found_article.png";
+import lostFoundImg from "@/assets/articles/lost_and_found_article.jpg";
 import freedomImg from "@/assets/articles/holistic_wellness_article.jpeg";
 import peerMotivatorsImg from "@/assets/articles/family_support_article.jpeg";
 

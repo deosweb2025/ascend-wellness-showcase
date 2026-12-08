@@ -1,10 +1,10 @@
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { PageLayout } from "@/components/layout";
 import { Link } from "react-router-dom";
 import { ArrowRight, Heart, Shield, Users, Target } from "lucide-react";
 import heroImage from "@/assets/hero-about.jpg";
-import aboutPreview from "@/assets/about-preview.jpg";
+import aboutPreview from "@/assets/about-preview.webp";
 import parvezImg from "@/assets/Parvez Ahemd1.jpeg";
 import pushpalImg from "@/assets/Pushpal Biswas2.jpeg";
 import subhaImg from "@/assets/Subha Ghosh3.jpeg";
@@ -51,10 +51,15 @@ const About = () => {
       seoProps={{
         title: "About ASCEND – Best Rehabilitation Centre in Kolkata",
         description:
-          "Learn about ASCEND, the licensed premium rehabilitation centre and best rehab in Salt Lake, Kolkata for alcohol de-addiction, Nesha Mukti Kendra care, and psychiatric recovery.",
+          "Learn about ASCEND, the licensed premium rehabilitation centre and best rehab in Kolkata for alcohol de-addiction, Nesha Mukti Kendra care, and psychiatric recovery.",
         keywords:
           "best rehabilitation centre in kolkata, best rehab in kolkata, premium rehabilitation centre in kolkata, premium rehab centre in kolkata, rehab center in kolkata",
         canonical: "https://ascendindia.org.in/about",
+        ogImage: heroImage,
+        ogImageAlt: "About ASCEND – Best Rehabilitation Centre in Kolkata",
+        ogImageWidth: 1440,
+        ogImageHeight: 810,
+        ogType: "website",
       }}
     >
       {/* Hero Section */}
@@ -74,7 +79,7 @@ const About = () => {
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -92,14 +97,14 @@ const About = () => {
               </Link>
               , we redefine recovery with compassion, clinical expertise, and a commitment to your wellbeing.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* Founders Section */}
       <section className="section-padding bg-secondary/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -112,7 +117,7 @@ const About = () => {
             <p className="text-muted-foreground text-base sm:text-lg px-2">
               The dedicated individuals leading our mission of compassionate care and recovery.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
             {[
@@ -138,7 +143,7 @@ const About = () => {
                 image: subhaImg,
               }
             ].map((founder, index) => (
-              <motion.div
+              <m.div
                 key={founder.name}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -150,6 +155,8 @@ const About = () => {
                   <img
                     src={founder.image}
                     alt={founder.name}
+                    width="244"
+                    height="244"
                     className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                     decoding="async"
@@ -169,7 +176,7 @@ const About = () => {
                     {founder.details}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -179,7 +186,7 @@ const About = () => {
       <section ref={storyRef} className="section-padding bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -50 }}
               animate={storyInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
@@ -188,14 +195,16 @@ const About = () => {
                 <img
                   src={aboutPreview}
                   alt="Compassionate care at ASCEND"
+                  width="1000"
+                  height="666"
                   className="w-full h-auto object-cover aspect-[4/3]"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: 50 }}
               animate={storyInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -237,7 +246,7 @@ const About = () => {
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -246,7 +255,7 @@ const About = () => {
       <section className="section-padding bg-secondary/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -259,9 +268,9 @@ const About = () => {
               <p className="text-muted-foreground text-base sm:text-lg px-2">
                 A globally proven framework for lasting recovery
               </p>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -291,7 +300,7 @@ const About = () => {
                   the chains of addiction.
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -299,7 +308,7 @@ const About = () => {
       {/* Values Section */}
       <section ref={valuesRef} className="section-padding bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={valuesInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
@@ -311,11 +320,11 @@ const About = () => {
             <p className="text-muted-foreground text-base sm:text-lg px-2">
               The principles that guide everything we do at ASCEND
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
             {values.map((value, index) => (
-              <motion.div
+              <m.div
                 key={value.title}
                 initial={{ opacity: 0, y: 30 }}
                 animate={valuesInView ? { opacity: 1, y: 0 } : {}}
@@ -329,7 +338,7 @@ const About = () => {
                   {value.title}
                 </h3>
                 <p className="text-muted-foreground text-xs sm:text-sm">{value.description}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

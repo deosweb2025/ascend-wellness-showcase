@@ -1,4 +1,4 @@
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { m, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Quote, ExternalLink } from "lucide-react";
 
@@ -36,7 +36,9 @@ export const TestimonialsSection = () => {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      if (!document.hidden) {
+        setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      }
     }, 6000);
     return () => clearInterval(timer);
   }, []);
@@ -52,7 +54,7 @@ export const TestimonialsSection = () => {
     <section ref={ref} className="section-padding bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
@@ -64,43 +66,46 @@ export const TestimonialsSection = () => {
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-foreground mt-2 sm:mt-3">
             Stories of <span className="gradient-text">Transformation</span>
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Testimonial Slider */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="max-w-4xl mx-auto"
         >
           <div className="relative">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.5 }}
-                className="testimonial-card text-center px-2 sm:px-4"
-              >
-                <Quote className="w-8 h-8 sm:w-12 sm:h-12 text-primary/30 mx-auto mb-4 sm:mb-6" />
-                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-foreground/80 font-display italic leading-relaxed mb-6 sm:mb-8">
-                  "{testimonials[currentIndex].quote}"
-                </p>
-                <div>
-                  <p className="font-display text-lg sm:text-xl text-foreground">
-                    {testimonials[currentIndex].name}
+            <div className="min-h-[270px] sm:min-h-[290px] flex items-center">
+              <AnimatePresence mode="wait">
+                <m.div
+                  key={currentIndex}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -50 }}
+                  transition={{ duration: 0.4 }}
+                  className="testimonial-card text-center px-4 sm:px-8 w-full"
+                >
+                  <Quote className="w-8 h-8 sm:w-12 sm:h-12 text-primary/30 mx-auto mb-4 sm:mb-6" aria-hidden="true" />
+                  <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-foreground/85 font-display italic leading-relaxed mb-6 sm:mb-8">
+                    "{testimonials[currentIndex].quote}"
                   </p>
-                  <p className="text-muted-foreground text-xs sm:text-sm">
-                    {testimonials[currentIndex].location}
-                  </p>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                  <div>
+                    <p className="font-display text-lg sm:text-xl text-foreground">
+                      {testimonials[currentIndex].name}
+                    </p>
+                    <p className="text-muted-foreground text-xs sm:text-sm">
+                      {testimonials[currentIndex].location}
+                    </p>
+                  </div>
+                </m.div>
+              </AnimatePresence>
+            </div>
 
             {/* Navigation */}
             <div className="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
               <button
+                type="button"
                 onClick={prev}
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
                 aria-label="Previous testimonial"
@@ -112,6 +117,7 @@ export const TestimonialsSection = () => {
               <div className="flex items-center gap-1.5 sm:gap-2">
                 {testimonials.map((_, index) => (
                   <button
+                    type="button"
                     key={index}
                     onClick={() => setCurrentIndex(index)}
                     className={`h-2 rounded-full transition-all duration-300 ${
@@ -125,6 +131,7 @@ export const TestimonialsSection = () => {
               </div>
 
               <button
+                type="button"
                 onClick={next}
                 className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
                 aria-label="Next testimonial"
@@ -145,7 +152,7 @@ export const TestimonialsSection = () => {
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
