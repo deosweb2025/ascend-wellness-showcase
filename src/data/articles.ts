@@ -5,8 +5,12 @@ import peerMotivatorsImg from "@/assets/articles/family_support_article.jpeg";
 import infrastructureImg from "@/assets/AddPhotos/CommonArea1.jpg";
 import westBengalRehabImg from "@/assets/AddPhotos/CommonArea3.jpg";
 import clinicalTeamImg from "@/assets/AddPhotos/Doctor Consultation7.jpg";
-import wfhSupportImg from "@/assets/AddPhotos/Accommodation3.jpg";
+import wfhSupportImg from "@/assets/articles/wfh_rehab_article.jpg";
 import programmeImg from "@/assets/AddPhotos/Doctor Consultation5.jpg";
+import bestRehabKolkataImg from "@/assets/articles/best_rehab_kolkata_article.jpg";
+import alcoholRehabImg from "@/assets/articles/alcohol_rehab_article.jpg";
+import nashaMuktiImg from "@/assets/articles/nasha_mukti_kendra_article.jpg";
+import deaddictionCentreImg from "@/assets/articles/deaddiction_centre_article.jpg";
 import authorArjun from "@/assets/authors/author-arjun.webp";
 import authorSourav from "@/assets/authors/author-sourav.webp";
 import authorRitwik from "@/assets/authors/author-ritwik.webp";
@@ -15,8 +19,13 @@ import authorSuman from "@/assets/authors/author-suman.webp";
 import authorSayam from "@/assets/authors/author-sayam.webp";
 import authorRahul from "@/assets/authors/author-rahul.webp";
 import authorRohan from "@/assets/authors/author-rohan.webp";
+import authorDebdeep from "@/assets/authors/author-debdeep.webp";
+import authorSubhajit from "@/assets/authors/author-subhajit.webp";
+import authorKaustav from "@/assets/authors/author-kaustav.webp";
+import authorPratik from "@/assets/authors/author-pratik.webp";
 
 export type ArticleCategory =
+  | "De-addiction & Rehab"
   | "Recovery Stories"
   | "Facility & Infrastructure"
   | "Clinical Team"
@@ -378,8 +387,8 @@ export const articles: Article[] = [
     author: "Ritwik Mukherjee",
     authorAvatar: authorRitwik,
     image: wfhSupportImg,
-    ogImageWidth: 1400,
-    ogImageHeight: 933,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
     featured: true,
   },
   {
@@ -427,6 +436,162 @@ export const articles: Article[] = [
     author: "Anirban Sengupta",
     authorAvatar: authorAnirban,
     image: programmeImg,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "9",
+    slug: "why-ascend-kolkata-best-rehabilitation-centre",
+    title: "Why ASCEND Is Kolkata's Best Rehabilitation Centre",
+    excerpt:
+      "Discover what sets ASCEND in Salt Lake apart as the best rehabilitation centre in Kolkata—combining government licensing, MD psychiatrists, 24/7 residential care, and 15+ years of proven recovery outcomes.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">What Makes a Rehabilitation Centre Truly the Best in Kolkata?</h2>
+      <p>Choosing the <a href="/services/rehabilitation">best rehabilitation centre in Kolkata</a> is one of the most critical decisions a family can make. When a loved one is struggling with alcohol, substance dependence, or behavioural addiction, families need more than marketing promises—they need verified medical safety, licensed accountability, compassionate staff, and transparent costs.</p>
+      
+      <p>Located at FF3, FF Block, Sector 3, Salt Lake (near Water Tank No. 12), <a href="/about">ASCEND</a> has spent over 15 years transforming more than 1,000 lives across Kolkata, West Bengal, and Eastern India.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">5 Pillars Behind ASCEND's Reputation in Kolkata</h2>
+      <ul>
+        <li><strong>Government-Licensed &amp; Recognized:</strong> Licensed by the Government of West Bengal (Health Department) and recognized by the Government of India—ensuring ethical, medically compliant treatment.</li>
+        <li><strong>Senior Multidisciplinary Clinical Team:</strong> Daily oversight by experienced MD psychiatrists, M.Phil clinical psychologists, general physician Dr. N. K. Mondal (M.B.B.S), certified nurses, and veteran peer motivators.</li>
+        <li><strong>24/7 Residential Care &amp; Flexible OPD:</strong> Inpatient rehabilitation and emergency admissions are open 24×7 every day, while our <a href="/services/opd">Psychological &amp; Psychiatric OPD</a> serves outpatients Tuesday to Sunday from 11:00 AM to 8:00 PM (closed Mondays).</li>
+        <li><strong>Serene Salt Lake Campus &amp; WFH Flexibility:</strong> Private single, double, and shared rooms alongside gym, swimming pool, café, landscaped garden, high-speed Wi-Fi, and structured device access so working professionals can continue remote work or studies after stabilization.</li>
+        <li><strong>Complete Privacy &amp; Clear Pricing:</strong> Strict confidentiality with zero police or government records for private admissions, and transparent upfront fees with zero hidden charges.</li>
+      </ul>
+
+      <blockquote>"True healing happens when world-class clinical psychiatry meets warmth, dignity, and structured daily support."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Seamless Connectivity for Kolkata &amp; Outstation Families</h2>
+      <p>Situated 9.8 km from Kolkata Airport and 7.4 km from Sealdah Railway Station, our Salt Lake campus is convenient for families across Kolkata as well as patients arriving from Assam, Sikkim, Tripura, and other states. Explore our <a href="/gallery">campus gallery</a>, read our <a href="/faq">FAQs</a>, or <a href="/contact">contact our 24/7 helpline at +91 93318 68412</a> today.</p>
+    `,
+    category: "De-addiction & Rehab",
+    tags: ["Best Rehab Kolkata", "Salt Lake Rehab", "Licensed Centre", "24/7 Care"],
+    keywords:
+      "best rehabilitation centre in kolkata, best rehab in kolkata, rehab center in kolkata, premium rehabilitation centre in kolkata, ascend salt lake",
+    readTime: 6,
+    date: "July 05, 2026",
+    author: "Debdeep Chakraborty",
+    authorAvatar: authorDebdeep,
+    image: bestRehabKolkataImg,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "10",
+    slug: "alcohol-rehabilitation-centre-kolkata-detox-recovery",
+    title: "Alcohol Rehabilitation Centre in Kolkata: Safe Detox & Sobriety",
+    excerpt:
+      "Looking for a trusted alcohol rehabilitation centre in Kolkata? Learn how ASCEND's medically supervised alcohol detox, psychiatric therapy, and 12-Step care help individuals break free safely.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Alcohol Dependence Requires Medically Supervised Rehabilitation</h2>
+      <p>Alcoholism is a progressive medical and psychological condition—not a lack of willpower. Attempting to quit heavy drinking abruptly at home without medical supervision can trigger severe alcohol withdrawal symptoms including tremors, high blood pressure, hallucinations, seizures, or delirium tremens.</p>
+      
+      <p>As a specialized <a href="/services/rehabilitation">alcohol rehabilitation centre in Kolkata</a>, ASCEND prioritizes physical safety first through certified medical detoxification followed by deep psychological and lifestyle restoration.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Step-by-Step Alcohol Recovery at ASCEND</h2>
+      <ul>
+        <li><strong>Comprehensive Medical &amp; Psychiatric Evaluation:</strong> Assessing liver health, nutritional deficiencies, withdrawal risk, and co-occurring anxiety or depression before tailoring care.</li>
+        <li><strong>24/7 Supervised Alcohol Detoxification:</strong> Safe, doctor-monitored stabilization using evidence-based clinical protocols and targeted medication only when medically necessary.</li>
+        <li><strong>Individual Counselling &amp; CBT:</strong> Working one-on-one with our clinical psychologists to identify emotional triggers, social pressures, and stress habits tied to drinking.</li>
+        <li><strong>12-Step Fellowship &amp; Peer Motivation:</strong> Guided group sessions and mentorship from experienced peer motivators who understand the real challenges of early sobriety.</li>
+        <li><strong>Post-Discharge Daycare &amp; Family Healing:</strong> Structured 30–90 day <a href="/services/daycare">Post-Rehabilitation Daycare</a> and <a href="/services/family">Family Support sessions</a> (held thrice monthly) to prevent relapse after returning home.</li>
+      </ul>
+
+      <blockquote>"Quitting alcohol is the first milestone; building a calm, purposeful life where you no longer need alcohol is true recovery."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Helping a Loved One Accept Alcohol Treatment</h2>
+      <p>Whether you are seeking voluntary residential admission (30 to 180 days) or want an initial confidential <a href="/services/opd">OPD consultation</a> (open Tue – Sun, 11:00 AM – 8:00 PM; closed Mondays), our Salt Lake team supports you with empathy in English, Hindi, and Bengali. <a href="/contact">Call +91 93318 68412</a> anytime—our residential rehab helpline is open 24/7.</p>
+    `,
+    category: "De-addiction & Rehab",
+    tags: ["Alcohol Rehab Kolkata", "Medical Detox", "Sobriety", "Relapse Prevention"],
+    keywords:
+      "alcohol rehabilitation centre in kolkata, alcohol de-addiction centre in kolkata, alcohol detox kolkata, best alcohol rehab salt lake",
+    readTime: 6,
+    date: "July 18, 2026",
+    author: "Subhajit Dasgupta",
+    authorAvatar: authorSubhajit,
+    image: alcoholRehabImg,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "11",
+    slug: "nesha-nasha-mukti-kendra-kolkata-salt-lake",
+    title: "Nesha & Nasha Mukti Kendra in Kolkata: Compassionate Recovery Care",
+    excerpt:
+      "Searching for a reliable Nesha or Nasha Mukti Kendra in Kolkata? See how ASCEND replaces outdated confinement models with licensed medical care, respect, and family involvement in Salt Lake.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Beyond Traditional Nesha Mukti Kendras: Modern Medical Care</h2>
+      <p>Across West Bengal, families searching for a <strong>Nesha Mukti Kendra in Kolkata</strong> or <strong>Nasha Mukti Kendra</strong> often worry about harsh rules, poor hygiene, or lack of qualified doctors. Unfortunately, unregulated centres that rely on confinement without psychiatric or medical expertise rarely produce lasting recovery.</p>
+      
+      <p>At <a href="/services/rehabilitation">ASCEND in Salt Lake, Sector 3</a>, we bring together the warmth of a supportive community and the rigour of a Government-licensed clinical rehabilitation centre.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">How ASCEND Redefines Nasha Mukti Care in Kolkata</h2>
+      <ul>
+        <li><strong>Structured Freedom, Not Punishment:</strong> Our monitored residential campus respects human dignity while maintaining a healthy, disciplined daily routine.</li>
+        <li><strong>Qualified Doctors &amp; Psychologists On-Site:</strong> Three MD psychiatrists, three M.Phil clinical psychologists, and a full-time general physician collaborate on every recovery plan.</li>
+        <li><strong>Hygienic Living &amp; Nutritious Food:</strong> Private, double, and sharing accommodation paired with fresh, balanced vegetarian and non-vegetarian meals tailored for medical recovery.</li>
+        <li><strong>Multilingual &amp; Inclusive Support:</strong> Compassionate staff fluent in <strong>Bengali, Hindi, and English</strong>, with dedicated facilities and staff for women, adolescents, and LGBTQ+ residents.</li>
+        <li><strong>Transparent Admission &amp; Privacy:</strong> Simple onboarding with ID/address proof, photo, and medical history—keeping every admission strictly confidential.</li>
+      </ul>
+
+      <blockquote>"A trustworthy Nasha Mukti Kendra restores both health and dignity—never breaking a person's spirit to heal their mind."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Visit Our Salt Lake Campus or Call 24/7</h2>
+      <p>Do not wait for a crisis to escalate. Explore our <a href="/gallery">accommodation and therapy spaces</a> or speak confidentially with our intake coordinators at <strong>+91 93318 68412</strong>. Residential Nasha Mukti care is open <strong>24/7 every day</strong>, and outpatient counselling is available Tuesday to Sunday (11:00 AM – 8:00 PM). <a href="/contact">Contact us today</a>.</p>
+    `,
+    category: "De-addiction & Rehab",
+    tags: ["Nesha Mukti Kendra", "Nasha Mukti Kendra Kolkata", "Family Support", "Licensed Care"],
+    keywords:
+      "nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, nasha mukti kendra salt lake, best nesha mukti kendra west bengal",
+    readTime: 6,
+    date: "August 04, 2026",
+    author: "Kaustav Bhattacharya",
+    authorAvatar: authorKaustav,
+    image: nashaMuktiImg,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "12",
+    slug: "best-de-addiction-centre-kolkata-medical-detox-care",
+    title: "Best De-Addiction Centre in Kolkata: Complete Medical & Therapy Care",
+    excerpt:
+      "Comprehensive guide to choosing the best de-addiction centre in Kolkata—covering drug & substance detox, dual-diagnosis psychiatry, behavioural addictions, and long-term relapse prevention.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Understanding Comprehensive De-Addiction Treatment</h2>
+      <p>Addiction takes many forms—from alcohol, heroin, marijuana, cocaine, injectables, prescription pills, cough syrup, and inhalants to behavioural dependencies like gambling, screen addiction, and compulsive lifestyle habits. Treating only physical cravings without addressing emotional pain and daily habits leaves patients vulnerable to relapse.</p>
+      
+      <p>Recognized as the <a href="/services/rehabilitation">best de-addiction centre in Kolkata</a>, ASCEND treats the whole person through integrated medical detoxification, dual-diagnosis psychiatry, psychotherapy, and family education.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">What to Look for in a Top De-Addiction Centre in Kolkata</h2>
+      <ul>
+        <li><strong>Verified Medical Detoxification Protocols:</strong> Round-the-clock supervision by certified doctors and nurses to manage drug and alcohol withdrawal safely.</li>
+        <li><strong>Dual-Diagnosis Expertise:</strong> Simultaneous care for depression, anxiety, trauma, or psychosis alongside substance dependence.</li>
+        <li><strong>Tailored Programme Duration (30 to 180 Days):</strong> Flexible recovery timelines matched to clinical severity and steady personal progress.</li>
+        <li><strong>Holistic Daily Routine:</strong> Yoga, non-religious meditation, fitness (gym and swimming pool), group meetings, and balanced nutrition.</li>
+        <li><strong>Continuity After Discharge:</strong> Ongoing support through <a href="/services/daycare">Post-Rehabilitation Daycare</a>, <a href="/services/family">Family Support &amp; Counselling</a>, and <a href="/services/education">Youth Prevention Workshops</a>.</li>
+      </ul>
+
+      <blockquote>"Lasting de-addiction is built step by step—combining safe medical detox, clinical therapy, family understanding, and daily accountability."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Take the First Step with Confidence</h2>
+      <p>If you notice warning signs such as loss of control over substance use, painful withdrawal symptoms, or declining work and family health, early intervention saves lives. <a href="/contact">Book a confidential assessment</a> at ASCEND (FF3, Sector 3, Salt Lake, Kolkata – 700106) or call <strong>+91 93318 68412</strong>—our residential de-addiction team is available 24/7.</p>
+    `,
+    category: "De-addiction & Rehab",
+    tags: ["De-addiction Centre Kolkata", "Detoxification", "Dual Diagnosis", "Drug Rehab"],
+    keywords:
+      "best de-addiction centre in kolkata, detoxification center in kolkata, drug de-addiction centre kolkata, de-addiction treatment salt lake",
+    readTime: 6,
+    date: "August 16, 2026",
+    author: "Pratik Ghosh",
+    authorAvatar: authorPratik,
+    image: deaddictionCentreImg,
     ogImageWidth: 1200,
     ogImageHeight: 675,
     featured: true,

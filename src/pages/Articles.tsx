@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { m } from "framer-motion";
 import { PageLayout } from "@/components/layout";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Search, X, Phone, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { articles, ArticleCategory } from "@/data/articles";
 import { ArticleCard } from "@/components/ArticleCard";
+import { AppointmentModal } from "@/components/AppointmentModal";
 
 type FilterOption = "All" | ArticleCategory;
 
 const CATEGORIES: FilterOption[] = [
   "All",
+  "De-addiction & Rehab",
   "Facility & Infrastructure",
   "Clinical Team",
   "Programmes & Care",
@@ -17,24 +20,65 @@ const CATEGORIES: FilterOption[] = [
 
 const Articles = () => {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const filteredArticles = useMemo(() => {
-    if (selectedCategory === "All") return articles;
-    return articles.filter((article) => article.category === selectedCategory);
-  }, [selectedCategory]);
+    const q = searchQuery.trim().toLowerCase();
+    return articles.filter((article) => {
+      const matchesCategory =
+        selectedCategory === "All" || article.category === selectedCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        article.title.toLowerCase().includes(q) ||
+        article.excerpt.toLowerCase().includes(q) ||
+        article.category.toLowerCase().includes(q) ||
+        article.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const blogSchema = useMemo(
+    () => ({
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "@id": "https://ascendindia.org.in/articles#blog",
+      "name": "ASCEND Rehabilitation & De-Addiction Insights Blog",
+      "description":
+        "Evidence-based guides on alcohol rehabilitation, drug de-addiction, Nesha & Nasha Mukti Kendra care, infrastructure, clinical experts, and recovery stories from ASCEND Kolkata.",
+      "url": "https://ascendindia.org.in/articles",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://ascendindia.org.in/#organization",
+        "name": "ASCEND – Premium Rehabilitation Centre",
+      },
+      "blogPost": articles.map((a) => ({
+        "@type": "BlogPosting",
+        "headline": a.title,
+        "description": a.excerpt,
+        "url": `https://ascendindia.org.in/articles/${a.slug}`,
+        "author": {
+          "@type": "Person",
+          "name": a.author,
+        },
+      })),
+    }),
+    []
+  );
 
   return (
     <PageLayout
       seoProps={{
         title: "De-Addiction & Rehabilitation Articles | ASCEND Kolkata",
         description:
-          "Read recovery stories and clinical insights from ASCEND, West Bengal's best premium rehabilitation centre in Kolkata—covering campus infrastructure, psychiatrists & psychologists, WFH support, and structured therapy programmes.",
+          "Read recovery guides and insights from ASCEND, Kolkata's best rehabilitation & de-addiction centre: alcohol rehab, Nesha & Nasha Mukti Kendra care, Salt Lake infrastructure, WFH support, and clinical experts.",
         keywords:
-          "best de-addiction centre in kolkata, best rehab in kolkata, west bengal premium rehab centre, ascend infrastructure, nesha mukti kendra in kolkata, rehab center in kolkata",
+          "best rehabilitation centre in kolkata, alcohol rehabilitation centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, best de-addiction centre in kolkata, best rehab in kolkata",
         canonical: "https://ascendindia.org.in/articles",
         ogImage: articles[0]?.image,
         ogImageAlt: "ASCEND Kolkata De-Addiction & Recovery Articles",
@@ -43,6 +87,11 @@ const Articles = () => {
         ogType: "website",
       }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+      />
+
       {/* Hero Section */}
       <section className="bg-secondary/50 pt-40 md:pt-48 pb-12 sm:pb-16 overflow-hidden relative">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
@@ -62,16 +111,46 @@ const Articles = () => {
               Insights &amp; Success Stories
             </h1>
             <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-              Expert clinical guidance, facility walkthroughs, and inspiring stories of recovery from West Bengal&apos;s trusted rehabilitation centre.
+              Expert clinical guides on{" "}
+              <Link to="/services/rehabilitation" className="text-primary font-medium hover:underline">
+                alcohol rehabilitation, Nesha Mukti Kendra care, and de-addiction in Kolkata
+              </Link>
+              , plus real stories of lasting transformation.
             </p>
           </m.div>
         </div>
       </section>
 
-      {/* Category Filter Bar */}
+      {/* Search & Category Filter Bar */}
       <section className="bg-background pt-10 pb-2">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="tablist" aria-label="Article categories">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="max-w-md mx-auto relative">
+            <Search className="w-4 h-4 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search articles (e.g. alcohol, detox, WFH, Nasha Mukti)..."
+              aria-label="Search articles"
+              className="w-full pl-11 pr-10 py-3 rounded-full bg-secondary/50 border border-border/60 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear article search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div
+            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+            role="tablist"
+            aria-label="Article categories"
+          >
             {CATEGORIES.map((category) => {
               const isActive = selectedCategory === category;
               const count =
@@ -102,10 +181,61 @@ const Articles = () => {
       {/* Articles Grid */}
       <section className="section-padding bg-background pt-8 sm:pt-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-            {filteredArticles.map((article, index) => (
-              <ArticleCard key={article.id} article={article} index={index} />
-            ))}
+          {filteredArticles.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+              {filteredArticles.map((article, index) => (
+                <ArticleCard key={article.id} article={article} index={index} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16 bg-secondary/20 rounded-3xl border border-border/50 max-w-xl mx-auto px-6">
+              <p className="font-display text-2xl text-foreground mb-2">
+                No matching articles found
+              </p>
+              <p className="text-muted-foreground text-sm mb-6">
+                Try clearing your search term or switching back to all categories.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("All");
+                }}
+                className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:shadow-glow transition-all"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Confidential Consultation CTA */}
+      <section className="py-14 sm:py-20 bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl mb-4">
+            Speak Confidentially with Our Kolkata Rehab Specialists
+          </h2>
+          <p className="text-primary-foreground/85 text-sm sm:text-base mb-8">
+            Residential Rehabilitation is open 24×7 every day. OPD consultations run Tuesday – Sunday, 11:00 AM – 8:00 PM (closed Mondays).
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <AppointmentModal>
+              <button
+                type="button"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-foreground text-primary rounded-full font-semibold hover:scale-105 transition-all shadow-elevated"
+              >
+                Book Appointment
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </AppointmentModal>
+            <a
+              href="tel:+919331868412"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-primary-foreground/40 rounded-full font-semibold hover:bg-primary-foreground/10 transition-all"
+            >
+              <Phone className="w-4 h-4" />
+              +91 93318 68412
+            </a>
           </div>
         </div>
       </section>

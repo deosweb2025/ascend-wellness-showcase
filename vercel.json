@@ -54,6 +54,10 @@
     { "source": "/articles/experienced-psychiatrists-psychologists-general-physician-kolkata", "destination": "/og/articles-clinical-team.html" },
     { "source": "/articles/working-professionals-wfh-rehab-mobile-laptop-allowed", "destination": "/og/articles-wfh-support.html" },
     { "source": "/articles/well-designed-rehabilitation-programme-individual-recreation-group-counselling", "destination": "/og/articles-rehab-programme.html" },
+    { "source": "/articles/why-ascend-kolkata-best-rehabilitation-centre", "destination": "/og/articles-best-rehab-kolkata.html" },
+    { "source": "/articles/alcohol-rehabilitation-centre-kolkata-detox-recovery", "destination": "/og/articles-alcohol-rehab-kolkata.html" },
+    { "source": "/articles/nesha-nasha-mukti-kendra-kolkata-salt-lake", "destination": "/og/articles-nesha-mukti-kendra.html" },
+    { "source": "/articles/best-de-addiction-centre-kolkata-medical-detox-care", "destination": "/og/articles-best-deaddiction-centre.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

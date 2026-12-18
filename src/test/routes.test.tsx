@@ -81,6 +81,10 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     { path: "/articles/lost-found-journey-back-to-life", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/lost-found-journey-back-to-life", titleIncludes: "Lost & Found" },
     { path: "/articles/ascend-infrastructure-healing-environment-kolkata", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/ascend-infrastructure-healing-environment-kolkata", titleIncludes: "Infrastructure" },
     { path: "/articles/working-professionals-wfh-rehab-mobile-laptop-allowed", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/working-professionals-wfh-rehab-mobile-laptop-allowed", titleIncludes: "Work-From-Home" },
+    { path: "/articles/why-ascend-kolkata-best-rehabilitation-centre", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/why-ascend-kolkata-best-rehabilitation-centre", titleIncludes: "Best Rehabilitation Centre" },
+    { path: "/articles/alcohol-rehabilitation-centre-kolkata-detox-recovery", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/alcohol-rehabilitation-centre-kolkata-detox-recovery", titleIncludes: "Alcohol Rehabilitation" },
+    { path: "/articles/nesha-nasha-mukti-kendra-kolkata-salt-lake", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/nesha-nasha-mukti-kendra-kolkata-salt-lake", titleIncludes: "Nasha Mukti Kendra" },
+    { path: "/articles/best-de-addiction-centre-kolkata-medical-detox-care", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/best-de-addiction-centre-kolkata-medical-detox-care", titleIncludes: "Best De-Addiction Centre" },
     { path: "/faq", expectedType: "website", expectedUrl: "https://ascendindia.org.in/faq", titleIncludes: "FAQs" },
     { path: "/contact", expectedType: "website", expectedUrl: "https://ascendindia.org.in/contact", titleIncludes: "Contact" },
   ];
@@ -147,6 +151,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     const uniqueAvatars = new Set(articles.map((a) => a.authorAvatar));
     expect(uniqueNames.size).toBe(articles.length);
     expect(uniqueAvatars.size).toBe(articles.length);
+    expect(articles.length).toBe(12);
   });
 
   it("verifies vercel.json OG rewrites match generated dist/og HTML shells when built", () => {
@@ -156,7 +161,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     const ogRewrites = vercel.rewrites.filter((r: { destination: string }) =>
       r.destination.startsWith("/og/")
     );
-    expect(ogRewrites.length).toBe(19);
+    expect(ogRewrites.length).toBe(23);
     for (const rw of ogRewrites) {
       const targetFile = path.resolve("dist", rw.destination.replace(/^\//, ""));
       expect(fs.existsSync(targetFile)).toBe(true);

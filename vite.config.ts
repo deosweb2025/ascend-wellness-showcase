@@ -315,9 +315,9 @@ const OG_ROUTES: OgRouteDef[] = [
       "At ASCEND Kolkata, working professionals and students can continue remote work or studies during recovery—with laptops, mobile phones, high-speed Wi-Fi, and dedicated schedule windows.",
     keywords:
       "work from home rehab kolkata, laptop allowed rehabilitation centre india, working professionals de-addiction kolkata, executive rehab salt lake",
-    imagePrefix: "Accommodation3-",
-    imageWidth: 1400,
-    imageHeight: 933,
+    imagePrefix: "wfh_rehab_article-",
+    imageWidth: 1200,
+    imageHeight: 675,
     imageAlt: "Work-From-Home in Rehab: How Professionals Stay Connected at ASCEND",
     ogType: "article",
     articleMeta: {
@@ -347,6 +347,90 @@ const OG_ROUTES: OgRouteDef[] = [
       author: "Anirban Sengupta",
       section: "Programmes & Care",
       tags: ["Individual Therapy", "Group Counselling", "Recreation", "12-Step Programme"],
+    },
+  },
+  {
+    outFile: "articles-best-rehab-kolkata.html",
+    routePath: "/articles/why-ascend-kolkata-best-rehabilitation-centre",
+    title: "Why ASCEND Is Kolkata's Best Rehabilitation Centre | ASCEND",
+    description:
+      "Discover what sets ASCEND in Salt Lake apart as the best rehabilitation centre in Kolkata—combining government licensing, MD psychiatrists, 24/7 residential care, and 15+ years of proven recovery outcomes.",
+    keywords:
+      "best rehabilitation centre in kolkata, best rehab in kolkata, rehab center in kolkata, premium rehabilitation centre in kolkata, ascend salt lake",
+    imagePrefix: "best_rehab_kolkata_article-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Why ASCEND Is Kolkata's Best Rehabilitation Centre",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-07-05T00:00:00+05:30",
+      modifiedTime: "2026-07-05T00:00:00+05:30",
+      author: "Debdeep Chakraborty",
+      section: "De-addiction & Rehab",
+      tags: ["Best Rehab Kolkata", "Salt Lake Rehab", "Licensed Centre", "24/7 Care"],
+    },
+  },
+  {
+    outFile: "articles-alcohol-rehab-kolkata.html",
+    routePath: "/articles/alcohol-rehabilitation-centre-kolkata-detox-recovery",
+    title: "Alcohol Rehabilitation Centre in Kolkata: Safe Detox & Sobriety | ASCEND",
+    description:
+      "Looking for a trusted alcohol rehabilitation centre in Kolkata? Learn how ASCEND's medically supervised alcohol detox, psychiatric therapy, and 12-Step care help individuals break free safely.",
+    keywords:
+      "alcohol rehabilitation centre in kolkata, alcohol de-addiction centre in kolkata, alcohol detox kolkata, best alcohol rehab salt lake",
+    imagePrefix: "alcohol_rehab_article-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Alcohol Rehabilitation Centre in Kolkata: Safe Detox & Sobriety",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-07-18T00:00:00+05:30",
+      modifiedTime: "2026-07-18T00:00:00+05:30",
+      author: "Subhajit Dasgupta",
+      section: "De-addiction & Rehab",
+      tags: ["Alcohol Rehab Kolkata", "Medical Detox", "Sobriety", "Relapse Prevention"],
+    },
+  },
+  {
+    outFile: "articles-nesha-mukti-kendra.html",
+    routePath: "/articles/nesha-nasha-mukti-kendra-kolkata-salt-lake",
+    title: "Nesha & Nasha Mukti Kendra in Kolkata: Compassionate Recovery Care | ASCEND",
+    description:
+      "Searching for a reliable Nesha or Nasha Mukti Kendra in Kolkata? See how ASCEND replaces outdated confinement models with licensed medical care, respect, and family involvement in Salt Lake.",
+    keywords:
+      "nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, nasha mukti kendra salt lake, best nesha mukti kendra west bengal",
+    imagePrefix: "nasha_mukti_kendra_article-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Nesha & Nasha Mukti Kendra in Kolkata: Compassionate Recovery Care",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-08-04T00:00:00+05:30",
+      modifiedTime: "2026-08-04T00:00:00+05:30",
+      author: "Kaustav Bhattacharya",
+      section: "De-addiction & Rehab",
+      tags: ["Nesha Mukti Kendra", "Nasha Mukti Kendra Kolkata", "Family Support", "Licensed Care"],
+    },
+  },
+  {
+    outFile: "articles-best-deaddiction-centre.html",
+    routePath: "/articles/best-de-addiction-centre-kolkata-medical-detox-care",
+    title: "Best De-Addiction Centre in Kolkata: Complete Medical & Therapy Care | ASCEND",
+    description:
+      "Comprehensive guide to choosing the best de-addiction centre in Kolkata—covering drug & substance detox, dual-diagnosis psychiatry, behavioural addictions, and long-term relapse prevention.",
+    keywords:
+      "best de-addiction centre in kolkata, detoxification center in kolkata, drug de-addiction centre kolkata, de-addiction treatment salt lake",
+    imagePrefix: "deaddiction_centre_article-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Best De-Addiction Centre in Kolkata: Complete Medical & Therapy Care",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-08-16T00:00:00+05:30",
+      modifiedTime: "2026-08-16T00:00:00+05:30",
+      author: "Pratik Ghosh",
+      section: "De-addiction & Rehab",
+      tags: ["De-addiction Centre Kolkata", "Detoxification", "Dual Diagnosis", "Drug Rehab"],
     },
   },
 ];

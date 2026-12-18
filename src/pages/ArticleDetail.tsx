@@ -1,9 +1,10 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { m } from "framer-motion";
-import { ArrowLeft, Clock, Calendar, Tag, Share2, Check } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Tag, Share2, Check, Phone } from "lucide-react";
 import { PageLayout } from "@/components/layout";
 import { articles } from "@/data/articles";
 import { ArticleCard } from "@/components/ArticleCard";
+import { AppointmentModal } from "@/components/AppointmentModal";
 import { useEffect, useMemo, useState } from "react";
 
 const ArticleDetail = () => {
@@ -112,6 +113,8 @@ const ArticleDetail = () => {
     "datePublished": isoDate,
     "dateModified": isoDate,
     "articleSection": article.category,
+    "keywords": article.keywords,
+    "inLanguage": "en-IN",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": articleUrl,
@@ -265,6 +268,33 @@ const ArticleDetail = () => {
                   {tag}
                 </span>
               ))}
+            </div>
+
+            {/* Confidential Consultation CTA */}
+            <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-primary text-primary-foreground text-center shadow-glow">
+              <h2 className="font-display text-2xl sm:text-3xl mb-3">
+                Need Confidential Guidance in Kolkata?
+              </h2>
+              <p className="text-primary-foreground/85 text-sm sm:text-base mb-6 max-w-xl mx-auto">
+                Residential Rehabilitation is open 24/7 every day. OPD consultations are available Tue – Sun, 11:00 AM – 8:00 PM (Monday Closed).
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <AppointmentModal>
+                  <button
+                    type="button"
+                    className="w-full sm:w-auto px-7 py-3.5 bg-primary-foreground text-primary rounded-full font-semibold hover:scale-105 transition-all"
+                  >
+                    Book a Consultation
+                  </button>
+                </AppointmentModal>
+                <a
+                  href="tel:+919331868412"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 border-2 border-primary-foreground/35 rounded-full font-semibold hover:bg-primary-foreground/10 transition-all"
+                >
+                  <Phone className="w-4 h-4" />
+                  +91 93318 68412
+                </a>
+              </div>
             </div>
           </m.div>
         </section>
