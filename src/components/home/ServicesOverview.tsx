@@ -1,22 +1,20 @@
-import React, { useRef } from "react";
-import { m, useInView } from "framer-motion";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import { services } from "@/data/services";
 
 export const ServicesOverview = React.memo(() => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const { ref, isInView } = useInViewOnce<HTMLElement>({ rootMargin: "-50px" });
 
   return (
     <section ref={ref} className="section-padding bg-secondary/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 px-2"
+        <div
+          className={`text-center max-w-3xl mx-auto mb-10 sm:mb-16 px-2 transition-all duration-500 ease-out motion-reduce:transition-none ${
+            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
         >
           <span className="text-primary text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
             Our Services
@@ -37,21 +35,19 @@ export const ServicesOverview = React.memo(() => {
             </Link>{" "}
             to medically supervised detoxification and 24/7 psychiatric support.
           </p>
-        </m.div>
+        </div>
 
         {/* Services Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 lg:gap-8">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <m.div
+              <div
                 key={service.id}
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className={`service-card group cursor-pointer lg:col-span-2 ${
+                style={{ transitionDelay: `${index * 100}ms` }}
+                className={`service-card group cursor-pointer lg:col-span-2 transition-all duration-500 ease-out motion-reduce:transition-none ${
                   index === 3 ? "lg:col-start-2" : ""
-                }`}
+                } ${isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
               >
                 <Link to={`/services/${service.id}`} className="premium-card h-full flex flex-col block">
                   {/* Image */}
@@ -86,17 +82,16 @@ export const ServicesOverview = React.memo(() => {
                     </div>
                   </div>
                 </Link>
-              </m.div>
+              </div>
             );
           })}
         </div>
 
         {/* CTA */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-center mt-12"
+        <div
+          className={`text-center mt-12 transition-all duration-500 delay-300 ease-out motion-reduce:transition-none ${
+            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
         >
           <Link
             to="/services"
@@ -105,7 +100,7 @@ export const ServicesOverview = React.memo(() => {
             View All Services
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </m.div>
+        </div>
       </div>
     </section>
   );

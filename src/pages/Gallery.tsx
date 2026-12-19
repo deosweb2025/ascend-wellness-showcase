@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { m, AnimatePresence } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { X, ChevronLeft, ChevronRight, Maximize2, Download, Heart } from "lucide-react";
 import heroImage from "@/assets/hero-gallery.jpg";
+import heroWebp from "@/assets/hero-gallery.webp";
 
 // Interior Gallery Images
 import singleBed from "@/assets/gallery/single-bed.webp";
@@ -337,28 +337,23 @@ const Gallery = () => {
       {/* Enhanced Hero Section with Parallax */}
       <section className="relative min-h-[50vh] sm:min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 parallax-bg">
-          <m.img
-            src={heroImage}
-            alt="ASCEND Premium Rehabilitation Centre Facilities Kolkata Photo Gallery"
-            width="1920"
-            height="935"
-            className="w-full h-full object-cover"
-            initial={{ scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            // @ts-expect-error: fetchpriority is not in React 18 types yet
-            fetchpriority="high"
-            loading="eager"
-            decoding="async"
-          />
+          <picture className="w-full h-full block">
+            <source srcSet={heroWebp} type="image/webp" />
+            <img
+              src={heroImage}
+              alt="ASCEND Premium Rehabilitation Centre Facilities Kolkata Photo Gallery"
+              width="1920"
+              height="935"
+              className="w-full h-full object-cover"
+              // @ts-expect-error: fetchpriority is not in React 18 types yet
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/50 to-foreground/70" />
         </div>
-        <m.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40"
-        >
+        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40 animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none">
           <div className="text-reveal">
             <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-primary-foreground mb-4 sm:mb-6 tracking-tight">
               Our Gallery
@@ -376,7 +371,7 @@ const Gallery = () => {
               Updated regularly
             </span>
           </div>
-        </m.div>
+        </div>
       </section>
 
       {/* Sticky Category Nav Buttons Bar */}
@@ -485,19 +480,15 @@ const Gallery = () => {
       </section>
 
       {/* Enhanced Lightbox */}
-      <AnimatePresence mode="wait">
-        {selectedImage && (
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foreground/95 backdrop-blur-sm"
-            onClick={() => {
-              setSelectedImage(null);
-              setIsFullscreen(false);
-              setIsZoomed(false);
-            }}
-          >
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center px-4 pt-4 bg-foreground/95 backdrop-blur-sm animate-in fade-in duration-200 motion-reduce:animate-none"
+          onClick={() => {
+            setSelectedImage(null);
+            setIsFullscreen(false);
+            setIsZoomed(false);
+          }}
+        >
             {/* Lightbox Controls */}
             <div className="absolute top-6 left-6 right-6 flex justify-between items-center z-10">
               <div className="flex items-center gap-4">
@@ -581,11 +572,8 @@ const Gallery = () => {
             </button>
 
             {/* Main Image */}
-            <m.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className={`relative flex items-center justify-center ${
+            <div
+              className={`relative flex items-center justify-center animate-in zoom-in-95 fade-in duration-200 motion-reduce:animate-none ${
                 isFullscreen ? "w-screen h-screen" : "max-w-[90vw] max-h-[90vh]"
               } transition-all duration-300`}
               onClick={(e) => e.stopPropagation()}
@@ -600,12 +588,7 @@ const Gallery = () => {
 
               {/* Image Info */}
               {isFullscreen && !isZoomed && (
-                <m.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 to-transparent p-4 sm:p-6"
-                >
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/90 to-transparent p-4 sm:p-6 animate-in fade-in slide-in-from-bottom-4 duration-300 motion-reduce:animate-none">
                   <div className="max-w-4xl mx-auto">
                     <h3 className="font-display text-xl sm:text-2xl text-background mb-2">
                       {selectedImage.title}
@@ -624,12 +607,11 @@ const Gallery = () => {
                       </p>
                     )}
                   </div>
-                </m.div>
+                </div>
               )}
-            </m.div>
-          </m.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+      )}
 
       {/* Helper Text — only shown while lightbox is open */}
       {selectedImage && (

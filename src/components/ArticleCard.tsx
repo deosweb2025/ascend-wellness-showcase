@@ -1,7 +1,7 @@
-import { m } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Calendar } from "lucide-react";
 import { Article } from "@/data/articles";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 
 interface ArticleCardProps {
   article: Article;
@@ -9,12 +9,15 @@ interface ArticleCardProps {
 }
 
 export const ArticleCard = ({ article, index }: ArticleCardProps) => {
+  const { ref, isInView } = useInViewOnce<HTMLDivElement>({ rootMargin: "0px" });
+
   return (
-    <m.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.08, 0.3) }}
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${Math.min(index * 80, 300)}ms` }}
+      className={`transition-all duration-500 ease-out motion-reduce:transition-none ${
+        isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+      }`}
     >
       <Link
         to={`/articles/${article.slug}`}
@@ -79,6 +82,6 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
           </div>
         </div>
       </Link>
-    </m.div>
+    </div>
   );
 };

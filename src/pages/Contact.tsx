@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { m } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { Phone, Mail, MapPin, Clock, Send, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-contact.jpg";
+import heroWebp from "@/assets/hero-contact.webp";
 
 const Contact = () => {
    useEffect(() =>{
@@ -54,25 +54,24 @@ const Contact = () => {
       {/* Hero Section */}
       <section className="relative min-h-[40vh] sm:min-h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={heroImage}
-            alt="Contact ASCEND Rehabilitation Centre in Kolkata"
-            width="1920"
-            height="1028"
-            className="w-full h-full object-cover"
-            // @ts-expect-error: fetchpriority is not in React 18 types yet
-            fetchpriority="high"
-            loading="eager"
-            decoding="async"
-          />
+          <picture className="w-full h-full block">
+            <source srcSet={heroWebp} type="image/webp" />
+            <img
+              src={heroImage}
+              alt="Contact ASCEND Rehabilitation Centre in Kolkata"
+              width="1920"
+              height="1028"
+              className="w-full h-full object-cover"
+              // @ts-expect-error: fetchpriority is not in React 18 types yet
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 sm:pt-40">
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
+          <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none">
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-primary-foreground mb-4 sm:mb-6">
               Contact Us
             </h1>
@@ -83,7 +82,7 @@ const Contact = () => {
               </Link>
               . Our compassionate team in Kolkata is ready to help you take the first step.
             </p>
-          </m.div>
+          </div>
         </div>
       </section>
 
@@ -92,11 +91,7 @@ const Contact = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20">
             {/* Contact Info */}
-            <m.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <div className="animate-in fade-in slide-in-from-left-6 duration-700 motion-reduce:animate-none">
               <span className="text-primary text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
                 Get in Touch
               </span>
@@ -199,14 +194,10 @@ const Contact = () => {
                   className="sm:h-[300px]"
                 />
               </div>
-            </m.div>
+            </div>
 
             {/* Contact Form */}
-            <m.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
+            <div className="animate-in fade-in slide-in-from-right-6 duration-700 delay-150 motion-reduce:animate-none">
               <div className="bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-soft">
                 <h2 className="font-display text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">
                   Book Appointment
@@ -382,7 +373,7 @@ const Contact = () => {
                   </p>
                 </form>
               </div>
-            </m.div>
+            </div>
           </div>
         </div>
       </section>

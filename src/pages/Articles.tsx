@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { m } from "framer-motion";
 import { PageLayout } from "@/components/layout";
 import { BookOpen, Search, X, Phone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -98,12 +97,7 @@ const Articles = () => {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto"
-          >
+          <div className="text-center max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none">
             <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-8 rotate-12 transition-transform hover:rotate-0 duration-500">
               <BookOpen className="w-10 h-10 text-primary" />
             </div>
@@ -117,7 +111,7 @@ const Articles = () => {
               </Link>
               , plus real stories of lasting transformation.
             </p>
-          </m.div>
+          </div>
         </div>
       </section>
 

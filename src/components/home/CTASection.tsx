@@ -1,13 +1,13 @@
-import { m, useInView } from "framer-motion";
-import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { AppointmentModal } from "@/components/AppointmentModal";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import parallaxImage from "@/assets/Recovery_Together.webp";
 
 export const CTASection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const shouldLoadBg = useInView(ref, { once: true, margin: "400px" });
+  const { ref, isInView } = useInViewOnce<HTMLElement>({ rootMargin: "-100px" });
+  const { ref: bgRef, isInView: shouldLoadBg } = useInViewOnce<HTMLDivElement>({
+    rootMargin: "400px",
+  });
 
   return (
     <section
@@ -16,6 +16,7 @@ export const CTASection = () => {
     >
       {/* Parallax Background (lazy-loaded near viewport) */}
       <div
+        ref={bgRef}
         className="absolute inset-0 parallax-bg"
         style={shouldLoadBg ? { backgroundImage: `url(${parallaxImage})` } : undefined}
       />
@@ -23,35 +24,32 @@ export const CTASection = () => {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="max-w-3xl mx-auto px-2"
+        <div
+          className={`max-w-3xl mx-auto px-2 transition-all duration-700 ease-out motion-reduce:transition-none ${
+            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
         >
-          <m.h2
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-4 sm:mb-6"
+          <h2
+            className={`font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-4 sm:mb-6 transition-all duration-500 delay-150 ease-out motion-reduce:transition-none ${
+              isInView ? "opacity-100 scale-100" : "opacity-0 scale-95"
+            }`}
           >
             Let Us Walk the Path of
             <br />
             Recovery Together
-          </m.h2>
-          <m.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-primary-foreground/90 text-base sm:text-lg md:text-xl mb-8 sm:mb-10"
+          </h2>
+          <p
+            className={`text-primary-foreground/90 text-base sm:text-lg md:text-xl mb-8 sm:mb-10 transition-all duration-500 delay-300 ease-out motion-reduce:transition-none ${
+              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
           >
             Take the first step towards a healthier, happier life. Our
             compassionate team is here to support you every step of the way.
-          </m.p>
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.6 }}
+          </p>
+          <div
+            className={`transition-all duration-500 delay-500 ease-out motion-reduce:transition-none ${
+              isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
           >
             <AppointmentModal>
               <button
@@ -62,8 +60,8 @@ export const CTASection = () => {
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
               </button>
             </AppointmentModal>
-          </m.div>
-        </m.div>
+          </div>
+        </div>
       </div>
     </section>
   );

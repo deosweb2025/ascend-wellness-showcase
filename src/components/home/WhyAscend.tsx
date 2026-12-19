@@ -1,5 +1,3 @@
-import { m, useInView } from "framer-motion";
-import { useRef } from "react";
 import {
   Users,
   Repeat,
@@ -8,6 +6,7 @@ import {
   Calendar,
   Utensils,
 } from "lucide-react";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import parallaxImage from "@/assets/parallax-cta.webp";
 
 const features = [
@@ -44,9 +43,10 @@ const features = [
 ];
 
 export const WhyAscend = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const shouldLoadBg = useInView(ref, { once: true, margin: "400px" });
+  const { ref, isInView } = useInViewOnce<HTMLElement>({ rootMargin: "-100px" });
+  const { ref: bgRef, isInView: shouldLoadBg } = useInViewOnce<HTMLDivElement>({
+    rootMargin: "400px",
+  });
 
   return (
     <section
@@ -55,6 +55,7 @@ export const WhyAscend = () => {
     >
       {/* Parallax Background (lazy-loaded near viewport) */}
       <div
+        ref={bgRef}
         className="absolute inset-0 parallax-bg"
         style={shouldLoadBg ? { backgroundImage: `url(${parallaxImage})` } : undefined}
       />
@@ -62,11 +63,10 @@ export const WhyAscend = () => {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 px-2"
+        <div
+          className={`text-center max-w-3xl mx-auto mb-10 sm:mb-16 px-2 transition-all duration-500 ease-out motion-reduce:transition-none ${
+            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
         >
           <span className="text-teal-300 text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
             Our Difference
@@ -78,17 +78,17 @@ export const WhyAscend = () => {
             We combine clinical excellence with compassionate care to create{" "}
             <br className="hidden sm:inline" />a truly transformative recovery experience.
           </p>
-        </m.div>
+        </div>
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-5xl mx-auto">
           {features.map((feature, index) => (
-            <m.div
+            <div
               key={feature.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="flex items-start gap-3 sm:gap-4 p-4 sm:p-6 bg-background/10 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-background/15 hover:bg-background/15 transition-colors duration-300"
+              style={{ transitionDelay: `${index * 100}ms` }}
+              className={`flex items-start gap-3 sm:gap-4 p-4 sm:p-6 bg-background/10 backdrop-blur-sm rounded-xl sm:rounded-2xl border border-background/15 hover:bg-background/15 transition-all duration-500 ease-out motion-reduce:transition-none ${
+                isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-teal-300/20 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                 <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 text-teal-300" />
@@ -101,7 +101,7 @@ export const WhyAscend = () => {
                   {feature.description}
                 </p>
               </div>
-            </m.div>
+            </div>
           ))}
         </div>
       </div>

@@ -1,5 +1,4 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { m } from "framer-motion";
 import { ArrowLeft, Clock, Calendar, Tag, Share2, Check, Phone } from "lucide-react";
 import { PageLayout } from "@/components/layout";
 import { articles } from "@/data/articles";
@@ -150,12 +149,7 @@ const ArticleDetail = () => {
         {/* Article Hero */}
         <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-secondary/30 overflow-hidden">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-4xl mx-auto"
-            >
+            <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none">
               <Link to="/articles" className="inline-flex items-center gap-2 text-primary font-medium mb-8 group">
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                 Back to Articles
@@ -213,18 +207,13 @@ const ArticleDetail = () => {
                   )}
                 </button>
               </div>
-            </m.div>
+            </div>
           </div>
         </section>
 
         {/* Featured Image */}
         <section className="container mx-auto px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-16 mb-16 relative z-20">
-          <m.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="max-w-5xl mx-auto rounded-[2rem] overflow-hidden shadow-2xl aspect-[21/9]"
-          >
+          <div className="max-w-5xl mx-auto rounded-[2rem] overflow-hidden shadow-2xl aspect-[21/9]">
             <img
               src={article.image}
               alt={article.title}
@@ -236,17 +225,12 @@ const ArticleDetail = () => {
               loading="eager"
               decoding="async"
             />
-          </m.div>
+          </div>
         </section>
 
         {/* Content Section */}
         <section className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="max-w-3xl mx-auto"
-          >
+          <div className="max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none">
             <div
               onClick={handleContentClick}
               className="prose prose-lg prose-primary max-w-none 
@@ -296,7 +280,7 @@ const ArticleDetail = () => {
                 </a>
               </div>
             </div>
-          </m.div>
+          </div>
         </section>
 
         {/* Related Articles */}

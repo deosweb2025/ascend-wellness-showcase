@@ -4,6 +4,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Font fallback metrics to minimize layout shift during webfont swap */
+@font-face {
+  font-family: "Cormorant Garamond Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 94%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Roboto");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 /* ASCEND Premium Rehabilitation Centre - Design System
    Mood: Luxury • Calm • Healing • Trustworthy • Medical-Grade • World-Class
 */
@@ -436,6 +455,24 @@ html {
 ::-webkit-scrollbar-thumb {
   background: hsl(var(--primary) / 0.3);
   border-radius: 4px;
+}
+
+/* Defer off-screen footer layout/paint until scrolled into view */
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .text-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 ::-webkit-scrollbar-thumb:hover {

@@ -1,6 +1,6 @@
-import { m, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Quote, ExternalLink } from "lucide-react";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 
 const testimonials = [
   {
@@ -30,8 +30,7 @@ const testimonials = [
 ];
 
 export const TestimonialsSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { ref, isInView } = useInViewOnce<HTMLElement>({ rootMargin: "-100px" });
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -54,11 +53,10 @@ export const TestimonialsSection = () => {
     <section ref={ref} className="section-padding bg-background">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-16"
+        <div
+          className={`text-center max-w-3xl mx-auto mb-10 sm:mb-16 transition-all duration-500 ease-out motion-reduce:transition-none ${
+            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
         >
           <span className="text-primary text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium">
             Testimonials
@@ -66,26 +64,20 @@ export const TestimonialsSection = () => {
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-foreground mt-2 sm:mt-3">
             Stories of <span className="gradient-text">Transformation</span>
           </h2>
-        </m.div>
+        </div>
 
         {/* Testimonial Slider */}
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-4xl mx-auto"
+        <div
+          className={`max-w-4xl mx-auto transition-all duration-500 delay-200 ease-out motion-reduce:transition-none ${
+            isInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
         >
           <div className="relative">
             <div className="min-h-[270px] sm:min-h-[290px] flex items-center">
-              <AnimatePresence mode="wait">
-                <m.div
-                  key={currentIndex}
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
-                  transition={{ duration: 0.4 }}
-                  className="testimonial-card text-center px-4 sm:px-8 w-full"
-                >
+              <div
+                key={currentIndex}
+                className="testimonial-card text-center px-4 sm:px-8 w-full animate-in fade-in slide-in-from-right-4 duration-300 motion-reduce:animate-none"
+              >
                   <Quote className="w-8 h-8 sm:w-12 sm:h-12 text-primary/30 mx-auto mb-4 sm:mb-6" aria-hidden="true" />
                   <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-foreground/85 font-display italic leading-relaxed mb-6 sm:mb-8">
                     "{testimonials[currentIndex].quote}"
@@ -98,8 +90,7 @@ export const TestimonialsSection = () => {
                       {testimonials[currentIndex].location}
                     </p>
                   </div>
-                </m.div>
-              </AnimatePresence>
+                </div>
             </div>
 
             {/* Navigation */}
@@ -152,7 +143,7 @@ export const TestimonialsSection = () => {
               </a>
             </div>
           </div>
-        </m.div>
+        </div>
       </div>
     </section>
   );

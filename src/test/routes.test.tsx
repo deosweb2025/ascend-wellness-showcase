@@ -1,11 +1,9 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
 import { render, cleanup, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { LazyMotion, MotionConfig } from "framer-motion";
 import fs from "node:fs";
 import path from "node:path";
 
-import domAnimation from "@/lib/motionFeatures";
 import { articles } from "@/data/articles";
 import Index from "@/pages/Index";
 import Services from "@/pages/Services";
@@ -23,24 +21,20 @@ const getMeta = (selector: string) =>
 
 function renderRoute(initialEntry: string) {
   return render(
-    <MotionConfig reducedMotion="user">
-      <LazyMotion features={domAnimation}>
-        <MemoryRouter initialEntries={[initialEntry]}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/:serviceId" element={<ServiceDetail />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/articles" element={<Articles />} />
-            <Route path="/articles/:slug" element={<ArticleDetail />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </MemoryRouter>
-      </LazyMotion>
-    </MotionConfig>
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/services/:serviceId" element={<ServiceDetail />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/articles" element={<Articles />} />
+        <Route path="/articles/:slug" element={<ArticleDetail />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </MemoryRouter>
   );
 }
 
@@ -136,6 +130,12 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("renders footer Justdial link with accessible label", () => {
+    const { getByRole } = renderRoute("/");
+    const jdBadge = getByRole("link", { name: /Visit ASCEND Justdial Profile/i });
+    expect(jdBadge).toHaveAttribute("href", "https://jsdl.in/DT-37L3B99ZA93");
   });
 
   it("renders 404 page with noindex", async () => {

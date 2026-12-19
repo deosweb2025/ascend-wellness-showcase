@@ -15,6 +15,7 @@ import { services } from "@/data/services";
 
 const GMB_PROFILE_URL = "https://share.google/Zqh3tjosK3vrkssVc";
 const GOOGLE_MAPS_URL = "https://maps.app.goo.gl/sXFTutoU4aWrEfkE8";
+const JUSTDIAL_URL = "https://jsdl.in/DT-37L3B99ZA93";
 
 const quickLinks = [
   { name: "Home", path: "/" },
@@ -106,6 +107,25 @@ export const Footer = () => {
                   <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z" />
                 </svg>
               </a>
+              <a
+                href={JUSTDIAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/80 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label="Justdial Profile"
+                title="View ASCEND on Justdial"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4"
+                  fill="currentColor"
+                  fillRule="evenodd"
+                  aria-hidden="true"
+                >
+                  <path d="M8.5 5.5H10.8V14.2C10.8 16.9 9.1 18.5 6.4 18.5C4.5 18.5 3.2 17.6 2.5 16.2L4.4 14.9C4.8 15.8 5.5 16.3 6.4 16.3C7.7 16.3 8.5 15.5 8.5 14.1V5.5Z" />
+                  <path d="M18.9 5.5H21.2V18.2H18.9V17.1C18.1 18.0 17.0 18.5 15.6 18.5C13.2 18.5 11.6 16.6 11.6 14.0C11.6 11.4 13.2 9.5 15.6 9.5C17.0 9.5 18.1 10.0 18.9 10.9V5.5ZM16.2 11.6C14.7 11.6 13.8 12.6 13.8 14.0C13.8 15.4 14.7 16.4 16.2 16.4C17.7 16.4 18.8 15.4 18.8 14.0C18.8 12.6 17.7 11.6 16.2 11.6Z" />
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -146,44 +166,76 @@ export const Footer = () => {
               ))}
             </ul>
 
-            {/* Verified Google Business Profile Badge */}
-            <a
-              href={GMB_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-background/5 border border-background/15 hover:border-primary/60 hover:bg-background/10 transition-all duration-300 group max-w-full"
-              aria-label="Visit ASCEND Google Business Profile for reviews and directions"
-            >
-              <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
-                <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                  />
-                </svg>
-              </span>
-              <div className="min-w-0 text-left">
-                <span className="block text-xs font-semibold text-background group-hover:text-teal-300 transition-colors truncate">
-                  Google Business Profile
+            {/* Verified Directory Badges (Google Business Profile & Justdial) */}
+            <div className="mt-5 flex flex-col items-start gap-2.5">
+              <a
+                href={GMB_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-background/5 border border-background/15 hover:border-primary/60 hover:bg-background/10 transition-all duration-300 group max-w-full"
+                aria-label="Visit ASCEND Google Business Profile for reviews and directions"
+              >
+                <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
+                    <path
+                      fill="#4285F4"
+                      d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                    />
+                  </svg>
                 </span>
-                <span className="block text-[11px] text-background/80 truncate">
-                  Reviews, Photos &amp; Directions
+                <div className="min-w-0 text-left">
+                  <span className="block text-xs font-semibold text-background group-hover:text-teal-300 transition-colors truncate">
+                    Google Business Profile
+                  </span>
+                  <span className="block text-[11px] text-background/80 truncate">
+                    Reviews, Photos &amp; Directions
+                  </span>
+                </div>
+                <ExternalLink className="w-3.5 h-3.5 text-background/75 group-hover:text-teal-300 transition-colors flex-shrink-0" />
+              </a>
+
+              <a
+                href={JUSTDIAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-background/5 border border-background/15 hover:border-primary/60 hover:bg-background/10 transition-all duration-300 group max-w-full"
+                aria-label="Visit ASCEND Justdial Profile for ratings and enquiries"
+              >
+                <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fillRule="evenodd" aria-hidden="true">
+                    <path
+                      fill="#0076D7"
+                      d="M8.5 5.5H10.8V14.2C10.8 16.9 9.1 18.5 6.4 18.5C4.5 18.5 3.2 17.6 2.5 16.2L4.4 14.9C4.8 15.8 5.5 16.3 6.4 16.3C7.7 16.3 8.5 15.5 8.5 14.1V5.5Z"
+                    />
+                    <path
+                      fill="#FF6B00"
+                      d="M18.9 5.5H21.2V18.2H18.9V17.1C18.1 18.0 17.0 18.5 15.6 18.5C13.2 18.5 11.6 16.6 11.6 14.0C11.6 11.4 13.2 9.5 15.6 9.5C17.0 9.5 18.1 10.0 18.9 10.9V5.5ZM16.2 11.6C14.7 11.6 13.8 12.6 13.8 14.0C13.8 15.4 14.7 16.4 16.2 16.4C17.7 16.4 18.8 15.4 18.8 14.0C18.8 12.6 17.7 11.6 16.2 11.6Z"
+                    />
+                  </svg>
                 </span>
-              </div>
-              <ExternalLink className="w-3.5 h-3.5 text-background/75 group-hover:text-teal-300 transition-colors flex-shrink-0" />
-            </a>
+                <div className="min-w-0 text-left">
+                  <span className="block text-xs font-semibold text-background group-hover:text-teal-300 transition-colors truncate">
+                    Justdial Verified Listing
+                  </span>
+                  <span className="block text-[11px] text-background/80 truncate">
+                    Ratings, Reviews &amp; Info
+                  </span>
+                </div>
+                <ExternalLink className="w-3.5 h-3.5 text-background/75 group-hover:text-teal-300 transition-colors flex-shrink-0" />
+              </a>
+            </div>
           </div>
 
           {/* Contact Info */}

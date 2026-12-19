@@ -1,23 +1,21 @@
-import React, { useRef } from "react";
-import { m, useInView } from "framer-motion";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import aboutImage from "@/assets/about-preview.webp";
 
 export const AboutPreview = React.memo(() => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { ref, isInView } = useInViewOnce<HTMLElement>({ rootMargin: "-100px" });
 
   return (
     <section ref={ref} className="section-padding bg-background">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image */}
-          <m.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="relative"
+          <div
+            className={`relative transition-all duration-700 ease-out motion-reduce:transition-none ${
+              isInView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+            }`}
           >
             <div className="relative rounded-3xl overflow-hidden shadow-elevated">
               <img
@@ -34,13 +32,13 @@ export const AboutPreview = React.memo(() => {
             {/* Decorative element */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-sage/30 rounded-3xl -z-10" />
             <div className="absolute -top-6 -left-6 w-24 h-24 bg-secondary rounded-2xl -z-10" />
-          </m.div>
+          </div>
 
           {/* Content */}
-          <m.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
+          <div
+            className={`transition-all duration-700 delay-200 ease-out motion-reduce:transition-none ${
+              isInView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+            }`}
           >
             <span className="text-primary text-sm uppercase tracking-[0.2em] font-medium">
               <Link to="/about" className="hover:underline">
@@ -72,7 +70,7 @@ export const AboutPreview = React.memo(() => {
               Learn Our Story
               <ArrowRight className="w-5 h-5" />
             </Link>
-          </m.div>
+          </div>
         </div>
       </div>
     </section>

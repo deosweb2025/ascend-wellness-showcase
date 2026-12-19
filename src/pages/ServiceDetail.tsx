@@ -2,7 +2,6 @@ import { useParams, Navigate, Link } from "react-router-dom";
 import { services } from "@/data/services";
 import { PageLayout } from "@/components/layout";
 import { ServiceSidebar } from "@/components/layout/ServiceSidebar";
-import { m } from "framer-motion";
 import { ArrowLeft, CheckCircle2, Phone, Clock } from "lucide-react";
 import { AppointmentModal } from "@/components/AppointmentModal";
 import { useEffect } from "react";
@@ -46,11 +45,7 @@ const ServiceDetail = () => {
 
             {/* Main Content */}
             <div className="lg:w-2/3">
-              <m.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-              >
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none">
                 <Link
                   to="/services"
                   className="inline-flex items-center text-primary hover:gap-2 transition-all duration-300 mb-6 group"
@@ -108,18 +103,16 @@ const ServiceDetail = () => {
                   </h2>
                   <div className="grid sm:grid-cols-2 gap-4 mb-10">
                     {service.features.map((feature, idx) => (
-                      <m.div
+                      <div
                         key={idx}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.1 * idx }}
-                        className="flex items-start gap-3 p-4 bg-secondary/30 rounded-2xl border border-secondary/50"
+                        style={{ animationDelay: `${idx * 60}ms` }}
+                        className="flex items-start gap-3 p-4 bg-secondary/30 rounded-2xl border border-secondary/50 animate-in fade-in slide-in-from-left-4 duration-300 fill-mode-both motion-reduce:animate-none"
                       >
                         <CheckCircle2 className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
                         <span className="text-foreground/90 font-medium">
                           {feature}
                         </span>
-                      </m.div>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -155,7 +148,7 @@ const ServiceDetail = () => {
                     </a>
                   </div>
                 </div>
-              </m.div>
+              </div>
             </div>
           </div>
         </div>
