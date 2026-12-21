@@ -433,6 +433,48 @@ const OG_ROUTES: OgRouteDef[] = [
       tags: ["De-addiction Centre Kolkata", "Detoxification", "Dual Diagnosis", "Drug Rehab"],
     },
   },
+  {
+    outFile: "articles-ascend-best-rehab-kolkata.html",
+    routePath: "/articles/ascend-the-best-rehabilitation-centre-in-kolkata",
+    title: "ASCEND – The Best Rehabilitation Centre in Kolkata",
+    description:
+      "A complete family guide to ASCEND, recognized as the best rehabilitation centre in Kolkata—offering government-licensed care, senior psychiatrists, 24/7 residential support, and serene Salt Lake living.",
+    keywords:
+      "ascend best rehabilitation centre in kolkata, best rehabilitation centre in kolkata, best rehab in kolkata, premium rehab centre kolkata, residential rehabilitation salt lake",
+    imagePrefix: "ascend_best_rehab_kolkata_guide-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "ASCEND – The Best Rehabilitation Centre in Kolkata",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-09-08T00:00:00+05:30",
+      modifiedTime: "2026-09-08T00:00:00+05:30",
+      author: "Soumyadeep Dutta",
+      section: "De-addiction & Rehab",
+      tags: ["Best Rehabilitation Centre Kolkata", "Salt Lake Rehab", "Residential Recovery", "12-Step Care"],
+    },
+  },
+  {
+    outFile: "articles-ascend-addiction-treatment.html",
+    routePath: "/articles/ascend-addiction-treatment-centre-in-kolkata",
+    title: "ASCEND – Addiction Treatment Centre in Kolkata",
+    description:
+      "Discover how ASCEND serves as a specialized addiction treatment centre in Kolkata—delivering medically supervised detox, dual-diagnosis therapy, 12-Step recovery, and long-term relapse prevention.",
+    keywords:
+      "ascend addiction treatment centre in kolkata, addiction treatment centre in kolkata, substance abuse treatment kolkata, drug and alcohol treatment salt lake",
+    imagePrefix: "ascend_addiction_treatment_kolkata-",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "ASCEND – Addiction Treatment Centre in Kolkata",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-09-22T00:00:00+05:30",
+      modifiedTime: "2026-09-22T00:00:00+05:30",
+      author: "Niladri Roy Chowdhury",
+      section: "De-addiction & Rehab",
+      tags: ["Addiction Treatment Kolkata", "Medical Detoxification", "Dual Diagnosis", "Relapse Prevention"],
+    },
+  },
 ];
 
 const escapeHtmlAttr = (str: string) =>

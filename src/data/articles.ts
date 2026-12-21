@@ -11,6 +11,8 @@ import bestRehabKolkataImg from "@/assets/articles/best_rehab_kolkata_article.jp
 import alcoholRehabImg from "@/assets/articles/alcohol_rehab_article.jpg";
 import nashaMuktiImg from "@/assets/articles/nasha_mukti_kendra_article.jpg";
 import deaddictionCentreImg from "@/assets/articles/deaddiction_centre_article.jpg";
+import ascendBestRehabGuideImg from "@/assets/articles/ascend_best_rehab_kolkata_guide.jpg";
+import ascendAddictionTreatmentImg from "@/assets/articles/ascend_addiction_treatment_kolkata.jpg";
 import authorArjun from "@/assets/authors/author-arjun.webp";
 import authorSourav from "@/assets/authors/author-sourav.webp";
 import authorRitwik from "@/assets/authors/author-ritwik.webp";
@@ -23,6 +25,8 @@ import authorDebdeep from "@/assets/authors/author-debdeep.webp";
 import authorSubhajit from "@/assets/authors/author-subhajit.webp";
 import authorKaustav from "@/assets/authors/author-kaustav.webp";
 import authorPratik from "@/assets/authors/author-pratik.webp";
+import authorSoumyadeep from "@/assets/authors/author-soumyadeep.webp";
+import authorNiladri from "@/assets/authors/author-niladri.webp";
 
 export type ArticleCategory =
   | "De-addiction & Rehab"
@@ -592,6 +596,95 @@ export const articles: Article[] = [
     author: "Pratik Ghosh",
     authorAvatar: authorPratik,
     image: deaddictionCentreImg,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "13",
+    slug: "ascend-the-best-rehabilitation-centre-in-kolkata",
+    title: "ASCEND – The Best Rehabilitation Centre in Kolkata",
+    excerpt:
+      "A complete family guide to ASCEND, recognized as the best rehabilitation centre in Kolkata—offering government-licensed care, senior psychiatrists, 24/7 residential support, and serene Salt Lake living.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Choosing the Right Rehabilitation Centre Matters</h2>
+      <p>When a loved one is struggling with alcohol dependency, substance abuse, or co-occurring mental health challenges, selecting a trustworthy rehabilitation centre is a life-shaping decision. Families deserve more than isolated confinement or vague assurances—they need verified medical safety, dignified residential living, and transparent clinical accountability.</p>
+
+      <p>Situated at FF3, FF Block, Sector 3, Salt Lake (Near Water Tank No. 12), <a href="/services/rehabilitation">ASCEND is widely trusted as the best rehabilitation centre in Kolkata</a>, backed by more than 15 years of clinical excellence and over 1,000 individuals guided toward sustainable sobriety across Eastern India.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">What Makes ASCEND the Best Rehabilitation Centre in Kolkata?</h2>
+      <ul>
+        <li><strong>Government-Licensed Clinical Credibility:</strong> Licensed by the Government of West Bengal (Health Department) and recognized by the Government of India, every programme operates under strict medical and ethical standards.</li>
+        <li><strong>Senior Multidisciplinary Specialists:</strong> Treatment is directed by senior MD psychiatrists (Dr. Suparna Roy Chatterjee, Dr. Arunangshu Poddar, and Dr. Shiladitya Mukherjee), M.Phil clinical psychologists (Ms. Pallavi Majumder, Ms. Sucheta Chowdhury, and Ms. Bipasa Mondal), General Physician Dr. N. K. Mondal (M.B.B.S), nursing staff, and veteran peer motivators.</li>
+        <li><strong>24/7 Residential Care &amp; Structured OPD:</strong> Inpatient <a href="/services/rehabilitation">residential rehabilitation and emergency admissions</a> operate 24×7 every day, while our <a href="/services/opd">Psychological &amp; Psychiatric OPD</a> welcomes outpatients Tuesday through Sunday from 11:00 AM to 8:00 PM (closed Mondays).</li>
+        <li><strong>Dignified Salt Lake Campus &amp; WFH Flexibility:</strong> Spacious single private rooms, double rooms, and multi-sharing accommodations sit alongside a gym, swimming pool, in-house café, serene garden, and high-speed Wi-Fi—with supervised mobile and laptop access once acute stabilization is complete so working professionals and students stay on track.</li>
+        <li><strong>Inclusive Care &amp; Strict Confidentiality:</strong> Private admissions carry zero police or public records, fees are explained upfront without hidden surprises, and care is delivered fluently in Bengali, Hindi, and English with dedicated support for men, women, adolescents, and LGBTQ+ residents.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Our Structured Recovery &amp; Admission Process</h2>
+      <p>From the moment a family reaches out, our intake team keeps onboarding calm, respectful, and straightforward—requiring basic ID/address proof, a recent photograph, and prior medical history. Programmes typically span 30 to 180 days depending on clinical assessment, seamlessly transitioning into <a href="/services/daycare">Post-Rehabilitation Daycare</a> and regular <a href="/services/family">Family Support sessions</a> after discharge.</p>
+
+      <blockquote>"Sustainable recovery flourishes where medical psychiatry, healthy daily structure, and genuine human dignity work hand in hand."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Connect with Our Salt Lake Campus</h2>
+      <p>Conveniently accessible from Kolkata Airport (9.8 km) and Sealdah Railway Station (7.4 km), ASCEND serves families across Kolkata, West Bengal, Assam, Sikkim, Tripura, and beyond. Explore our <a href="/gallery">Salt Lake facility gallery</a>, review common questions on our <a href="/faq">FAQ page</a>, or <a href="/contact">reach our 24/7 helpline at +91 93318 68412</a> to schedule a confidential consultation.</p>
+    `,
+    category: "De-addiction & Rehab",
+    tags: ["Best Rehabilitation Centre Kolkata", "Salt Lake Rehab", "Residential Recovery", "12-Step Care"],
+    keywords:
+      "ascend best rehabilitation centre in kolkata, best rehabilitation centre in kolkata, best rehab in kolkata, premium rehab centre kolkata, residential rehabilitation salt lake",
+    readTime: 7,
+    date: "September 08, 2026",
+    author: "Soumyadeep Dutta",
+    authorAvatar: authorSoumyadeep,
+    image: ascendBestRehabGuideImg,
+    ogImageWidth: 1200,
+    ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "14",
+    slug: "ascend-addiction-treatment-centre-in-kolkata",
+    title: "ASCEND – Addiction Treatment Centre in Kolkata",
+    excerpt:
+      "Discover how ASCEND serves as a specialized addiction treatment centre in Kolkata—delivering medically supervised detox, dual-diagnosis therapy, 12-Step recovery, and long-term relapse prevention.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Understanding Addiction as a Treatable Medical Condition</h2>
+      <p>Addiction is not a moral failing or a simple lapse in willpower—it is a complex neurobiological and psychological condition that reshapes stress responses, judgement, and emotional regulation. Overcoming dependency safely requires structured clinical care rather than sudden unmonitored withdrawal at home.</p>
+
+      <p>As a dedicated <a href="/services/rehabilitation">addiction treatment centre in Kolkata</a>, ASCEND treats every patient with individualized medical precision, psychological insight, and compassionate family support.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Substances &amp; Dependencies Treated at ASCEND</h2>
+      <p>Our clinical team handles a wide spectrum of chemical and behavioural dependencies under one roof in Sector 3, Salt Lake:</p>
+      <ul>
+        <li><strong>Alcohol Dependence:</strong> Supervised withdrawal management to prevent seizures or severe tremors, followed by relapse-prevention counselling.</li>
+        <li><strong>Opioids, Cannabis &amp; Stimulants:</strong> Structured medical stabilization and behavioural therapy for heroin, brown sugar, marijuana, cocaine, and injectable substances.</li>
+        <li><strong>Prescription &amp; Over-the-Counter Misuse:</strong> Careful medical tapering and mood stabilization for sedatives, sleeping pills, painkillers, cough syrups, and inhalants.</li>
+        <li><strong>Behavioural &amp; Dual-Diagnosis Care:</strong> Integrated treatment for gambling, compulsive screen/gaming habits, and co-occurring anxiety, depression, trauma, or psychosis.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Inside ASCEND's Four-Stage Addiction Treatment Framework</h2>
+      <ul>
+        <li><strong>Stage 1 – Medical Evaluation &amp; Safe Detoxification:</strong> Thorough physical screening by our general physician and psychiatrists, coupled with 24/7 nursing oversight to keep withdrawal comfortable and medically secure.</li>
+        <li><strong>Stage 2 – Evidence-Based Psychotherapy:</strong> One-on-one Cognitive Behavioural Therapy (CBT), motivational interviewing, and trauma-informed counselling led by M.Phil clinical psychologists.</li>
+        <li><strong>Stage 3 – 12-Step Fellowship &amp; Daily Routine:</strong> Globally proven 12-Step group sessions, peer mentorship from recovered motivators, mindfulness meditation, fitness training, and balanced nutrition.</li>
+        <li><strong>Stage 4 – Family Healing &amp; Relapse Prevention:</strong> Dedicated <a href="/services/family">Family Support sessions</a> (held thrice monthly), <a href="/services/daycare">Post-Rehabilitation Daycare</a> (30–90 days), and flexible outpatient follow-ups via our <a href="/services/opd">Psychiatric OPD</a>.</li>
+      </ul>
+
+      <blockquote>"Effective addiction treatment goes beyond stopping substance use—it rebuilds emotional resilience, healthy relationships, and daily purpose."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Confidential Guidance Is Available 24/7</h2>
+      <p>Early intervention makes recovery smoother and safer. Residential addiction treatment at ASCEND Salt Lake is open <strong>24×7 every day</strong>, while outpatient evaluations are available Tuesday through Sunday, 11:00 AM – 8:00 PM (closed Mondays). Visit our <a href="/about">About page</a> or <a href="/contact">call +91 93318 68412 today</a> for discreet guidance in Bengali, Hindi, or English.</p>
+    `,
+    category: "De-addiction & Rehab",
+    tags: ["Addiction Treatment Kolkata", "Medical Detoxification", "Dual Diagnosis", "Relapse Prevention"],
+    keywords:
+      "ascend addiction treatment centre in kolkata, addiction treatment centre in kolkata, substance abuse treatment kolkata, drug and alcohol treatment salt lake",
+    readTime: 7,
+    date: "September 22, 2026",
+    author: "Niladri Roy Chowdhury",
+    authorAvatar: authorNiladri,
+    image: ascendAddictionTreatmentImg,
     ogImageWidth: 1200,
     ogImageHeight: 675,
     featured: true,
