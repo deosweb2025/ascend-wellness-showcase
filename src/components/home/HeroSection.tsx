@@ -63,7 +63,7 @@ export const HeroSection = React.memo(() => {
               </button>
             </AppointmentModal>
             <a
-              href="https://drive.google.com/file/d/1LZY9FuW1uo8vVD5AM_VwQ7llnVC7fsNJ/view?usp=sharing"
+              href="https://drive.google.com/file/d/1h40whT5Tggh1ara0g9hEj2Y2cgocFEQQ/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-primary-foreground/15 backdrop-blur-sm border border-primary-foreground/35 text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:bg-primary-foreground/25 w-full sm:w-auto"
