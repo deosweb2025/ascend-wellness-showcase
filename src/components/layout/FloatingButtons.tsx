@@ -1,13 +1,22 @@
 import { Phone } from "lucide-react";
 
-export const FloatingButtons = () => {
-  const phoneNumber = "+919331868412";
+interface FloatingButtonsProps {
+  phoneNumber?: string;
+  whatsappMessage?: string;
+}
+
+export const FloatingButtons = ({
+  phoneNumber = "+919331868412",
+  whatsappMessage: customWhatsappMessage,
+}: FloatingButtonsProps) => {
+  const digitsOnly = phoneNumber.replace(/[^\d]/g, "");
   const whatsappMessage = encodeURIComponent(
-    "Hello, I would like to know more about ASCEND Rehabilitation Centre."
+    customWhatsappMessage ??
+      "Hello, I would like to know more about ASCEND Rehabilitation Centre."
   );
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-center gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[35] flex flex-col items-center gap-3">
       {/* Call Button */}
       <a
         href={`tel:${phoneNumber}`}
@@ -19,7 +28,7 @@ export const FloatingButtons = () => {
 
       {/* WhatsApp Button */}
       <a
-        href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
+        href={`https://wa.me/${digitsOnly}?text=${whatsappMessage}`}
         target="_blank"
         rel="noopener noreferrer"
         className="w-12 h-12 sm:w-14 sm:h-14 bg-[#1ea952] text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-[#198f45] animate-in zoom-in-75 fade-in duration-700"

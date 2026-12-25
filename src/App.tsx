@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // Keep landing route eager for fast LCP; lazy-load secondary routes
 import Index from "./pages/Index";
 const Services = lazy(() => import("./pages/Services"));
+const OPD = lazy(() => import("./pages/OPD"));
 const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 const About = lazy(() => import("./pages/About"));
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -30,6 +31,7 @@ const App = () => (
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/opd" element={<OPD />} />
         <Route path="/services/:serviceId" element={<ServiceDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/gallery" element={<Gallery />} />

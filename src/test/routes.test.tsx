@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
-import { render, cleanup, waitFor } from "@testing-library/react";
+import { render, cleanup, waitFor, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import fs from "node:fs";
 import path from "node:path";
@@ -7,6 +7,7 @@ import path from "node:path";
 import { articles } from "@/data/articles";
 import Index from "@/pages/Index";
 import Services from "@/pages/Services";
+import OPD from "@/pages/OPD";
 import ServiceDetail from "@/pages/ServiceDetail";
 import About from "@/pages/About";
 import Gallery from "@/pages/Gallery";
@@ -25,6 +26,7 @@ function renderRoute(initialEntry: string) {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/opd" element={<OPD />} />
         <Route path="/services/:serviceId" element={<ServiceDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/gallery" element={<Gallery />} />
@@ -69,6 +71,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     { path: "/", expectedType: "website", expectedUrl: "https://ascendindia.org.in/", titleIncludes: "ASCEND" },
     { path: "/services", expectedType: "website", expectedUrl: "https://ascendindia.org.in/services", titleIncludes: "Services" },
     { path: "/services/rehabilitation", expectedType: "website", expectedUrl: "https://ascendindia.org.in/services/rehabilitation", titleIncludes: "Rehabilitation" },
+    { path: "/services/opd", expectedType: "website", expectedUrl: "https://ascendindia.org.in/services/opd", titleIncludes: "Psychological & Psychiatric OPD" },
     { path: "/about", expectedType: "website", expectedUrl: "https://ascendindia.org.in/about", titleIncludes: "About ASCEND" },
     { path: "/gallery", expectedType: "website", expectedUrl: "https://ascendindia.org.in/gallery", titleIncludes: "Gallery" },
     { path: "/articles", expectedType: "website", expectedUrl: "https://ascendindia.org.in/articles", titleIncludes: "Articles" },
@@ -132,6 +135,39 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("renders dedicated OPD page with Clinical Associates filter, OPD hours, spaces, and 7980378158 phone", async () => {
+    const { getByRole, getByText, getAllByRole, queryByText } = renderRoute("/services/opd");
+    await waitFor(() => {
+      expect(document.title).toContain("Psychological & Psychiatric OPD");
+    });
+
+    expect(getByText(/OPD Hours: Tue – Sun, 11:00 AM – 8:00 PM/i)).toBeInTheDocument();
+    expect(getByText("Dr. Suparna Roy Chatterjee")).toBeInTheDocument();
+    expect(getByText("Ms. Chandrani Sadhukhan")).toBeInTheDocument();
+    expect(getByText("Ms. Rajosri Dhar")).toBeInTheDocument();
+    expect(getByText("Family Lounge")).toBeInTheDocument();
+
+    const opdTelLinks = getAllByRole("link", { name: /79803 78158|Call now/i });
+    expect(opdTelLinks.some((el) => el.getAttribute("href") === "tel:+917980378158")).toBe(true);
+    const floatingWhatsapp = getByRole("link", { name: /WhatsApp chat/i });
+    expect(floatingWhatsapp.getAttribute("href")).toContain("https://wa.me/917980378158");
+    expect(document.body.innerHTML).not.toContain("93318");
+
+    const opdGmbLinks = getAllByRole("link", { name: /Google Business Profile|Google Profile/i });
+    expect(opdGmbLinks.length).toBeGreaterThan(0);
+    for (const gmbLink of opdGmbLinks) {
+      expect(gmbLink.getAttribute("href")).toBe("https://share.google/vxV4c5YYN7v5dlu7E");
+    }
+
+    fireEvent.click(getByRole("tab", { name: /Doctors \(4\)/i }));
+    expect(getByText("Dr. Arunangshu Poddar")).toBeInTheDocument();
+    expect(queryByText("Ms. Pallavi Majumder")).toBeNull();
+
+    fireEvent.click(getByRole("tab", { name: /Psychologists \(5\)/i }));
+    expect(getByText("Ms. Pallavi Majumder")).toBeInTheDocument();
+    expect(queryByText("Dr. N. K. Mondal")).toBeNull();
   });
 
   it("renders footer Justdial link with accessible label", () => {

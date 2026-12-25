@@ -130,9 +130,9 @@ const OG_ROUTES: OgRouteDef[] = [
     routePath: "/services/opd",
     title: "Psychological & Psychiatric OPD in Kolkata | ASCEND Rehab",
     description:
-      "Comprehensive outpatient psychiatric evaluation, clinical psychology, medication management, and counselling therapy in Kolkata.",
+      "Consult experienced MD neuropsychiatrists and RCI-registered clinical psychologists at ASCEND's Psychological & Psychiatric OPD in Salt Lake, Kolkata. Open Tue–Sun, 11 AM–8 PM. Call +91 79803 78158.",
     keywords:
-      "psychological and psychiatric opd, stress management and anxiety clinic in kolkata, best de-addiction centre in kolkata",
+      "psychological and psychiatric opd, psychiatrist in kolkata, psychiatrist in salt lake kolkata, clinical psychologist kolkata, stress management and anxiety clinic in kolkata, counselling centre kolkata, de-addiction opd kolkata",
     imagePrefix: "service-psychological-opd1-",
     imageWidth: 1200,
     imageHeight: 813,

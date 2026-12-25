@@ -27,10 +27,25 @@ const quickLinks = [
   { name: "Contact Us", path: "/contact" },
 ];
 
-export const Footer = () => {
+const formatPhoneDisplay = (raw: string) => {
+  const digits = raw.replace(/[^\d]/g, "");
+  const local = digits.length > 10 ? digits.slice(-10) : digits;
+  return local.length === 10
+    ? `+91 ${local.slice(0, 5)} ${local.slice(5)}`
+    : raw;
+};
+
+export const Footer = ({
+  phoneNumber = "+919331868412",
+  googleProfileUrl = GMB_PROFILE_URL,
+}: {
+  phoneNumber?: string;
+  googleProfileUrl?: string;
+}) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  const displayPhone = formatPhoneDisplay(phoneNumber);
 
   return (
     <footer className="bg-foreground text-background relative">
@@ -91,7 +106,7 @@ export const Footer = () => {
                 <Youtube className="w-4 h-4" />
               </a>
               <a
-                href={GMB_PROFILE_URL}
+                href={googleProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-background/10 flex items-center justify-center text-background/80 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
@@ -169,7 +184,7 @@ export const Footer = () => {
             {/* Verified Directory Badges (Google Business Profile & Justdial) */}
             <div className="mt-5 flex flex-col items-start gap-2.5">
               <a
-                href={GMB_PROFILE_URL}
+                href={googleProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-background/5 border border-background/15 hover:border-primary/60 hover:bg-background/10 transition-all duration-300 group max-w-full"
@@ -268,10 +283,10 @@ export const Footer = () => {
                 <li className="flex items-center gap-3">
                   <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-teal-300 flex-shrink-0" />
                   <a
-                    href="tel:+919331868412"
-                    className="text-background/80 hover:text-background text-sm transition-colors"
+                    href={`tel:${phoneNumber}`}
+                    className="text-background/80 hover:text-background text-sm transition-colors whitespace-nowrap"
                   >
-                    +91 93318 68412
+                    {displayPhone}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">

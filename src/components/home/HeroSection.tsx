@@ -10,7 +10,7 @@ export const HeroSection = React.memo(() => {
       <div className="absolute inset-0">
         <picture>
           <source media="(max-width: 768px)" srcSet="/hero-home-mobile.webp" type="image/webp" />
-          <source srcSet="/hero-home.webp" type="image/webp" />
+          <source srcSet="/hero-home.webp" type="image/webp"/>
           <img
             src="/hero-home.jpg"
             alt="ASCEND - Best Rehabilitation Centre in Kolkata, Alcohol Rehab & Nasha Mukti Kendra"

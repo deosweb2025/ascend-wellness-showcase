@@ -2,7 +2,17 @@ import React, { lazy, Suspense, useState } from "react";
 
 const AppointmentModalDialog = lazy(() => import("./AppointmentModalDialog"));
 
-export function AppointmentModal({ children }: { children: React.ReactNode }) {
+interface AppointmentModalProps {
+  children: React.ReactNode;
+  defaultService?: "Residential Rehabilitation" | "OPD";
+  phoneNumber?: string;
+}
+
+export function AppointmentModal({
+  children,
+  defaultService,
+  phoneNumber,
+}: AppointmentModalProps) {
   const [hasOpened, setHasOpened] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -19,7 +29,12 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
       </span>
       {hasOpened && (
         <Suspense fallback={null}>
-          <AppointmentModalDialog open={open} onOpenChange={setOpen} />
+          <AppointmentModalDialog
+            open={open}
+            onOpenChange={setOpen}
+            defaultService={defaultService}
+            phoneNumber={phoneNumber}
+          />
         </Suspense>
       )}
     </>

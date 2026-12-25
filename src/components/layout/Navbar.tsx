@@ -46,7 +46,7 @@ export const Navbar = () => {
     <>
       {/* HEADER */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-[45] transition-colors duration-300 ${
           isScrolled || !isHomePage
             ? "bg-background/95 backdrop-blur-md shadow-soft"
             : "bg-transparent"
@@ -132,8 +132,8 @@ export const Navbar = () => {
           />
 
           {/* Sidebar */}
-          <div className="absolute right-0 top-0 bottom-0 w-72 sm:w-80 bg-background shadow-xl p-6 pt-24 animate-in slide-in-from-right duration-300">
-            <nav className="flex flex-col gap-6" aria-label="Mobile navigation">
+          <div className="absolute right-0 top-0 bottom-0 w-72 sm:w-80 bg-background shadow-xl p-6 pt-20 sm:pt-24 pb-8 overflow-y-auto animate-in slide-in-from-right duration-300">
+            <nav className="flex flex-col gap-5 sm:gap-6" aria-label="Mobile navigation">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
