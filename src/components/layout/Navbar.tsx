@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/ascend-logo.png";
+import { AppointmentModal } from "@/components/AppointmentModal";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -16,6 +17,7 @@ const navLinks = [
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === "/";
 
@@ -31,6 +33,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setIsAppointmentOpen(false);
   }, [location]);
 
   useEffect(() => {
@@ -90,12 +93,13 @@ export const Navbar = () => {
 
             {/* CTA BUTTON */}
             <div className="hidden lg:flex items-center gap-4">
-              <Link
-                to="/contact"
+              <button
+                type="button"
+                onClick={() => setIsAppointmentOpen(true)}
                 className="flex items-center justify-center bg-primary text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg"
               >
                 Book Appointment
-              </Link>
+              </button>
             </div>
 
             {/* MOBILE MENU BUTTON */}
@@ -150,18 +154,26 @@ export const Navbar = () => {
 
               {/* MOBILE CTA */}
               <div className="mt-6">
-                <Link
-                  to="/contact"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsAppointmentOpen(true);
+                  }}
                   className="flex items-center justify-center bg-primary text-primary-foreground px-6 py-4 rounded-full font-medium w-full"
                 >
                   Book Appointment
-                </Link>
+                </button>
               </div>
             </nav>
           </div>
         </div>
       )}
+
+      <AppointmentModal
+        open={isAppointmentOpen}
+        onOpenChange={setIsAppointmentOpen}
+      />
     </>
   );
 };

@@ -31,7 +31,9 @@ export const ArticleCard = ({ article, index }: ArticleCardProps) => {
             width="600"
             height="338"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            loading="lazy"
+            // @ts-expect-error: fetchpriority is not in React 18 types yet
+            fetchpriority={index === 0 ? "high" : undefined}
+            loading={index < 3 ? "eager" : "lazy"}
             decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

@@ -17,6 +17,11 @@ const CATEGORIES: FilterOption[] = [
   "Recovery Stories",
 ];
 
+const getArticleTimestamp = (dateStr: string) => {
+  const ts = Date.parse(`${dateStr} UTC`);
+  return Number.isNaN(ts) ? 0 : ts;
+};
+
 const Articles = () => {
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -25,9 +30,17 @@ const Articles = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  const sortedArticles = useMemo(
+    () =>
+      [...articles].sort(
+        (a, b) => getArticleTimestamp(b.date) - getArticleTimestamp(a.date)
+      ),
+    []
+  );
+
   const filteredArticles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return articles.filter((article) => {
+    return sortedArticles.filter((article) => {
       const matchesCategory =
         selectedCategory === "All" || article.category === selectedCategory;
       if (!matchesCategory) return false;
@@ -36,19 +49,21 @@ const Articles = () => {
         article.title.toLowerCase().includes(q) ||
         article.excerpt.toLowerCase().includes(q) ||
         article.category.toLowerCase().includes(q) ||
+        article.keywords.toLowerCase().includes(q) ||
+        article.author.toLowerCase().includes(q) ||
         article.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [sortedArticles, selectedCategory, searchQuery]);
 
   const blogSchema = useMemo(
     () => ({
       "@context": "https://schema.org",
       "@type": "Blog",
       "@id": "https://ascendindia.org.in/articles#blog",
-      "name": "ASCEND Rehabilitation & De-Addiction Insights Blog",
+      "name": "ASCEND Rehabilitation, De-Addiction & Psychiatric OPD Insights Blog",
       "description":
-        "Evidence-based guides on alcohol rehabilitation, drug de-addiction, Nesha & Nasha Mukti Kendra care, infrastructure, clinical experts, and recovery stories from ASCEND Kolkata.",
+        "Evidence-based guides on psychological & psychiatric OPD, alcohol rehabilitation, drug de-addiction, Nesha & Nasha Mukti Kendra care, infrastructure, clinical experts, and recovery stories from ASCEND Kolkata.",
       "url": "https://ascendindia.org.in/articles",
       "inLanguage": "en-IN",
       "publisher": {
@@ -56,28 +71,38 @@ const Articles = () => {
         "@id": "https://ascendindia.org.in/#organization",
         "name": "ASCEND – Premium Rehabilitation Centre",
       },
-      "blogPost": articles.map((a) => ({
-        "@type": "BlogPosting",
-        "headline": a.title,
-        "description": a.excerpt,
-        "url": `https://ascendindia.org.in/articles/${a.slug}`,
-        "author": {
-          "@type": "Person",
-          "name": a.author,
-        },
-      })),
+      "blogPost": sortedArticles.map((a) => {
+        const ts = getArticleTimestamp(a.date);
+        const isoDate = ts ? new Date(ts).toISOString().split("T")[0] : "2026-04-22";
+        const absImg = a.image.startsWith("http")
+          ? a.image
+          : `https://ascendindia.org.in${a.image.startsWith("/") ? "" : "/"}${a.image}`;
+        return {
+          "@type": "BlogPosting",
+          "headline": a.title,
+          "description": a.excerpt,
+          "image": absImg,
+          "datePublished": isoDate,
+          "keywords": a.keywords,
+          "url": `https://ascendindia.org.in/articles/${a.slug}`,
+          "author": {
+            "@type": "Person",
+            "name": a.author,
+          },
+        };
+      }),
     }),
-    []
+    [sortedArticles]
   );
 
   return (
     <PageLayout
       seoProps={{
-        title: "De-Addiction & Rehabilitation Articles | ASCEND Kolkata",
+        title: "De-Addiction, Rehab & Psychiatric OPD Articles | ASCEND Kolkata",
         description:
-          "Read recovery guides and insights from ASCEND, Kolkata's best rehabilitation & de-addiction centre: alcohol rehab, Nesha & Nasha Mukti Kendra care, Salt Lake infrastructure, WFH support, and clinical experts.",
+          "Read recovery guides and clinical insights from ASCEND Kolkata: Psychological & Psychiatric OPD care, alcohol rehab, Nesha & Nasha Mukti Kendra care, Salt Lake infrastructure, WFH support, and clinical experts.",
         keywords:
-          "best rehabilitation centre in kolkata, alcohol rehabilitation centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, best de-addiction centre in kolkata, best rehab in kolkata",
+          "psychological and psychiatric opd in kolkata, best rehabilitation centre in kolkata, alcohol rehabilitation centre in kolkata, nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, best de-addiction centre in kolkata, best rehab in kolkata",
         canonical: "https://ascendindia.org.in/articles",
         ogImage: articles[0]?.image,
         ogImageAlt: "ASCEND Kolkata De-Addiction & Recovery Articles",
@@ -106,6 +131,10 @@ const Articles = () => {
             </h1>
             <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
               Expert clinical guides on{" "}
+              <Link to="/services/opd" className="text-primary font-medium hover:underline">
+                Psychological &amp; Psychiatric OPD care
+              </Link>
+              ,{" "}
               <Link to="/services/rehabilitation" className="text-primary font-medium hover:underline">
                 alcohol rehabilitation, Nesha Mukti Kendra care, and de-addiction in Kolkata
               </Link>
@@ -124,7 +153,7 @@ const Articles = () => {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles (e.g. alcohol, detox, WFH, Nasha Mukti)..."
+              placeholder="Search articles (e.g. OPD, psychiatrist, alcohol, WFH, Nasha Mukti)..."
               aria-label="Search articles"
               className="w-full pl-11 pr-10 py-3 rounded-full bg-secondary/50 border border-border/60 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
             />

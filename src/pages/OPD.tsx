@@ -24,7 +24,7 @@ import {
   Users,
 } from "lucide-react";
 import { PageLayout } from "@/components/layout";
-import { AppointmentModal } from "@/components/AppointmentModal";
+import { OPD_BOOKING_URL } from "@/lib/constants";
 import {
   Accordion,
   AccordionContent,
@@ -280,9 +280,8 @@ const AssociateCard = ({ member }: { member: TeamAssociate }) => (
         alt={`${member.name} — ${member.role} at ASCEND Kolkata`}
         width="238"
         height="268"
-        className={`w-full h-full object-contain block ${
-          member.cropScaleClass ?? ""
-        }`}
+        className={`w-full h-full object-contain block ${member.cropScaleClass ?? ""
+          }`}
         loading="lazy"
         decoding="async"
       />
@@ -456,26 +455,23 @@ const OPD = () => {
             </h1>
 
             <p className="text-primary-foreground/90 text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-7 sm:mb-8">
-              Confidential, evidence-based psychiatric consultations, RCI-registered
-              clinical psychological assessments, and structured psychotherapy in Salt
-              Lake—designed for individuals and families seeking lasting clarity without
-              interrupting work, studies, or home life.
+              Confidential, evidence-based psychiatric consultations delivered by a team of experienced psychiatrists,
+              alongside comprehensive psychological assessments, structured psychotherapy and counselling by RCI-registered
+              clinical psychologists in Salt Lake, Kolkata. Our integrated approach to mental healthcare helps individuals
+              and families achieve lasting mental clarity and emotional well-being without disrupting their work, studies, or everyday lives.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 mb-7 sm:mb-8">
-              <AppointmentModal
-                defaultService="OPD"
-                phoneNumber={OPD_PHONE_WHATSAPP}
+              <a
+                href={OPD_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-7 py-3.5 sm:py-4 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-[1.03] whitespace-nowrap"
               >
-                <button
-                  type="button"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-7 py-3.5 sm:py-4 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 hover:shadow-glow hover:scale-[1.03] whitespace-nowrap"
-                >
-                  Book OPD Consultation
-                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
-                </button>
-              </AppointmentModal>
+                Book OPD Consultation
+                <ArrowRight className="w-4 h-4 flex-shrink-0" />
+              </a>
 
               <a
                 href={`tel:${OPD_PHONE_E164}`}
@@ -785,11 +781,10 @@ const OPD = () => {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setTeamFilter(tab.id)}
-                    className={`flex-1 sm:flex-none px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
-                      active
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-foreground/75 hover:text-foreground hover:bg-secondary/60"
-                    }`}
+                    className={`flex-1 sm:flex-none px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${active
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-foreground/75 hover:text-foreground hover:bg-secondary/60"
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -825,13 +820,11 @@ const OPD = () => {
                   {psychologists.map((member, idx) => (
                     <div
                       key={member.name}
-                      className={`lg:col-span-2 ${
-                        idx === 3 ? "lg:col-start-2" : ""
-                      } ${
-                        idx === 4
+                      className={`lg:col-span-2 ${idx === 3 ? "lg:col-start-2" : ""
+                        } ${idx === 4
                           ? "sm:col-span-2 sm:max-w-sm sm:mx-auto sm:w-full lg:max-w-none"
                           : ""
-                      }`}
+                        }`}
                     >
                       <AssociateCard member={member} />
                     </div>
@@ -864,9 +857,8 @@ const OPD = () => {
             {opdSpaces.map((space, idx) => (
               <div
                 key={space.title}
-                className={`group rounded-2xl sm:rounded-3xl overflow-hidden bg-card border border-border/60 shadow-soft hover:shadow-elevated transition-all duration-300 flex flex-col ${
-                  idx < 2 ? "lg:col-span-3" : "lg:col-span-2"
-                } ${idx === 4 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                className={`group rounded-2xl sm:rounded-3xl overflow-hidden bg-card border border-border/60 shadow-soft hover:shadow-elevated transition-all duration-300 flex flex-col ${idx < 2 ? "lg:col-span-3" : "lg:col-span-2"
+                  } ${idx === 4 ? "sm:col-span-2 lg:col-span-2" : ""}`}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
@@ -957,18 +949,15 @@ const OPD = () => {
                   </li>
                 ))}
               </ul>
-              <AppointmentModal
-                defaultService="OPD"
-                phoneNumber={OPD_PHONE_WHATSAPP}
+              <a
+                href={OPD_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-full text-sm font-semibold hover:shadow-glow transition-all w-full sm:w-fit"
               >
-                <button
-                  type="button"
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 rounded-full text-sm font-semibold hover:shadow-glow transition-all w-full sm:w-fit"
-                >
-                  Book OPD Visit
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </AppointmentModal>
+                Book OPD Visit
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
 
             <div className="bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-border/70 shadow-soft flex flex-col">
@@ -1031,6 +1020,16 @@ const OPD = () => {
               </AccordionItem>
             ))}
           </Accordion>
+
+          <p className="text-center text-sm text-muted-foreground mt-8">
+            Want a deeper walkthrough of what to expect during your first visit?{" "}
+            <Link
+              to="/articles/psychological-psychiatric-opd-kolkata-salt-lake-guide"
+              className="text-primary font-medium hover:underline"
+            >
+              Read our Complete Psychological &amp; Psychiatric OPD Guide →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -1071,18 +1070,15 @@ const OPD = () => {
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-3">
-                <AppointmentModal
-                  defaultService="OPD"
-                  phoneNumber={OPD_PHONE_WHATSAPP}
+                <a
+                  href={OPD_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 px-6 sm:px-7 py-4 bg-primary-foreground text-primary rounded-full font-bold hover:scale-[1.02] transition-all shadow-elevated whitespace-nowrap"
                 >
-                  <button
-                    type="button"
-                    className="w-full flex items-center justify-center gap-2 px-6 sm:px-7 py-4 bg-primary-foreground text-primary rounded-full font-bold hover:scale-[1.02] transition-all shadow-elevated whitespace-nowrap"
-                  >
-                    Book OPD Consultation
-                    <ArrowRight className="w-4 h-4 flex-shrink-0" />
-                  </button>
-                </AppointmentModal>
+                  Book OPD Consultation
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                </a>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a

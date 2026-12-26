@@ -60,6 +60,7 @@
     { "source": "/articles/best-de-addiction-centre-kolkata-medical-detox-care", "destination": "/og/articles-best-deaddiction-centre.html" },
     { "source": "/articles/ascend-the-best-rehabilitation-centre-in-kolkata", "destination": "/og/articles-ascend-best-rehab-kolkata.html" },
     { "source": "/articles/ascend-addiction-treatment-centre-in-kolkata", "destination": "/og/articles-ascend-addiction-treatment.html" },
+    { "source": "/articles/psychological-psychiatric-opd-kolkata-salt-lake-guide", "destination": "/og/articles-opd-kolkata.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

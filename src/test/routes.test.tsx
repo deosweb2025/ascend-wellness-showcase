@@ -84,6 +84,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     { path: "/articles/best-de-addiction-centre-kolkata-medical-detox-care", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/best-de-addiction-centre-kolkata-medical-detox-care", titleIncludes: "Best De-Addiction Centre" },
     { path: "/articles/ascend-the-best-rehabilitation-centre-in-kolkata", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/ascend-the-best-rehabilitation-centre-in-kolkata", titleIncludes: "The Best Rehabilitation Centre in Kolkata" },
     { path: "/articles/ascend-addiction-treatment-centre-in-kolkata", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/ascend-addiction-treatment-centre-in-kolkata", titleIncludes: "Addiction Treatment Centre in Kolkata" },
+    { path: "/articles/psychological-psychiatric-opd-kolkata-salt-lake-guide", expectedType: "article", expectedUrl: "https://ascendindia.org.in/articles/psychological-psychiatric-opd-kolkata-salt-lake-guide", titleIncludes: "Psychological & Psychiatric OPD in Kolkata" },
     { path: "/faq", expectedType: "website", expectedUrl: "https://ascendindia.org.in/faq", titleIncludes: "FAQs" },
     { path: "/contact", expectedType: "website", expectedUrl: "https://ascendindia.org.in/contact", titleIncludes: "Contact" },
   ];
@@ -161,6 +162,16 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
       expect(gmbLink.getAttribute("href")).toBe("https://share.google/vxV4c5YYN7v5dlu7E");
     }
 
+    const opdBookingLinks = getAllByRole("link", {
+      name: /Book OPD Consultation|Book OPD Visit/i,
+    });
+    expect(opdBookingLinks).toHaveLength(3);
+    for (const bookingLink of opdBookingLinks) {
+      expect(bookingLink).toHaveAttribute("href", "https://ascend.pbsboss.com/booking/");
+      expect(bookingLink).toHaveAttribute("target", "_blank");
+      expect(bookingLink).toHaveAttribute("rel", "noopener noreferrer");
+    }
+
     fireEvent.click(getByRole("tab", { name: /Doctors \(4\)/i }));
     expect(getByText("Dr. Arunangshu Poddar")).toBeInTheDocument();
     expect(queryByText("Ms. Pallavi Majumder")).toBeNull();
@@ -168,6 +179,47 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     fireEvent.click(getByRole("tab", { name: /Psychologists \(5\)/i }));
     expect(getByText("Ms. Pallavi Majumder")).toBeInTheDocument();
     expect(queryByText("Dr. N. K. Mondal")).toBeNull();
+  });
+
+  it("opens appointment popup from navbar Book Appointment buttons and redirects OPD option to pbsboss", async () => {
+    const { getAllByRole, getByRole, getByText, queryByRole } = renderRoute("/");
+
+    const bookButtons = getAllByRole("button", { name: /Book Appointment/i });
+    expect(bookButtons.length).toBeGreaterThanOrEqual(2);
+
+    // Click Navbar Book Appointment button (first button in header)
+    fireEvent.click(bookButtons[0]);
+
+    const dialog = await waitFor(() => getByRole("dialog"));
+    expect(dialog).toBeInTheDocument();
+    expect(getByText("What service are you looking for?")).toBeInTheDocument();
+
+    const opdOption = getByRole("link", { name: /OPD/i });
+    expect(opdOption).toHaveAttribute("href", "https://ascend.pbsboss.com/booking/");
+    expect(opdOption).toHaveAttribute("target", "_blank");
+    expect(opdOption).toHaveAttribute("rel", "noopener noreferrer");
+
+    // Verify Residential Rehabilitation option still opens its form
+    fireEvent.click(getByRole("button", { name: /Residential Rehabilitation/i }));
+    expect(getByText("Type of addiction:")).toBeInTheDocument();
+
+    // Close dialog and test mobile drawer Book Appointment button
+    fireEvent.click(getByRole("button", { name: /Close/i }));
+    await waitFor(() => {
+      expect(queryByRole("dialog")).toBeNull();
+    });
+
+    fireEvent.click(getByRole("button", { name: /Toggle mobile menu/i }));
+    const mobileBookButtons = getAllByRole("button", { name: /Book Appointment/i });
+    fireEvent.click(mobileBookButtons[mobileBookButtons.length - 1]);
+
+    await waitFor(() => {
+      expect(getByRole("dialog")).toBeInTheDocument();
+    });
+    expect(getByRole("link", { name: /OPD/i })).toHaveAttribute(
+      "href",
+      "https://ascend.pbsboss.com/booking/"
+    );
   });
 
   it("renders footer Justdial link with accessible label", () => {
@@ -189,7 +241,40 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     const uniqueAvatars = new Set(articles.map((a) => a.authorAvatar));
     expect(uniqueNames.size).toBe(articles.length);
     expect(uniqueAvatars.size).toBe(articles.length);
-    expect(articles.length).toBe(14);
+    expect(articles.length).toBe(15);
+  });
+
+  it("renders Articles newest-first with OPD blog searchable and OPD detail CTA linking to pbsboss", async () => {
+    const { getAllByRole, getByLabelText, queryByText } = renderRoute("/articles");
+    await waitFor(() => {
+      expect(document.title).toContain("Articles");
+    });
+
+    const articleHeadings = getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(articleHeadings[0]).toContain("Psychological & Psychiatric OPD in Kolkata");
+
+    const searchInput = getByLabelText("Search articles");
+    fireEvent.change(searchInput, { target: { value: "Dr. Suparna" } });
+    expect(getAllByRole("heading", { level: 2 })[0].textContent).toContain(
+      "Psychological & Psychiatric OPD in Kolkata"
+    );
+    expect(queryByText("Lost & Found – A Journey Back to Life")).toBeNull();
+  });
+
+  it("renders OPD blog detail with UTC-accurate published date and direct OPD booking CTA", async () => {
+    const { getByRole, getAllByRole } = renderRoute("/articles/psychological-psychiatric-opd-kolkata-salt-lake-guide");
+    await waitFor(() => {
+      expect(document.title).toContain("Psychological & Psychiatric OPD in Kolkata");
+    });
+
+    expect(getMeta('meta[property="article:published_time"]')).toBe("2026-12-26T00:00:00+05:30");
+    const ctaBooking = getByRole("link", { name: /Book OPD Consultation/i });
+    expect(ctaBooking).toHaveAttribute("href", "https://ascend.pbsboss.com/booking/");
+    const deskPhones = getAllByRole("link", { name: /\+91 79803 78158/i });
+    expect(deskPhones.length).toBeGreaterThanOrEqual(2);
+    for (const phoneLink of deskPhones) {
+      expect(phoneLink).toHaveAttribute("href", "tel:+917980378158");
+    }
   });
 
   it("verifies vercel.json OG rewrites match generated dist/og HTML shells when built", () => {
@@ -199,7 +284,7 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     const ogRewrites = vercel.rewrites.filter((r: { destination: string }) =>
       r.destination.startsWith("/og/")
     );
-    expect(ogRewrites.length).toBe(25);
+    expect(ogRewrites.length).toBe(26);
     for (const rw of ogRewrites) {
       const targetFile = path.resolve("dist", rw.destination.replace(/^\//, ""));
       expect(fs.existsSync(targetFile)).toBe(true);

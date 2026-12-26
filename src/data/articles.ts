@@ -13,6 +13,7 @@ import nashaMuktiImg from "@/assets/articles/nasha_mukti_kendra_article.jpg";
 import deaddictionCentreImg from "@/assets/articles/deaddiction_centre_article.jpg";
 import ascendBestRehabGuideImg from "@/assets/articles/ascend_best_rehab_kolkata_guide.jpg";
 import ascendAddictionTreatmentImg from "@/assets/articles/ascend_addiction_treatment_kolkata.jpg";
+import opdGuideImg from "@/assets/Service/service-outpatient-opd.jpg";
 import authorArjun from "@/assets/authors/author-arjun.webp";
 import authorSourav from "@/assets/authors/author-sourav.webp";
 import authorRitwik from "@/assets/authors/author-ritwik.webp";
@@ -27,6 +28,7 @@ import authorKaustav from "@/assets/authors/author-kaustav.webp";
 import authorPratik from "@/assets/authors/author-pratik.webp";
 import authorSoumyadeep from "@/assets/authors/author-soumyadeep.webp";
 import authorNiladri from "@/assets/authors/author-niladri.webp";
+import authorDrSuparna from "@/assets/authors/author-dr-suparna.webp";
 
 export type ArticleCategory =
   | "De-addiction & Rehab"
@@ -687,6 +689,84 @@ export const articles: Article[] = [
     image: ascendAddictionTreatmentImg,
     ogImageWidth: 1200,
     ogImageHeight: 675,
+    featured: true,
+  },
+  {
+    id: "15",
+    slug: "psychological-psychiatric-opd-kolkata-salt-lake-guide",
+    title: "Psychological & Psychiatric OPD in Kolkata: Complete Outpatient Care Guide",
+    excerpt:
+      "Consult senior MD neuropsychiatrists and RCI-registered clinical psychologists at ASCEND's Psychological & Psychiatric OPD in Salt Lake, Kolkata—for anxiety, depression, stress, marital therapy, and early de-addiction without inpatient admission.",
+    content: `
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Outpatient Mind Care Matters Before Crisis Strikes</h2>
+      <p>Mental health concerns, chronic workplace stress, panic episodes, relationship strain, and early substance habits rarely improve when ignored. Yet many working professionals, university students, and families across Kolkata hesitate to seek help because they assume visiting a psychiatric facility automatically means hospitalisation or heavy medication.</p>
+
+      <p>At <a href="/services/opd">ASCEND's Psychological &amp; Psychiatric OPD in Sector 3, Salt Lake, Kolkata</a>, outpatient care is built around privacy, clinical precision, and everyday practicality—helping you consult senior neuropsychiatrists and RCI-registered clinical psychologists while continuing your job, classes, and family responsibilities.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Conditions &amp; Concerns Treated at ASCEND's Kolkata OPD</h2>
+      <p>Our Salt Lake outpatient department serves as a trusted stress management, anxiety, and psychiatric evaluation clinic in Kolkata for adolescents, adults, couples, and older adults:</p>
+      <ul>
+        <li><strong>Depression, Burnout &amp; Mood Disorders:</strong> Persistent low mood, loss of motivation, emotional exhaustion, unresolved grief, and bipolar spectrum mood stabilisation.</li>
+        <li><strong>Anxiety, Panic, OCD &amp; Sleep Disturbances:</strong> Evidence-based relief for generalised anxiety, panic attacks, phobias, obsessive-compulsive thoughts, occupational overstress, and chronic insomnia.</li>
+        <li><strong>Marital &amp; Family Disharmony:</strong> Non-judgmental couples mediation, caregiver emotional support, and healthy boundary setting inside our dedicated Family Lounge.</li>
+        <li><strong>Adolescent &amp; Youth Behavioural Concerns:</strong> Age-appropriate psychological guidance for academic pressure, exam anxiety, social withdrawal, attention difficulties, and screen or gaming overuse.</li>
+        <li><strong>Early-Stage Substance &amp; Habit Care:</strong> Discreet outpatient screening and craving management for rising alcohol intake, cannabis use, prescription misuse, or behavioural addictions before inpatient detox becomes necessary.</li>
+        <li><strong>Dual Diagnosis &amp; Post-Rehab Continuity:</strong> Coordinated neuropsychiatric and psychological follow-ups for co-occurring conditions, careful medication reviews, and post-discharge relapse prevention.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Meet Our 4 Doctors &amp; 5 RCI-Registered Clinical Psychologists</h2>
+      <p>Accurate diagnosis and ethical care require a collaborative panel rather than rushed five-minute prescriptions. At <a href="/services/opd">ASCEND's OPD wing</a>, patients have access to a multidisciplinary team fluent in <strong>English, Hindi, and Bengali</strong>:</p>
+
+      <h3 class="text-xl font-bold mt-6 mb-3 text-foreground">Consultant Neuropsychiatrists &amp; General Physician</h3>
+      <ul>
+        <li><strong>Dr. Suparna Roy Chatterjee</strong> — MBBS, MD (Psychiatry, Cal), Gold Medalist: Diagnostic neuropsychiatric evaluations, depressive and anxiety disorders, dual-diagnosis care, and evidence-based pharmacotherapy.</li>
+        <li><strong>Dr. Arunangshu Poddar</strong> — MBBS, MD (Psychiatry), IPGMER &amp; SSKM Hospital: De-addiction psychiatry, stress and sleep-disorder care, and structured relapse prevention.</li>
+        <li><strong>Dr. Shiladitya Mukherjee</strong> — MBBS, MD (Psychiatry), Ruby &amp; KPC Medical College: Adult and adolescent neuropsychiatry, behavioural addictions, and personalised medication management.</li>
+        <li><strong>Dr. N. K. Mondal</strong> — MBBS, General Physician: Comprehensive physical health screening, vital-signs assessment, and medical comorbidity management alongside psychiatric consultations.</li>
+      </ul>
+
+      <h3 class="text-xl font-bold mt-6 mb-3 text-foreground">RCI-Registered Clinical Psychologists</h3>
+      <ul>
+        <li><strong>Ms. Pallavi Majumder</strong> — PGDDRM, M.Phil in Clinical Psychology (Assistant Professor, University of Calcutta): Psychodiagnostic assessments, Cognitive Behavioural Therapy (CBT), and complex emotional interventions.</li>
+        <li><strong>Ms. Sucheta Chowdhury</strong> — M.A. &amp; M.Phil in Clinical Psychology: Individual psychotherapy, stress and depression counselling, marital therapy, and family session facilitation.</li>
+        <li><strong>Ms. Bipasha Mondal</strong> — M.A. &amp; M.Phil in Clinical Psychology (Command Hospital): Trauma-informed counselling, anxiety and panic management, and emotional coping strategies.</li>
+        <li><strong>Ms. Chandrani Sadhukhan</strong> — RCI Regd. Clinical Psychologist, UGC-NET Qualified (2022): Adolescent counselling, emotional regulation therapy, interpersonal skill building, and psychometric evaluations.</li>
+        <li><strong>Ms. Rajosri Dhar</strong> — M.Sc. &amp; M.Phil in Clinical Psychology (PGIBMS): Clinical psychological testing, Motivational Enhancement Therapy (MET), and relapse-prevention counselling.</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">What to Expect During Your Outpatient Visit</h2>
+      <p>Every detail of our Sector 3 outpatient wing—from the clearly marked Reception &amp; OPD entrance and sunlit waiting area to sound-private consultation cabins and the Family Lounge—is designed to remove stigma and help you feel at ease:</p>
+      <ul>
+        <li><strong>No Prior Referral Required:</strong> Book directly for yourself, your spouse, a teenager, or a parent. Bringing previous prescriptions or diagnostic reports helps clinicians tailor your assessment immediately.</li>
+        <li><strong>Unhurried Clinical Evaluation:</strong> Private diagnostic interviews clarify root psychological, medical, and lifestyle factors without rushing.</li>
+        <li><strong>Ethical Prescribing Standard:</strong> Medication is advised strictly when clinically indicated; many anxiety, stress, marital, and adolescent concerns are treated primarily through CBT, psychotherapy, and structured counselling.</li>
+        <li><strong>100% Medical Confidentiality:</strong> Outpatient consultations, diagnoses, and records remain strictly private and are never shared with third parties without consent.</li>
+      </ul>
+
+      <blockquote>"Outpatient psychiatric and psychological care works best when evidence-based medicine, unhurried psychotherapy, and genuine family understanding come together without stigma."</blockquote>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">OPD vs. 24/7 Residential Rehabilitation: Choosing the Right Level of Care</h2>
+      <p>Outpatient OPD care is ideal when symptoms can be safely managed at home alongside daily work or education, or when a patient is stepping down from inpatient treatment for follow-up reviews. However, when severe physical alcohol or drug withdrawal, repeated relapses at home, or acute safety risks are present, our clinicians transparently guide families toward <a href="/services/rehabilitation">24/7 medically supervised Residential Rehabilitation</a> or <a href="/services/daycare">Post-Rehabilitation Daycare</a>.</p>
+
+      <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">OPD Timings, Salt Lake Address &amp; Online Appointment Booking</h2>
+      <p>Visit ASCEND's Psychological &amp; Psychiatric OPD at <strong>FF3, FF Block, Sector 3, Salt Lake (Bidhannagar), Near Water Tank No. 12, Kolkata – 700 106</strong> (9.8 km from Kolkata Airport and 7.4 km from Sealdah Railway Station):</p>
+      <ul>
+        <li><strong>OPD Consultation Hours:</strong> Tuesday – Sunday, <strong>11:00 AM – 8:00 PM</strong> (Closed on Mondays).</li>
+        <li><strong>Book OPD Online:</strong> Reserve your outpatient slot directly via our <a href="https://ascend.pbsboss.com/booking/" target="_blank" rel="noopener noreferrer">OPD Online Booking Portal</a>.</li>
+        <li><strong>OPD Appointment Desk:</strong> Call <a href="tel:+917980378158">+91 79803 78158</a> during clinic hours or visit our <a href="/services/opd">dedicated OPD service page</a> for doctor schedules, clinic photos, and <a href="/faq">FAQs</a>.</li>
+      </ul>
+    `,
+    category: "Programmes & Care",
+    tags: ["Psychiatric OPD Kolkata", "Clinical Psychologist", "Mental Health Care", "Outpatient Counselling"],
+    keywords:
+      "psychological and psychiatric opd in kolkata, psychiatrist in salt lake kolkata, clinical psychologist kolkata, stress management and anxiety clinic in kolkata, counselling centre kolkata, de-addiction opd kolkata",
+    readTime: 9,
+    date: "December 26, 2026",
+    author: "Dr. Suparna Roy Chatterjee",
+    authorAvatar: authorDrSuparna,
+    image: opdGuideImg,
+    ogImageWidth: 1477,
+    ogImageHeight: 1066,
     featured: true,
   },
 ];

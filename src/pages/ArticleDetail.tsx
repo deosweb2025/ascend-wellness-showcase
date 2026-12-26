@@ -1,9 +1,10 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Clock, Calendar, Tag, Share2, Check, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Calendar, Tag, Share2, Check, Phone, ChevronRight } from "lucide-react";
 import { PageLayout } from "@/components/layout";
 import { articles } from "@/data/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { AppointmentModal } from "@/components/AppointmentModal";
+import { OPD_BOOKING_URL } from "@/lib/constants";
 import { useEffect, useMemo, useState } from "react";
 
 const ArticleDetail = () => {
@@ -18,12 +19,14 @@ const ArticleDetail = () => {
 
   const relatedArticles = useMemo(() => {
     if (!article) return [];
-    const sameCategory = articles.filter(
-      (a) => a.slug !== article.slug && a.category === article.category
-    );
-    const others = articles.filter(
-      (a) => a.slug !== article.slug && a.category !== article.category
-    );
+    const byNewest = (a: (typeof articles)[number], b: (typeof articles)[number]) =>
+      (Date.parse(`${b.date} UTC`) || 0) - (Date.parse(`${a.date} UTC`) || 0);
+    const sameCategory = articles
+      .filter((a) => a.slug !== article.slug && a.category === article.category)
+      .sort(byNewest);
+    const others = articles
+      .filter((a) => a.slug !== article.slug && a.category !== article.category)
+      .sort(byNewest);
     return [...sameCategory, ...others].slice(0, 3);
   }, [article]);
 
@@ -48,11 +51,18 @@ const ArticleDetail = () => {
     );
   }
 
-  // Build Article JSON-LD Schema with ISO 8601 date and absolute image URL
-  const parsedDate = Date.parse(article.date);
+  // Build Article JSON-LD Schema with UTC-safe ISO 8601 date and absolute image URL
+  const parsedDate = Date.parse(`${article.date} UTC`);
   const isoDate = Number.isNaN(parsedDate)
     ? "2026-04-22"
     : new Date(parsedDate).toISOString().split("T")[0];
+  const wordCount = article.content
+    .replace(/<[^>]+>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const isOpdArticle =
+    article.slug === "psychological-psychiatric-opd-kolkata-salt-lake-guide";
   const absoluteArticleImage = article.image.startsWith("http")
     ? article.image
     : `https://ascendindia.org.in${article.image.startsWith("/") ? "" : "/"}${article.image}`;
@@ -111,6 +121,8 @@ const ArticleDetail = () => {
     },
     "datePublished": isoDate,
     "dateModified": isoDate,
+    "wordCount": wordCount,
+    "timeRequired": `PT${article.readTime}M`,
     "articleSection": article.category,
     "keywords": article.keywords,
     "inLanguage": "en-IN",
@@ -122,6 +134,12 @@ const ArticleDetail = () => {
 
   return (
     <PageLayout
+      floatingPhoneNumber={isOpdArticle ? "+917980378158" : undefined}
+      floatingWhatsappMessage={
+        isOpdArticle
+          ? "Hello, I would like to book an OPD consultation at ASCEND Kolkata."
+          : undefined
+      }
       seoProps={{
         title: article.title,
         description: article.excerpt || `${article.title} - Read recovery insights from ASCEND Rehabilitation Centre in Kolkata.`,
@@ -150,6 +168,21 @@ const ArticleDetail = () => {
         <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-secondary/30 overflow-hidden">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500 motion-reduce:animate-none">
+              <nav
+                aria-label="Breadcrumb"
+                className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-muted-foreground mb-4"
+              >
+                <Link to="/" className="hover:text-primary transition-colors">
+                  Home
+                </Link>
+                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                <Link to="/articles" className="hover:text-primary transition-colors">
+                  Articles
+                </Link>
+                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+                <span className="text-foreground font-medium">{article.category}</span>
+              </nav>
+
               <Link to="/articles" className="inline-flex items-center gap-2 text-primary font-medium mb-8 group">
                 <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                 Back to Articles
@@ -257,27 +290,52 @@ const ArticleDetail = () => {
             {/* Confidential Consultation CTA */}
             <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-primary text-primary-foreground text-center shadow-glow">
               <h2 className="font-display text-2xl sm:text-3xl mb-3">
-                Need Confidential Guidance in Kolkata?
+                {isOpdArticle
+                  ? "Book Your Confidential OPD Consultation in Kolkata"
+                  : "Need Confidential Guidance in Kolkata?"}
               </h2>
               <p className="text-primary-foreground/85 text-sm sm:text-base mb-6 max-w-xl mx-auto">
                 Residential Rehabilitation is open 24/7 every day. OPD consultations are available Tue – Sun, 11:00 AM – 8:00 PM (Monday Closed).
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <AppointmentModal>
-                  <button
-                    type="button"
-                    className="w-full sm:w-auto px-7 py-3.5 bg-primary-foreground text-primary rounded-full font-semibold hover:scale-105 transition-all"
-                  >
-                    Book a Consultation
-                  </button>
-                </AppointmentModal>
-                <a
-                  href="tel:+919331868412"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 border-2 border-primary-foreground/35 rounded-full font-semibold hover:bg-primary-foreground/10 transition-all"
-                >
-                  <Phone className="w-4 h-4" />
-                  +91 93318 68412
-                </a>
+                {isOpdArticle ? (
+                  <>
+                    <a
+                      href={OPD_BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-primary-foreground text-primary rounded-full font-semibold hover:scale-105 transition-all"
+                    >
+                      Book OPD Consultation
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                    <a
+                      href="tel:+917980378158"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 border-2 border-primary-foreground/35 rounded-full font-semibold hover:bg-primary-foreground/10 transition-all"
+                    >
+                      <Phone className="w-4 h-4" />
+                      +91 79803 78158
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <AppointmentModal>
+                      <button
+                        type="button"
+                        className="w-full sm:w-auto px-7 py-3.5 bg-primary-foreground text-primary rounded-full font-semibold hover:scale-105 transition-all"
+                      >
+                        Book a Consultation
+                      </button>
+                    </AppointmentModal>
+                    <a
+                      href="tel:+919331868412"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 border-2 border-primary-foreground/35 rounded-full font-semibold hover:bg-primary-foreground/10 transition-all"
+                    >
+                      <Phone className="w-4 h-4" />
+                      +91 93318 68412
+                    </a>
+                  </>
+                )}
               </div>
             </div>
           </div>

@@ -475,6 +475,27 @@ const OG_ROUTES: OgRouteDef[] = [
       tags: ["Addiction Treatment Kolkata", "Medical Detoxification", "Dual Diagnosis", "Relapse Prevention"],
     },
   },
+  {
+    outFile: "articles-opd-kolkata.html",
+    routePath: "/articles/psychological-psychiatric-opd-kolkata-salt-lake-guide",
+    title: "Psychological & Psychiatric OPD in Kolkata: Complete Outpatient Care Guide | ASCEND",
+    description:
+      "Consult senior MD neuropsychiatrists and RCI-registered clinical psychologists at ASCEND's Psychological & Psychiatric OPD in Salt Lake, Kolkata—for anxiety, depression, stress, marital therapy, and early de-addiction without inpatient admission.",
+    keywords:
+      "psychological and psychiatric opd in kolkata, psychiatrist in salt lake kolkata, clinical psychologist kolkata, stress management and anxiety clinic in kolkata, counselling centre kolkata, de-addiction opd kolkata",
+    imagePrefix: "service-outpatient-opd-",
+    imageWidth: 1477,
+    imageHeight: 1066,
+    imageAlt: "Psychological & Psychiatric OPD in Kolkata: Complete Outpatient Care Guide",
+    ogType: "article",
+    articleMeta: {
+      publishedTime: "2026-12-26T00:00:00+05:30",
+      modifiedTime: "2026-12-26T00:00:00+05:30",
+      author: "Dr. Suparna Roy Chatterjee",
+      section: "Programmes & Care",
+      tags: ["Psychiatric OPD Kolkata", "Clinical Psychologist", "Mental Health Care", "Outpatient Counselling"],
+    },
+  },
 ];
 
 const escapeHtmlAttr = (str: string) =>

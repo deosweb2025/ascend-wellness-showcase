@@ -61,6 +61,8 @@ const ROUTE_LABELS: Record<string, string> = {
   daycare: "Post-Rehabilitation Daycare",
   family: "Family Support & Counselling",
   education: "Informal Education for Children",
+  "psychological-psychiatric-opd-kolkata-salt-lake-guide":
+    "Psychological & Psychiatric OPD Guide",
 };
 
 export const SEOHead = ({
