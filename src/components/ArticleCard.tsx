@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Calendar } from "lucide-react";
-import { Article } from "@/data/articles";
+import { ArticleSummary } from "@/data/articlesMeta";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
 
 interface ArticleCardProps {
-  article: Article;
+  article: ArticleSummary;
   index: number;
 }
 
