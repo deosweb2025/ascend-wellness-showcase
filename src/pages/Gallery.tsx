@@ -348,7 +348,7 @@ const Gallery = () => {
               // @ts-expect-error: fetchpriority is not in React 18 types yet
               fetchpriority="high"
               loading="eager"
-              decoding="async"
+              decoding="sync"
             />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/50 to-foreground/70" />

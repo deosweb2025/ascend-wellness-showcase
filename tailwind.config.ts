@@ -4,10 +4,14 @@ import tailwindcssAnimate from "tailwindcss-animate";
 export default {
   darkMode: ["class"],
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
+    "./src/App.tsx",
+    "./src/pages/**/*.{ts,tsx}",
+    "./src/components/*.{ts,tsx}",
+    "./src/components/home/**/*.{ts,tsx}",
+    "./src/components/layout/**/*.{ts,tsx}",
+    "./src/components/ui/dialog.tsx",
+    "./src/components/ui/accordion.tsx",
+    "./src/data/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {

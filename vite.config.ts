@@ -542,6 +542,17 @@ function ogStaticPagesPlugin(): Plugin {
         const escapedAlt = escapeHtmlAttr(route.imageAlt);
 
         let html = baseHtml;
+        // Remove home-page hero preload on secondary routes to avoid wasted bandwidth / unused preload warnings
+        html = html.replace(
+          /\s*<!-- Preload Responsive LCP Hero Image[\s\S]*?<link\s+rel="preload"\s+as="image"[\s\S]*?href="\/hero-home\.webp"[\s\S]*?\/>/,
+          ""
+        );
+        if (route.ogType === "article" && matchedAsset) {
+          html = html.replace(
+            "</head>",
+            `    <link rel="preload" as="image" href="/assets/${matchedAsset}" fetchpriority="high" />\n  </head>`
+          );
+        }
         html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapedTitle}</title>`);
         html = html.replace(
           /<meta name="description" content="[^"]*"\s*\/?>/,

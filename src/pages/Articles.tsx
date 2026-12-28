@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PageLayout } from "@/components/layout";
 import { BookOpen, Search, X, Phone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { articles, ArticleCategory } from "@/data/articles";
+import { articlesMeta as articles, ArticleCategory } from "@/data/articlesMeta";
 import { ArticleCard } from "@/components/ArticleCard";
 import { AppointmentModal } from "@/components/AppointmentModal";
 

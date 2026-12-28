@@ -34,13 +34,20 @@ export const TestimonialsSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (!isInView) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     const timer = setInterval(() => {
       if (!document.hidden) {
         setCurrentIndex((prev) => (prev + 1) % testimonials.length);
       }
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isInView]);
 
   const next = () =>
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
@@ -105,19 +112,24 @@ export const TestimonialsSection = () => {
               </button>
 
               {/* Dots */}
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex items-center gap-0.5 sm:gap-1">
                 {testimonials.map((_, index) => (
                   <button
                     type="button"
                     key={index}
                     onClick={() => setCurrentIndex(index)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      index === currentIndex
-                        ? "w-6 sm:w-8 bg-primary"
-                        : "w-2 bg-border hover:bg-muted-foreground"
-                    }`}
+                    className="min-w-[24px] min-h-[24px] flex items-center justify-center p-1"
                     aria-label={`Go to testimonial ${index + 1}`}
-                  />
+                    aria-pressed={index === currentIndex}
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 block ${
+                        index === currentIndex
+                          ? "w-6 sm:w-8 bg-primary"
+                          : "w-2 bg-border hover:bg-muted-foreground"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 

@@ -74,7 +74,7 @@ const About = () => {
               // @ts-expect-error: fetchpriority is not in React 18 types yet
               fetchpriority="high"
               loading="eager"
-              decoding="async"
+              decoding="sync"
             />
           </picture>
           <div className="hero-overlay absolute inset-0" />

@@ -1,69 +1,13 @@
-// src/data/articles.ts
-import lostFoundImg from "@/assets/articles/lost_and_found_article.jpg";
-import freedomImg from "@/assets/articles/holistic_wellness_article.jpeg";
-import peerMotivatorsImg from "@/assets/articles/family_support_article.jpeg";
-import infrastructureImg from "@/assets/AddPhotos/CommonArea1.jpg";
-import westBengalRehabImg from "@/assets/AddPhotos/CommonArea3.jpg";
-import clinicalTeamImg from "@/assets/AddPhotos/Doctor Consultation7.jpg";
-import wfhSupportImg from "@/assets/articles/wfh_rehab_article.jpg";
-import programmeImg from "@/assets/AddPhotos/Doctor Consultation5.jpg";
-import bestRehabKolkataImg from "@/assets/articles/best_rehab_kolkata_article.jpg";
-import alcoholRehabImg from "@/assets/articles/alcohol_rehab_article.jpg";
-import nashaMuktiImg from "@/assets/articles/nasha_mukti_kendra_article.jpg";
-import deaddictionCentreImg from "@/assets/articles/deaddiction_centre_article.jpg";
-import ascendBestRehabGuideImg from "@/assets/articles/ascend_best_rehab_kolkata_guide.jpg";
-import ascendAddictionTreatmentImg from "@/assets/articles/ascend_addiction_treatment_kolkata.jpg";
-import opdGuideImg from "@/assets/Service/service-outpatient-opd.jpg";
-import authorArjun from "@/assets/authors/author-arjun.webp";
-import authorSourav from "@/assets/authors/author-sourav.webp";
-import authorRitwik from "@/assets/authors/author-ritwik.webp";
-import authorAnirban from "@/assets/authors/author-anirban.webp";
-import authorSuman from "@/assets/authors/author-suman.webp";
-import authorSayam from "@/assets/authors/author-sayam.webp";
-import authorRahul from "@/assets/authors/author-rahul.webp";
-import authorRohan from "@/assets/authors/author-rohan.webp";
-import authorDebdeep from "@/assets/authors/author-debdeep.webp";
-import authorSubhajit from "@/assets/authors/author-subhajit.webp";
-import authorKaustav from "@/assets/authors/author-kaustav.webp";
-import authorPratik from "@/assets/authors/author-pratik.webp";
-import authorSoumyadeep from "@/assets/authors/author-soumyadeep.webp";
-import authorNiladri from "@/assets/authors/author-niladri.webp";
-import authorDrSuparna from "@/assets/authors/author-dr-suparna.webp";
+import { articlesMeta, type ArticleCategory, type ArticleSummary } from "./articlesMeta";
 
-export type ArticleCategory =
-  | "De-addiction & Rehab"
-  | "Recovery Stories"
-  | "Facility & Infrastructure"
-  | "Clinical Team"
-  | "Programmes & Care";
+export type { ArticleCategory, ArticleSummary };
 
-export interface Article {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
+export interface Article extends ArticleSummary {
   content: string;
-  category: ArticleCategory;
-  tags: string[];
-  keywords: string;
-  readTime: number;
-  date: string;
-  author: string;
-  authorAvatar: string;
-  image: string;
-  ogImageWidth: number;
-  ogImageHeight: number;
-  featured?: boolean;
 }
 
-export const articles: Article[] = [
-  {
-    id: "1",
-    slug: "lost-found-journey-back-to-life",
-    title: "Lost & Found – A Journey Back to Life",
-    excerpt:
-      "The powerful true story of Harsh's journey from drug-induced psychosis in Europe to finding clarity and purpose through holistic rehabilitation in Kolkata.",
-    content: `
+const articleContentBySlug: Record<string, string> = {
+  ["lost-found-journey-back-to-life"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">The Roots of a Global Journey</h2>
       <p>Harsh was born into a family of high achievers. With a father who was a Chartered Accountant and a mother who was a Doctor, his early life was shaped by the expectations of excellence. Born in France and raised in England, Harsh and his brother were eventually enrolled at The Doon School in India to ensure they remained connected to their cultural heritage.</p>
       
@@ -96,26 +40,7 @@ export const articles: Article[] = [
 
       <p>Today, Harsh lives in Pondicherry, happily married and raising a family. His story is a testament to the power of the <a href="/services">right rehabilitation approach</a>—moving from 'Lost' to 'Found' through compassion, science, and holistic care.</p>
     `,
-    category: "Recovery Stories",
-    tags: ["Recovery", "Mental Health", "Holistic Care", "Success Stories"],
-    keywords:
-      "recovery story kolkata, drug-induced psychosis rehabilitation, best rehabilitation centre in kolkata, holistic addiction recovery",
-    readTime: 10,
-    date: "April 22, 2026",
-    author: "Suman Bar",
-    authorAvatar: authorSuman,
-    image: lostFoundImg,
-    ogImageWidth: 1000,
-    ogImageHeight: 1000,
-    featured: true,
-  },
-  {
-    id: "2",
-    slug: "finding-freedom-through-de-addiction",
-    title: "Finding Freedom Through De-addiction",
-    excerpt:
-      "Discover how the Narcotics Anonymous 'Basic Text' and the Twelve Steps provide a proven framework for sustainable de-addiction and emotional healing.",
-    content: `
+  ["finding-freedom-through-de-addiction"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Finding Freedom Through <a href="/services/rehabilitation">De-addiction</a></h2>
       <p>De-addiction is not merely about quitting substances; it is about rebuilding a life with purpose, dignity, and inner peace. The Narcotics Anonymous Book, often referred to as the “Basic Text,” stands as one of the most trusted guides for individuals seeking long-term recovery from addiction. Rooted in lived experience and spiritual growth, this book has helped millions across the world embrace a drug-free life.</p>
       
@@ -154,26 +79,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Conclusion</h2>
       <p>In a world where substance abuse challenges continue to evolve, the wisdom of the Narcotics Anonymous Book remains timeless. Its message is simple yet profound: no one has to face addiction alone. With guidance, support, and commitment, de-addiction is achievable. For anyone seeking a structured, compassionate, and proven path to recovery, this book serves as both a roadmap and a source of daily inspiration.</p>
     `,
-    category: "Programmes & Care",
-    tags: ["De-addiction", "12-Step Model", "Fellowship", "Wellness"],
-    keywords:
-      "de-addiction twelve steps, narcotics anonymous basic text, best de-addiction centre in kolkata, recovery programme",
-    readTime: 7,
-    date: "April 18, 2026",
-    author: "Sayam Sinha Roy",
-    authorAvatar: authorSayam,
-    image: freedomImg,
-    ogImageWidth: 960,
-    ogImageHeight: 1200,
-    featured: true,
-  },
-  {
-    id: "3",
-    slug: "role-of-peer-motivators",
-    title: "The Role of Peer Motivators",
-    excerpt:
-      "Explore how Peer Motivators—carefully handpicked individuals with lived experience—act as the bridge between struggle and stability at our premium rehabilitation centre.",
-    content: `
+  ["role-of-peer-motivators"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Beyond Confinement: The Need for Motivation</h2>
       <p>When someone is kept confined against their wishes, they often face a psychological battle. Over time, a strict schedule—though essential for recovery—can start to feel like a burden rather than a cure. Dejection and negativity can set in if left unattended. At Ascend, we recognize that discipline and schedule are the foundations of success, but they require a human touch to remain sustainable.</p>
       
@@ -199,26 +105,7 @@ export const articles: Article[] = [
       
       <p>By ensuring that our motivators are equipped to deal with any situation that might catch others unprepared, we maintain a level of care that is truly premium. They don't just monitor progress; they inspire a new way of life.</p>
     `,
-    category: "Clinical Team",
-    tags: ["Peer Motivators", "Recovery", "Empathy", "Mental Health"],
-    keywords:
-      "peer motivators rehabilitation, addiction recovery support kolkata, premium rehab centre in kolkata",
-    readTime: 8,
-    date: "April 22, 2026",
-    author: "Rahul Chanda Sil",
-    authorAvatar: authorRahul,
-    image: peerMotivatorsImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 800,
-    featured: true,
-  },
-  {
-    id: "4",
-    slug: "ascend-infrastructure-healing-environment-kolkata",
-    title: "Inside ASCEND's Infrastructure: A Healing Environment in Kolkata",
-    excerpt:
-      "Discover how ASCEND's thoughtfully designed Salt Lake campus—with private suites, therapy rooms, gym, swimming pool, café, and landscaped gardens—supports calm, dignified recovery.",
-    content: `
+  ["ascend-infrastructure-healing-environment-kolkata"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Infrastructure Matters in Addiction Recovery</h2>
       <p>Recovery is deeply influenced by the environment in which healing takes place. Cold, overcrowded, or institutional spaces often heighten anxiety and resistance during early sobriety. At <a href="/about">ASCEND Rehabilitation Centre in Salt Lake, Kolkata</a>, our infrastructure is purpose-built to replace fear and stigma with warmth, safety, and serenity.</p>
       
@@ -247,26 +134,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Monitored Freedom Without Lockdown Stress</h2>
       <p>ASCEND is not a harsh lockdown facility. Residents experience structured freedom within a 24/7 medically supervised, safe environment. To view our rooms, consultation areas, and dining spaces firsthand, explore our <a href="/gallery">photo gallery</a> or <a href="/contact">schedule a confidential campus visit</a>.</p>
     `,
-    category: "Facility & Infrastructure",
-    tags: ["Infrastructure", "Salt Lake Kolkata", "Accommodation", "Premium Rehab"],
-    keywords:
-      "ascend infrastructure kolkata, premium rehab facilities salt lake, luxury rehabilitation centre kolkata, rehab rooms kolkata",
-    readTime: 6,
-    date: "May 10, 2026",
-    author: "Rohan Roy",
-    authorAvatar: authorRohan,
-    image: infrastructureImg,
-    ogImageWidth: 1400,
-    ogImageHeight: 933,
-    featured: true,
-  },
-  {
-    id: "5",
-    slug: "west-bengal-best-premium-rehab-centre",
-    title: "Why ASCEND Is West Bengal's Best Premium Rehab Centre",
-    excerpt:
-      "Licensed by the Government of West Bengal and recognized by the Government of India, see what makes ASCEND the most trusted premium rehabilitation centre in Kolkata and Eastern India.",
-    content: `
+  ["west-bengal-best-premium-rehab-centre"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Setting the Gold Standard for Rehabilitation in West Bengal</h2>
       <p>When families search for the <a href="/services/rehabilitation">best rehabilitation centre in West Bengal</a>, they are rarely looking for luxury alone—they are looking for clinical reliability, transparency, ethical treatment, and lasting outcomes. Over more than 15 years of dedicated service, ASCEND has earned the trust of over 1,000 families across Kolkata, West Bengal, North-East India, and beyond.</p>
 
@@ -293,26 +161,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Begin with a Confidential Consultation</h2>
       <p>Whether you are seeking immediate residential admission for alcohol or substance dependence, or confidential outpatient guidance in Kolkata, our intake team is available 24/7. <a href="/contact">Reach out to ASCEND today</a> or call +91 93318 68412 to speak directly with a specialist.</p>
     `,
-    category: "Facility & Infrastructure",
-    tags: ["West Bengal Rehab", "Licensed Centre", "De-addiction", "Confidentiality"],
-    keywords:
-      "west bengal best premium rehab centre, best rehabilitation centre in west bengal, licensed de-addiction centre kolkata, best rehab in kolkata",
-    readTime: 6,
-    date: "May 18, 2026",
-    author: "Arjun Chatterjee",
-    authorAvatar: authorArjun,
-    image: westBengalRehabImg,
-    ogImageWidth: 1400,
-    ogImageHeight: 933,
-    featured: true,
-  },
-  {
-    id: "6",
-    slug: "experienced-psychiatrists-psychologists-general-physician-kolkata",
-    title: "Our Clinical Team: Experienced Psychiatrists, Psychologists & General Physician",
-    excerpt:
-      "Meet the MD psychiatrists, M.Phil clinical psychologists, general physician, and veteran peer motivators who lead evidence-based addiction and mental health care at ASCEND Kolkata.",
-    content: `
+  ["experienced-psychiatrists-psychologists-general-physician-kolkata"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Multidisciplinary Clinical Expertise Is Essential</h2>
       <p>Substance dependence and behavioural addictions rarely exist in isolation. They frequently intertwine with underlying depression, anxiety, trauma, sleep disturbances, and physical health complications—a clinical reality known as <strong>dual diagnosis</strong>. Effective recovery demands a coordinated medical and psychological team rather than guesswork.</p>
       
@@ -342,26 +191,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">OPD &amp; Residential Care Availability</h2>
       <p>Our <a href="/services/opd">Psychological &amp; Psychiatric OPD</a> is open <strong>Tuesday to Sunday from 11:00 AM to 8:00 PM</strong> (closed on Mondays) for outpatient consultations in English, Hindi, and Bengali. For inpatient admissions and medical emergencies, our <a href="/services/rehabilitation">residential rehabilitation facility</a> operates <strong>24/7 every day of the year</strong>. <a href="/contact">Book an appointment</a> with our clinical team today.</p>
     `,
-    category: "Clinical Team",
-    tags: ["Psychiatrists", "Clinical Psychologists", "General Physician", "Dual Diagnosis"],
-    keywords:
-      "experienced psychiatrists in kolkata, clinical psychologists kolkata, general physician rehab kolkata, dual diagnosis treatment kolkata",
-    readTime: 6,
-    date: "June 02, 2026",
-    author: "Sourav Banerjee",
-    authorAvatar: authorSourav,
-    image: clinicalTeamImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "7",
-    slug: "working-professionals-wfh-rehab-mobile-laptop-allowed",
-    title: "Work-From-Home in Rehab: How Professionals Stay Connected at ASCEND",
-    excerpt:
-      "At ASCEND Kolkata, working professionals and students can continue remote work or studies during recovery—with laptops, mobile phones, high-speed Wi-Fi, and dedicated schedule windows.",
-    content: `
+  ["working-professionals-wfh-rehab-mobile-laptop-allowed"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Recovery Should Not Cost You Your Career or Education</h2>
       <p>One of the biggest reasons working professionals, entrepreneurs, and university students delay seeking rehabilitation is the fear of losing their livelihood or falling behind academically. Many traditional centres enforce months of complete digital isolation, forcing individuals to choose between their job and their health.</p>
       
@@ -384,26 +214,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Complete Discretion for Executives &amp; Students</h2>
       <p>Your admission at ASCEND is strictly confidential—no employer notifications, no public records, and full privacy during work calls from private or quiet study spaces. Have questions about bringing your laptop or planning WFH schedules? Read our <a href="/faq">FAQs</a> or <a href="/contact">speak with our intake coordinator</a>.</p>
     `,
-    category: "Programmes & Care",
-    tags: ["Work From Home", "Working Professionals", "Laptop Allowed", "Confidential Rehab"],
-    keywords:
-      "work from home rehab kolkata, laptop allowed rehabilitation centre india, working professionals de-addiction kolkata, executive rehab salt lake",
-    readTime: 5,
-    date: "June 14, 2026",
-    author: "Ritwik Mukherjee",
-    authorAvatar: authorRitwik,
-    image: wfhSupportImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "8",
-    slug: "well-designed-rehabilitation-programme-individual-recreation-group-counselling",
-    title: "Inside Our Rehabilitation Programme: Individual Therapy, Recreation & Group Counselling",
-    excerpt:
-      "Explore how ASCEND's structured daily rehabilitation programme blends individual therapy, group counselling, 12-Step sessions, nutritious meals, and holistic recreation for lasting recovery.",
-    content: `
+  ["well-designed-rehabilitation-programme-individual-recreation-group-counselling"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">A Well-Designed Programme Built for Whole-Person Healing</h2>
       <p>Overcoming alcohol, drug, or behavioural addiction requires far more than detoxifying the body. Without addressing emotional pain, daily habits, social isolation, and stress triggers, relapse remains a constant risk. At <a href="/services/rehabilitation">ASCEND in Salt Lake, Kolkata</a>, our 30-to-180-day residential programme follows a carefully balanced daily rhythm uniting clinical science with human connection.</p>
 
@@ -433,26 +244,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Start a Personalized Recovery Plan Today</h2>
       <p>Every recovery journey is unique—whether it involves residential admission, outpatient counselling, or post-rehab daycare. <a href="/contact">Contact our Salt Lake centre</a> or call +91 93318 68412 (open 24/7 for rehabilitation support) to speak with our clinical intake team.</p>
     `,
-    category: "Programmes & Care",
-    tags: ["Individual Therapy", "Group Counselling", "Recreation", "12-Step Programme"],
-    keywords:
-      "structured rehabilitation programme kolkata, individual therapy group counselling rehab, holistic recreation rehab centre, best de-addiction programme west bengal",
-    readTime: 7,
-    date: "June 24, 2026",
-    author: "Anirban Sengupta",
-    authorAvatar: authorAnirban,
-    image: programmeImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "9",
-    slug: "why-ascend-kolkata-best-rehabilitation-centre",
-    title: "Why ASCEND Is Kolkata's Best Rehabilitation Centre",
-    excerpt:
-      "Discover what sets ASCEND in Salt Lake apart as the best rehabilitation centre in Kolkata—combining government licensing, MD psychiatrists, 24/7 residential care, and 15+ years of proven recovery outcomes.",
-    content: `
+  ["why-ascend-kolkata-best-rehabilitation-centre"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">What Makes a Rehabilitation Centre Truly the Best in Kolkata?</h2>
       <p>Choosing the <a href="/services/rehabilitation">best rehabilitation centre in Kolkata</a> is one of the most critical decisions a family can make. When a loved one is struggling with alcohol, substance dependence, or behavioural addiction, families need more than marketing promises—they need verified medical safety, licensed accountability, compassionate staff, and transparent costs.</p>
       
@@ -472,26 +264,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Seamless Connectivity for Kolkata &amp; Outstation Families</h2>
       <p>Situated 9.8 km from Kolkata Airport and 7.4 km from Sealdah Railway Station, our Salt Lake campus is convenient for families across Kolkata as well as patients arriving from Assam, Sikkim, Tripura, and other states. Explore our <a href="/gallery">campus gallery</a>, read our <a href="/faq">FAQs</a>, or <a href="/contact">contact our 24/7 helpline at +91 93318 68412</a> today.</p>
     `,
-    category: "De-addiction & Rehab",
-    tags: ["Best Rehab Kolkata", "Salt Lake Rehab", "Licensed Centre", "24/7 Care"],
-    keywords:
-      "best rehabilitation centre in kolkata, best rehab in kolkata, rehab center in kolkata, premium rehabilitation centre in kolkata, ascend salt lake",
-    readTime: 6,
-    date: "July 05, 2026",
-    author: "Debdeep Chakraborty",
-    authorAvatar: authorDebdeep,
-    image: bestRehabKolkataImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "10",
-    slug: "alcohol-rehabilitation-centre-kolkata-detox-recovery",
-    title: "Alcohol Rehabilitation Centre in Kolkata: Safe Detox & Sobriety",
-    excerpt:
-      "Looking for a trusted alcohol rehabilitation centre in Kolkata? Learn how ASCEND's medically supervised alcohol detox, psychiatric therapy, and 12-Step care help individuals break free safely.",
-    content: `
+  ["alcohol-rehabilitation-centre-kolkata-detox-recovery"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Alcohol Dependence Requires Medically Supervised Rehabilitation</h2>
       <p>Alcoholism is a progressive medical and psychological condition—not a lack of willpower. Attempting to quit heavy drinking abruptly at home without medical supervision can trigger severe alcohol withdrawal symptoms including tremors, high blood pressure, hallucinations, seizures, or delirium tremens.</p>
       
@@ -511,26 +284,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Helping a Loved One Accept Alcohol Treatment</h2>
       <p>Whether you are seeking voluntary residential admission (30 to 180 days) or want an initial confidential <a href="/services/opd">OPD consultation</a> (open Tue – Sun, 11:00 AM – 8:00 PM; closed Mondays), our Salt Lake team supports you with empathy in English, Hindi, and Bengali. <a href="/contact">Call +91 93318 68412</a> anytime—our residential rehab helpline is open 24/7.</p>
     `,
-    category: "De-addiction & Rehab",
-    tags: ["Alcohol Rehab Kolkata", "Medical Detox", "Sobriety", "Relapse Prevention"],
-    keywords:
-      "alcohol rehabilitation centre in kolkata, alcohol de-addiction centre in kolkata, alcohol detox kolkata, best alcohol rehab salt lake",
-    readTime: 6,
-    date: "July 18, 2026",
-    author: "Subhajit Dasgupta",
-    authorAvatar: authorSubhajit,
-    image: alcoholRehabImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "11",
-    slug: "nesha-nasha-mukti-kendra-kolkata-salt-lake",
-    title: "Nesha & Nasha Mukti Kendra in Kolkata: Compassionate Recovery Care",
-    excerpt:
-      "Searching for a reliable Nesha or Nasha Mukti Kendra in Kolkata? See how ASCEND replaces outdated confinement models with licensed medical care, respect, and family involvement in Salt Lake.",
-    content: `
+  ["nesha-nasha-mukti-kendra-kolkata-salt-lake"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Beyond Traditional Nesha Mukti Kendras: Modern Medical Care</h2>
       <p>Across West Bengal, families searching for a <strong>Nesha Mukti Kendra in Kolkata</strong> or <strong>Nasha Mukti Kendra</strong> often worry about harsh rules, poor hygiene, or lack of qualified doctors. Unfortunately, unregulated centres that rely on confinement without psychiatric or medical expertise rarely produce lasting recovery.</p>
       
@@ -550,26 +304,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Visit Our Salt Lake Campus or Call 24/7</h2>
       <p>Do not wait for a crisis to escalate. Explore our <a href="/gallery">accommodation and therapy spaces</a> or speak confidentially with our intake coordinators at <strong>+91 93318 68412</strong>. Residential Nasha Mukti care is open <strong>24/7 every day</strong>, and outpatient counselling is available Tuesday to Sunday (11:00 AM – 8:00 PM). <a href="/contact">Contact us today</a>.</p>
     `,
-    category: "De-addiction & Rehab",
-    tags: ["Nesha Mukti Kendra", "Nasha Mukti Kendra Kolkata", "Family Support", "Licensed Care"],
-    keywords:
-      "nesha mukti kendra in kolkata, nasha mukti kendra in kolkata, nasha mukti kendra salt lake, best nesha mukti kendra west bengal",
-    readTime: 6,
-    date: "August 04, 2026",
-    author: "Kaustav Bhattacharya",
-    authorAvatar: authorKaustav,
-    image: nashaMuktiImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "12",
-    slug: "best-de-addiction-centre-kolkata-medical-detox-care",
-    title: "Best De-Addiction Centre in Kolkata: Complete Medical & Therapy Care",
-    excerpt:
-      "Comprehensive guide to choosing the best de-addiction centre in Kolkata—covering drug & substance detox, dual-diagnosis psychiatry, behavioural addictions, and long-term relapse prevention.",
-    content: `
+  ["best-de-addiction-centre-kolkata-medical-detox-care"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Understanding Comprehensive De-Addiction Treatment</h2>
       <p>Addiction takes many forms—from alcohol, heroin, marijuana, cocaine, injectables, prescription pills, cough syrup, and inhalants to behavioural dependencies like gambling, screen addiction, and compulsive lifestyle habits. Treating only physical cravings without addressing emotional pain and daily habits leaves patients vulnerable to relapse.</p>
       
@@ -589,26 +324,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Take the First Step with Confidence</h2>
       <p>If you notice warning signs such as loss of control over substance use, painful withdrawal symptoms, or declining work and family health, early intervention saves lives. <a href="/contact">Book a confidential assessment</a> at ASCEND (FF3, Sector 3, Salt Lake, Kolkata – 700106) or call <strong>+91 93318 68412</strong>—our residential de-addiction team is available 24/7.</p>
     `,
-    category: "De-addiction & Rehab",
-    tags: ["De-addiction Centre Kolkata", "Detoxification", "Dual Diagnosis", "Drug Rehab"],
-    keywords:
-      "best de-addiction centre in kolkata, detoxification center in kolkata, drug de-addiction centre kolkata, de-addiction treatment salt lake",
-    readTime: 6,
-    date: "August 16, 2026",
-    author: "Pratik Ghosh",
-    authorAvatar: authorPratik,
-    image: deaddictionCentreImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "13",
-    slug: "ascend-the-best-rehabilitation-centre-in-kolkata",
-    title: "ASCEND – The Best Rehabilitation Centre in Kolkata",
-    excerpt:
-      "A complete family guide to ASCEND, recognized as the best rehabilitation centre in Kolkata—offering government-licensed care, senior psychiatrists, 24/7 residential support, and serene Salt Lake living.",
-    content: `
+  ["ascend-the-best-rehabilitation-centre-in-kolkata"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Choosing the Right Rehabilitation Centre Matters</h2>
       <p>When a loved one is struggling with alcohol dependency, substance abuse, or co-occurring mental health challenges, selecting a trustworthy rehabilitation centre is a life-shaping decision. Families deserve more than isolated confinement or vague assurances—they need verified medical safety, dignified residential living, and transparent clinical accountability.</p>
 
@@ -631,26 +347,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Connect with Our Salt Lake Campus</h2>
       <p>Conveniently accessible from Kolkata Airport (9.8 km) and Sealdah Railway Station (7.4 km), ASCEND serves families across Kolkata, West Bengal, Assam, Sikkim, Tripura, and beyond. Explore our <a href="/gallery">Salt Lake facility gallery</a>, review common questions on our <a href="/faq">FAQ page</a>, or <a href="/contact">reach our 24/7 helpline at +91 93318 68412</a> to schedule a confidential consultation.</p>
     `,
-    category: "De-addiction & Rehab",
-    tags: ["Best Rehabilitation Centre Kolkata", "Salt Lake Rehab", "Residential Recovery", "12-Step Care"],
-    keywords:
-      "ascend best rehabilitation centre in kolkata, best rehabilitation centre in kolkata, best rehab in kolkata, premium rehab centre kolkata, residential rehabilitation salt lake",
-    readTime: 7,
-    date: "September 08, 2026",
-    author: "Soumyadeep Dutta",
-    authorAvatar: authorSoumyadeep,
-    image: ascendBestRehabGuideImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "14",
-    slug: "ascend-addiction-treatment-centre-in-kolkata",
-    title: "ASCEND – Addiction Treatment Centre in Kolkata",
-    excerpt:
-      "Discover how ASCEND serves as a specialized addiction treatment centre in Kolkata—delivering medically supervised detox, dual-diagnosis therapy, 12-Step recovery, and long-term relapse prevention.",
-    content: `
+  ["ascend-addiction-treatment-centre-in-kolkata"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Understanding Addiction as a Treatable Medical Condition</h2>
       <p>Addiction is not a moral failing or a simple lapse in willpower—it is a complex neurobiological and psychological condition that reshapes stress responses, judgement, and emotional regulation. Overcoming dependency safely requires structured clinical care rather than sudden unmonitored withdrawal at home.</p>
 
@@ -678,26 +375,7 @@ export const articles: Article[] = [
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Confidential Guidance Is Available 24/7</h2>
       <p>Early intervention makes recovery smoother and safer. Residential addiction treatment at ASCEND Salt Lake is open <strong>24×7 every day</strong>, while outpatient evaluations are available Tuesday through Sunday, 11:00 AM – 8:00 PM (closed Mondays). Visit our <a href="/about">About page</a> or <a href="/contact">call +91 93318 68412 today</a> for discreet guidance in Bengali, Hindi, or English.</p>
     `,
-    category: "De-addiction & Rehab",
-    tags: ["Addiction Treatment Kolkata", "Medical Detoxification", "Dual Diagnosis", "Relapse Prevention"],
-    keywords:
-      "ascend addiction treatment centre in kolkata, addiction treatment centre in kolkata, substance abuse treatment kolkata, drug and alcohol treatment salt lake",
-    readTime: 7,
-    date: "September 22, 2026",
-    author: "Niladri Roy Chowdhury",
-    authorAvatar: authorNiladri,
-    image: ascendAddictionTreatmentImg,
-    ogImageWidth: 1200,
-    ogImageHeight: 675,
-    featured: true,
-  },
-  {
-    id: "15",
-    slug: "psychological-psychiatric-opd-kolkata-salt-lake-guide",
-    title: "Psychological & Psychiatric OPD in Kolkata: Complete Outpatient Care Guide",
-    excerpt:
-      "Consult senior MD neuropsychiatrists and RCI-registered clinical psychologists at ASCEND's Psychological & Psychiatric OPD in Salt Lake, Kolkata—for anxiety, depression, stress, marital therapy, and early de-addiction without inpatient admission.",
-    content: `
+  ["psychological-psychiatric-opd-kolkata-salt-lake-guide"]: `
       <h2 class="text-2xl font-bold mt-8 mb-4 text-foreground">Why Outpatient Mind Care Matters Before Crisis Strikes</h2>
       <p>Mental health concerns, chronic workplace stress, panic episodes, relationship strain, and early substance habits rarely improve when ignored. Yet many working professionals, university students, and families across Kolkata hesitate to seek help because they assume visiting a psychiatric facility automatically means hospitalisation or heavy medication.</p>
 
@@ -756,17 +434,9 @@ export const articles: Article[] = [
         <li><strong>OPD Appointment Desk:</strong> Call <a href="tel:+917980378158">+91 79803 78158</a> during clinic hours or visit our <a href="/services/opd">dedicated OPD service page</a> for doctor schedules, clinic photos, and <a href="/faq">FAQs</a>.</li>
       </ul>
     `,
-    category: "Programmes & Care",
-    tags: ["Psychiatric OPD Kolkata", "Clinical Psychologist", "Mental Health Care", "Outpatient Counselling"],
-    keywords:
-      "psychological and psychiatric opd in kolkata, psychiatrist in salt lake kolkata, clinical psychologist kolkata, stress management and anxiety clinic in kolkata, counselling centre kolkata, de-addiction opd kolkata",
-    readTime: 9,
-    date: "December 26, 2026",
-    author: "Dr. Suparna Roy Chatterjee",
-    authorAvatar: authorDrSuparna,
-    image: opdGuideImg,
-    ogImageWidth: 1477,
-    ogImageHeight: 1066,
-    featured: true,
-  },
-];
+};
+
+export const articles: Article[] = articlesMeta.map((meta) => ({
+  ...meta,
+  content: articleContentBySlug[meta.slug] ?? "",
+}));

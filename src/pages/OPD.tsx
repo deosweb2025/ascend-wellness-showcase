@@ -416,13 +416,13 @@ const OPD = () => {
             // @ts-expect-error: fetchpriority is not in React 18 types yet
             fetchpriority="high"
             loading="eager"
-            decoding="async"
+            decoding="sync"
           />
           <div className="hero-overlay absolute inset-0" />
         </div>
 
         <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-12 sm:pb-20">
-          <div className="max-w-4xl animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none">
+          <div className="w-full animate-in fade-in slide-in-from-bottom-6 duration-700 motion-reduce:animate-none">
             {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
@@ -454,11 +454,8 @@ const OPD = () => {
               </span>
             </h1>
 
-            <p className="text-primary-foreground/90 text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-7 sm:mb-8">
-              Confidential, evidence-based psychiatric consultations delivered by a team of experienced psychiatrists,
-              alongside comprehensive psychological assessments, structured psychotherapy and counselling by RCI-registered
-              clinical psychologists in Salt Lake, Kolkata. Our integrated approach to mental healthcare helps individuals
-              and families achieve lasting mental clarity and emotional well-being without disrupting their work, studies, or everyday lives.
+            <p className="w-full font-['Times_New_Roman',Times,serif] text-primary-foreground/95 text-base sm:text-lg md:text-xl leading-relaxed drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] mb-7 sm:mb-8">
+              Confidential, evidence-based psychiatric consultations delivered by a team of experienced psychiatrists; Alongside comprehensive psychological assessments, structured psychotherapy with individual or family counselling performed by RCI-registered clinical psychologists, including specialized person-centred counselling for addiction, alcoholism, lifestyle &amp; behavioral disorders in Salt Lake, Kolkata. Our integrated approach to mental healthcare helps individuals and families achieve lasting mental clarity and emotional well-being without disrupting their work, studies, or everyday lives.
             </p>
 
             {/* CTAs */}

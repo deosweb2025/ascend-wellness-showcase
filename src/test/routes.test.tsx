@@ -145,6 +145,9 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
     });
 
     expect(getByText(/OPD Hours: Tue – Sun, 11:00 AM – 8:00 PM/i)).toBeInTheDocument();
+    const opdHeroLead = getByText(/specialized person-centred counselling for addiction, alcoholism, lifestyle & behavioral disorders in Salt Lake, Kolkata/i);
+    expect(opdHeroLead).toHaveClass("w-full");
+    expect(opdHeroLead.className).toContain("Times_New_Roman");
     expect(getByText("Dr. Suparna Roy Chatterjee")).toBeInTheDocument();
     expect(getByText("Ms. Chandrani Sadhukhan")).toBeInTheDocument();
     expect(getByText("Ms. Rajosri Dhar")).toBeInTheDocument();
@@ -290,6 +293,10 @@ describe("Full Website Route Rendering & Open Graph Integration", () => {
       expect(fs.existsSync(targetFile)).toBe(true);
       const html = fs.readFileSync(targetFile, "utf-8");
       expect(html).toContain(`<meta property="og:url" content="https://ascendindia.org.in${rw.source}" />`);
+      expect(html).not.toContain('href="/hero-home.webp"');
+      if (rw.source.startsWith("/articles/")) {
+        expect(html).toContain('<link rel="preload" as="image" href="/assets/');
+      }
     }
   });
 });
